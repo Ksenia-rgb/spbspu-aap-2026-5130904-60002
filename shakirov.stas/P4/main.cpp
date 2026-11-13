@@ -1,13 +1,31 @@
 #include <cctype>
 #include <iostream>
 #include <new>
+<<<<<<< HEAD
 #include <cstring>
+=======
+#include <iostream>
+>>>>>>> 871d260 (Add P4 solution)
 
 namespace shakirov {
 
   const size_t firstMemory = 2;
   const size_t asciiSize = 256;
   const size_t latinCount = 26;
+<<<<<<< HEAD
+=======
+  int readChar(std::istream& in, char* result)
+  {
+    char ch = '\0';
+    while (in.get(ch)) {
+      if (!std::isspace(static_cast< unsigned char >(ch))) {
+        *result = ch;
+        return 0;
+      }
+    }
+    return 1;
+  }
+>>>>>>> 871d260 (Add P4 solution)
   int readLine(std::istream& in, char** const result)
   {
     size_t capacity = firstMemory;
@@ -52,7 +70,11 @@ namespace shakirov {
   {
     int count[asciiSize] = {};
     for (const char* p = s; *p != '\0'; ++p) {
+<<<<<<< HEAD
       const unsigned char c = static_cast< unsigned char >(*p);
+=======
+      unsigned char c = static_cast< unsigned char >(*p);
+>>>>>>> 871d260 (Add P4 solution)
       if (std::isalpha(c)) {
         ++count[c];
       }
@@ -77,7 +99,11 @@ namespace shakirov {
     for (size_t i = 0; i < k; ++i) {
       for (size_t j = i + 1; j < k; ++j) {
         if (top[j] < top[i]) {
+<<<<<<< HEAD
           const unsigned char t = top[i];
+=======
+          unsigned char t = top[i];
+>>>>>>> 871d260 (Add P4 solution)
           top[i] = top[j];
           top[j] = t;
         }
@@ -97,6 +123,10 @@ int main()
 {
   char* line = nullptr;
   char* replaced = nullptr;
+<<<<<<< HEAD
+=======
+  char* frequent = nullptr;
+>>>>>>> 871d260 (Add P4 solution)
   try {
     if (shakirov::readLine(std::cin, &line) != 0) {
       throw std::runtime_error("cannot allocate memory");
@@ -104,6 +134,7 @@ int main()
     if (line[0] == '\0') {
       throw std::runtime_error("empty input");
     }
+<<<<<<< HEAD
 
     const char old_char = 'c';
     const char new_char = 'b';
@@ -111,19 +142,45 @@ int main()
     replaced = new char[std::strlen(line) + 1];
     char frequent[4];
     std::cout << shakirov::replace(line, old_char, new_char, replaced) << "\n";
+=======
+    char oldChar = '\0';
+    char newChar = '\0';
+    if (shakirov::readChar(std::cin, &oldChar) != 0) {
+      throw std::runtime_error("no character to replace");
+    }
+    if (shakirov::readChar(std::cin, &newChar) != 0) {
+      throw std::runtime_error("no new character");
+    }
+
+    replaced = new char[std::char_traits< char >::length(line) + 1];
+    frequent = new char[4];
+    std::cout << shakirov::replace(line, oldChar, newChar, replaced) << "\n";
+>>>>>>> 871d260 (Add P4 solution)
     std::cout << shakirov::topThreeFrequent(line, frequent) << "\n";
   } catch (const std::bad_alloc&) {
     std::cerr << "Error: cannot allocate memory\n";
     delete[] replaced;
     delete[] line;
+<<<<<<< HEAD
+=======
+    delete[] frequent;
+>>>>>>> 871d260 (Add P4 solution)
     return 1;
   } catch (const std::exception& e) {
     std::cerr << "Error: " << e.what() << "\n";
     delete[] replaced;
     delete[] line;
+<<<<<<< HEAD
+=======
+    delete[] frequent;
+>>>>>>> 871d260 (Add P4 solution)
     return 1;
   }
   delete[] replaced;
   delete[] line;
+<<<<<<< HEAD
+=======
+  delete[] frequent;
+>>>>>>> 871d260 (Add P4 solution)
   return 0;
 }
