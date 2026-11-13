@@ -71,10 +71,14 @@ namespace shakirov {
     int count[asciiSize] = {};
     for (const char* p = s; *p != '\0'; ++p) {
 <<<<<<< HEAD
+<<<<<<< HEAD
       const unsigned char c = static_cast< unsigned char >(*p);
 =======
       unsigned char c = static_cast< unsigned char >(*p);
 >>>>>>> 871d260 (Add P4 solution)
+=======
+      const unsigned char c = static_cast< unsigned char >(*p);
+>>>>>>> 6e1e861 (P4 fix)
       if (std::isalpha(c)) {
         ++count[c];
       }
@@ -100,10 +104,14 @@ namespace shakirov {
       for (size_t j = i + 1; j < k; ++j) {
         if (top[j] < top[i]) {
 <<<<<<< HEAD
+<<<<<<< HEAD
           const unsigned char t = top[i];
 =======
           unsigned char t = top[i];
 >>>>>>> 871d260 (Add P4 solution)
+=======
+          const unsigned char t = top[i];
+>>>>>>> 6e1e861 (P4 fix)
           top[i] = top[j];
           top[j] = t;
         }
@@ -124,9 +132,12 @@ int main()
   char* line = nullptr;
   char* replaced = nullptr;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   char* frequent = nullptr;
 >>>>>>> 871d260 (Add P4 solution)
+=======
+>>>>>>> 6e1e861 (P4 fix)
   try {
     if (shakirov::readLine(std::cin, &line) != 0) {
       throw std::runtime_error("cannot allocate memory");
@@ -134,6 +145,7 @@ int main()
     if (line[0] == '\0') {
       throw std::runtime_error("empty input");
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     const char old_char = 'c';
@@ -156,31 +168,49 @@ int main()
     frequent = new char[4];
     std::cout << shakirov::replace(line, oldChar, newChar, replaced) << "\n";
 >>>>>>> 871d260 (Add P4 solution)
+=======
+
+    const char old_char = 'c';
+    const char new_char = 'b';
+
+    replaced = new char[std::char_traits< char >::length(line) + 1];
+    char frequent[4];
+    std::cout << shakirov::replace(line, old_char, new_char, replaced) << "\n";
+>>>>>>> 6e1e861 (P4 fix)
     std::cout << shakirov::topThreeFrequent(line, frequent) << "\n";
   } catch (const std::bad_alloc&) {
     std::cerr << "Error: cannot allocate memory\n";
     delete[] replaced;
     delete[] line;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     delete[] frequent;
 >>>>>>> 871d260 (Add P4 solution)
+=======
+>>>>>>> 6e1e861 (P4 fix)
     return 1;
   } catch (const std::exception& e) {
     std::cerr << "Error: " << e.what() << "\n";
     delete[] replaced;
     delete[] line;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     delete[] frequent;
 >>>>>>> 871d260 (Add P4 solution)
+=======
+>>>>>>> 6e1e861 (P4 fix)
     return 1;
   }
   delete[] replaced;
   delete[] line;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   delete[] frequent;
 >>>>>>> 871d260 (Add P4 solution)
+=======
+>>>>>>> 6e1e861 (P4 fix)
   return 0;
 }
