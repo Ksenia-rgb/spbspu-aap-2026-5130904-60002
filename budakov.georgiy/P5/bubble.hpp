@@ -5,7 +5,7 @@
 
 namespace budakov
 {
-  class Bubble : public Shape
+  class Bubble: public Shape
   {
     double radius_;
     double dx_;

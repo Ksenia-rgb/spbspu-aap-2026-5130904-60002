@@ -144,11 +144,7 @@ int main()
     return 1;
   }
 
-  for (int i = 0; i < size; i++)
-  {
-    delete shps[i];
-  }
-  delete[] shps;
+  budakov::freeShapes(shps, size);
 
   return 0;
 }
