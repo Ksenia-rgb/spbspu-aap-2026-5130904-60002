@@ -142,6 +142,11 @@ int main()
     return 1;
   }
 
-
+  for (int i = 0; i < size; i++)
+  {
+    delete shps[i];
+  }
+  delete[] shps;
+  
   return 0;
 }
