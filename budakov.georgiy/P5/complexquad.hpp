@@ -8,7 +8,7 @@ namespace budakov
 {
   class Complexquad : public Shape
   {
-    point_t p[4];
+    point_t p_[4];
     point_t center_;
     bool crossed_type_;
 
@@ -18,8 +18,8 @@ namespace budakov
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& target) noexcept override;
-    void move(const double mv_x, const double mv_y) noexcept override;
-    void scale(const double factor) override;
+    void move(double mv_x, double mv_y) noexcept override;
+    void scale(double factor) override;
   };
 }
 #endif

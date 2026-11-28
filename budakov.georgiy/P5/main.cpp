@@ -9,6 +9,15 @@ namespace budakov
 {
   const int SIZE = 3;
 
+  const double zero = 0.0;
+  const double half = 0.5;
+  const double two = 2.0;
+  const double three = 3.0;
+  const double four = 4.0;
+  const double twelve = 12.0;
+  const double twenty = 20.0;
+
+
   void freeShapes(Shape** arr, int size)
   {
     for (int i = 0; i < size; i++)
@@ -33,17 +42,17 @@ namespace budakov
 
   rectangle_t getSumFrameRect(Shape** arr, int size)
   {
-    double min_x = arr[0]->getFrameRect().pos.x - 0.5 * arr[0]->getFrameRect().width;
-    double max_x = arr[0]->getFrameRect().pos.x + 0.5 * arr[0]->getFrameRect().width;
-    double min_y = arr[0]->getFrameRect().pos.y - 0.5 * arr[0]->getFrameRect().height;
-    double max_y = arr[0]->getFrameRect().pos.y + 0.5 * arr[0]->getFrameRect().height;
+    double min_x = arr[0]->getFrameRect().pos.x - half * arr[0]->getFrameRect().width;
+    double max_x = arr[0]->getFrameRect().pos.x + half * arr[0]->getFrameRect().width;
+    double min_y = arr[0]->getFrameRect().pos.y - half * arr[0]->getFrameRect().height;
+    double max_y = arr[0]->getFrameRect().pos.y + half * arr[0]->getFrameRect().height;
 
     for (int i = 0; i < size; i++)
     {
-      double cmin_x = arr[i]->getFrameRect().pos.x - 0.5 * arr[i]->getFrameRect().width;
-      double cmax_x = arr[i]->getFrameRect().pos.x + 0.5 * arr[i]->getFrameRect().width;
-      double cmin_y = arr[i]->getFrameRect().pos.y - 0.5 * arr[i]->getFrameRect().height;
-      double cmax_y = arr[i]->getFrameRect().pos.y + 0.5 * arr[i]->getFrameRect().height;
+      double cmin_x = arr[i]->getFrameRect().pos.x - half * arr[i]->getFrameRect().width;
+      double cmax_x = arr[i]->getFrameRect().pos.x + half * arr[i]->getFrameRect().width;
+      double cmin_y = arr[i]->getFrameRect().pos.y - half * arr[i]->getFrameRect().height;
+      double cmax_y = arr[i]->getFrameRect().pos.y + half * arr[i]->getFrameRect().height;
 
       min_x = std::min(cmin_x, min_x);
       max_x = std::max(cmax_x, max_x);
@@ -51,10 +60,10 @@ namespace budakov
       max_y = std::max(cmax_y, max_y);
     }
 
-    double width = max_x - min_x;
-    double height = max_y - min_y;
+    const double width = max_x - min_x;
+    const double height = max_y - min_y;
 
-    return {width, height, {min_x + 0.5 * max_x, min_y + 0.5 * max_y}};
+    return {width, height, {min_x + half * max_x, min_y + half * max_y}};
   }
 
   void scaleFromPoint(Shape* shape, const point_t& point, double factor)
@@ -88,7 +97,7 @@ namespace budakov
       std::cout << "Frame Rectangles: \n";
       std::cout << i + 1 << ") Height: " << rect.height << ", Width: " << rect.width << ", Center: " << rect.pos.x << " " << rect.pos.y << "\n";
     }
-    rectangle_t sum_rect = getSumFrameRect(arr, size);
+    const rectangle_t sum_rect = getSumFrameRect(arr, size);
     std::cout << "Sum Frame Rectangle: \n";
     std::cout << "Height: " << sum_rect.height << ", Width: " << sum_rect.width << ", Center: " << sum_rect.pos.x;
     std::cout << " " << sum_rect.pos.y << "\n";
@@ -98,13 +107,13 @@ namespace budakov
 int main()
 {
   budakov::Shape** shps = nullptr;
-  int size = budakov::SIZE;
+  const int size = budakov::SIZE;
   try
   {
     shps = new budakov::Shape*[size]();
-    shps[0] = new budakov::Rectangle(12.0, 20.0, {2.0, 2.0});
-    shps[1] = new budakov::Bubble(3.0, {3.0, 3.0}, {4.2, 3.6});
-    shps[2] = new budakov::Complexquad({0.0, 0.0}, {4.0, 4.0}, {4.0, 0.0}, {0.0, 4.0});
+    shps[0] = new budakov::Rectangle(budakov::twelve, budakov::twenty, {budakov::two, budakov::two});
+    shps[1] = new budakov::Bubble(budakov::three, {budakov::three, budakov::three}, {budakov::four, budakov::three});
+    shps[2] = new budakov::Complexquad({budakov::zero, budakov::zero}, {budakov::four, budakov::four}, {budakov::four, budakov::zero}, {budakov::zero, budakov::four});
 
     std::cout << "~~~~ Before ~~~~\n";
     budakov::printShapes(shps, size);

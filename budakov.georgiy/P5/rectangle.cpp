@@ -3,7 +3,7 @@
 
 namespace budakov
 {
-  Rectangle::Rectangle(const double width, const double height, const point_t& center):
+  Rectangle::Rectangle(double width, double height, const point_t& center):
     width_(width),
     height_(height),
     center_(center)
@@ -30,13 +30,13 @@ namespace budakov
     center_.y = target.y;
   }
 
-  void Rectangle::move(const double mv_x, const double mv_y) noexcept
+  void Rectangle::move(double mv_x, double mv_y) noexcept
   {
     center_.x += mv_x;
     center_.y += mv_y;
   }
 
-  void Rectangle::scale(const double factor)
+  void Rectangle::scale(double factor)
   {
     if (factor <= 0)
     {

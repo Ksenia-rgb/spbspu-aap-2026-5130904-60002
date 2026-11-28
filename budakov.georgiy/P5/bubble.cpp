@@ -4,8 +4,9 @@
 namespace budakov
 {
   const double PI = 3.1415;
+  const double two = 2.0;
 
-  Bubble::Bubble(const double radius, const point_t& true_centre, const point_t& centre):
+  Bubble::Bubble(double radius, const point_t& true_centre, const point_t& centre):
     radius_(radius),
     dx_(true_centre.x - centre.x),
     dy_(true_centre.y - centre.y),
@@ -29,7 +30,7 @@ namespace budakov
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {2 * radius_, 2 * radius_, {center_.x - dx_, center_.y - dy_} };
+    return {two * radius_, two * radius_, {center_.x - dx_, center_.y - dy_} };
   }
 
   void Bubble::move(const point_t& target) noexcept
@@ -38,13 +39,13 @@ namespace budakov
     center_.y = target.y;
   }
 
-  void Bubble::move(const double mv_x, const double mv_y) noexcept
+  void Bubble::move(double mv_x, double mv_y) noexcept
   {
     center_.x += mv_x;
     center_.y += mv_y;
   }
 
-  void Bubble::scale(const double factor)
+  void Bubble::scale(double factor)
   {
     if (factor <= 0)
     {
