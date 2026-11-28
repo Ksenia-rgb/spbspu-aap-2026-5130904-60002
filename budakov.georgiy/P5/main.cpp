@@ -5,10 +5,8 @@
 #include "bubble.hpp"
 #include "complexquad.hpp"
 
-namespace budakov
+namespace
 {
-  const int SIZE = 3;
-
   const double zero = 0.0;
   const double half = 0.5;
   const double two = 2.0;
@@ -16,7 +14,11 @@ namespace budakov
   const double four = 4.0;
   const double twelve = 12.0;
   const double twenty = 20.0;
+}
 
+namespace budakov
+{
+  const int SIZE = 3;
 
   void freeShapes(Shape** arr, int size)
   {
@@ -111,9 +113,9 @@ int main()
   try
   {
     shps = new budakov::Shape*[size]();
-    shps[0] = new budakov::Rectangle(budakov::twelve, budakov::twenty, {budakov::two, budakov::two});
-    shps[1] = new budakov::Bubble(budakov::three, {budakov::three, budakov::three}, {budakov::four, budakov::three});
-    shps[2] = new budakov::Complexquad({budakov::zero, budakov::zero}, {budakov::four, budakov::four}, {budakov::four, budakov::zero}, {budakov::zero, budakov::four});
+    shps[0] = new budakov::Rectangle(twelve, twenty, {two, two});
+    shps[1] = new budakov::Bubble(three, {three, three}, {four, three});
+    shps[2] = new budakov::Complexquad({zero, zero}, {four, four}, {four, zero}, {zero, four});
 
     std::cout << "~~~~ Before ~~~~\n";
     budakov::printShapes(shps, size);
