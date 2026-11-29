@@ -59,13 +59,23 @@ namespace budakov
     double area2 = 0.0;
     if (cross1)
     {
-      area1 = half * std::abs((center_.x - p_[0].x) * (p_[3].y - p_[0].y) - (p_[3].x - p_[0].x) * (center_.y - p_[0].y));
-      area2 = half * std::abs((p_[2].x - p_[1].x) * (center_.y - p_[1].y) - (center_.x - p_[1].x) * (p_[2].y - p_[1].y));
+      const double term1 = (center_.x - p_[0].x) * (p_[3].y - p_[0].y);
+      const double term2 = (p_[3].x - p_[0].x) * (center_.y - p_[0].y);
+      area1 = half * std::abs(term1 - term2);
+
+      const double term3 = (p_[2].x - p_[1].x) * (center_.y - p_[1].y);
+      const double term4 = (center_.x - p_[1].x) * (p_[2].y - p_[1].y);
+      area2 = half * std::abs(term3 - term4);
     }
     else
     {
-      area1 = half * std::abs((p_[1].x - p_[0].x) * (center_.y - p_[0].y) - (center_.x - p_[0].x) * (p_[1].y - p_[0].y));
-      area2 = half * std::abs((p_[3].x - p_[2].x) * (center_.y - p_[2].y) - (center_.x - p_[2].x) * (p_[3].y - p_[2].y));
+      const double term1 = (p_[1].x - p_[0].x) * (center_.y - p_[0].y);
+      const double term2 = (center_.x - p_[0].x) * (p_[1].y - p_[0].y);
+      area1 = half * std::abs(term1 - term2);
+
+      const double term3 = (p_[3].x - p_[2].x) * (center_.y - p_[2].y);
+      const double term4 = (center_.x - p_[2].x) * (p_[3].y - p_[2].y);
+      area2 = half * std::abs(term3 - term4);
     }
 
     if (area1 < eps || area2 < eps)
