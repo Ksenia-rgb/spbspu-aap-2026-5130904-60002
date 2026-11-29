@@ -5,7 +5,7 @@ namespace {
 constexpr double kCentroidDivisor = 3.0;
 constexpr double kHalfAreaFactor = 0.5;
 constexpr double kCenterDivisor = 2.0;
-} // namespace
+}
 namespace yushina {
 Triangle::Triangle(const point_t &p1, const point_t &p2, const point_t &p3)
     : pos_{}, p1_(p1), p2_(p2), p3_(p3) {
@@ -87,4 +87,4 @@ void Triangle::scale(double k) {
   p3_.x = pos_.x + (p3_.x - pos_.x) * k;
   p3_.y = pos_.y + (p3_.y - pos_.y) * k;
 }
-} // namespace yushina
+}

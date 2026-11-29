@@ -66,7 +66,7 @@ void printShapeInfo(yushina::Shape **shapes, int count) {
   std::cout << "  Width: " << max_x - min_x << "\n";
   std::cout << "  Height: " << max_y - min_y << "\n\n";
 }
-} // namespace
+}
 
 int main() {
   yushina::Shape *shapes[max_shapes];

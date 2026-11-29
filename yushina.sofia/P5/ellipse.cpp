@@ -6,8 +6,7 @@ namespace yushina {
 namespace {
 constexpr double pi = 3.14159265358979323846;
 constexpr double kDiameterFactor = 2.0;
-} // namespace
-
+}
 Ellipse::Ellipse(const point_t &pos, double rad_x, double rad_y)
     : pos_(pos), rad_x_(rad_x), rad_y_(rad_y) {
   if (rad_x <= 0.0 || rad_y <= 0.0) {
@@ -36,4 +35,4 @@ void Ellipse::scale(double k) {
   rad_x_ *= k;
   rad_y_ *= k;
 }
-} // namespace yushina
+}

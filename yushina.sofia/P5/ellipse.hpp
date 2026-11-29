@@ -19,6 +19,5 @@ private:
   double rad_x_;
   double rad_y_;
 };
-} // namespace yushina
-
+}
 #endif
