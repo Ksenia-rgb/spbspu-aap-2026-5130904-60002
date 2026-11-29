@@ -6,15 +6,15 @@
 
 namespace kazbanov
 {
-  class compositeShape
+  class CompositeShape
   {
   public:
-    compositeShape();
-    compositeShape(const compositeShape& other);
-    compositeShape(compositeShape&& other) noexcept;
-    compositeShape& operator=(const compositeShape& other);
-    compositeShape& operator=(compositeShape&& other) noexcept;
-    ~compositeShape();
+    CompositeShape();
+    CompositeShape(const CompositeShape& other);
+    CompositeShape(CompositeShape&& other) noexcept;
+    CompositeShape& operator=(const CompositeShape& other);
+    CompositeShape& operator=(CompositeShape&& other) noexcept;
+    ~CompositeShape();
 
     void preappend(Shape* shape);
     void append(Shape* shape);
@@ -43,7 +43,7 @@ namespace kazbanov
     const Shape& get(size_t index) const noexcept;
 
   private:
-    void swap(compositeShape& shape) noexcept;
+    void swap(CompositeShape& shape) noexcept;
 
     Shape** shapes_;
     size_t size_;

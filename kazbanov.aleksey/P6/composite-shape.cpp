@@ -2,14 +2,14 @@
 
 namespace kazbanov
 {
-  compositeShape::compositeShape():
+  CompositeShape::CompositeShape():
     shapes_(nullptr),
     size_(0),
     capacity_(0)
   {
   }
 
-  compositeShape::compositeShape(const compositeShape& other):
+  CompositeShape::CompositeShape(const CompositeShape& other):
     shapes_(new Shape*[other.capacity_]()),
     size_(other.size_),
     capacity_(other.capacity_)
@@ -28,7 +28,7 @@ namespace kazbanov
     }
   }
 
-  compositeShape::compositeShape(compositeShape&& other) noexcept:
+  CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
     shapes_(nullptr),
     size_(0),
     capacity_(0)
@@ -36,14 +36,14 @@ namespace kazbanov
     swap(other);
   }
 
-  compositeShape& compositeShape::operator=(const compositeShape& other)
+  CompositeShape& CompositeShape::operator=(const CompositeShape& other)
   {
-    compositeShape temp(other);
+    CompositeShape temp(other);
     swap(temp);
     return *this;
   }
 
-  compositeShape& compositeShape::operator=(compositeShape&& other) noexcept
+  CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
   {
     if (this != &other)
     {
@@ -53,7 +53,7 @@ namespace kazbanov
     return *this;
   }
 
-  compositeShape::~compositeShape()
+  CompositeShape::~CompositeShape()
   {
     for (size_t i = 0; i < size_; i++)
     {
@@ -62,17 +62,17 @@ namespace kazbanov
     delete[] shapes_;
   }
 
-  void compositeShape::preappend(Shape* shape)
+  void CompositeShape::preappend(Shape* shape)
   {
     add(0, shape);
   }
 
-  void compositeShape::append(Shape* shape)
+  void CompositeShape::append(Shape* shape)
   {
     add(size_, shape);
   }
 
-  void compositeShape::add(size_t index, Shape* shape)
+  void CompositeShape::add(size_t index, Shape* shape)
   {
     if (index > size_ || shape == nullptr)
     {
@@ -90,7 +90,7 @@ namespace kazbanov
     size_++;
   }
 
-  void compositeShape::remove(size_t index)
+  void CompositeShape::remove(size_t index)
   {
     if (index >= size_)
     {
@@ -105,17 +105,17 @@ namespace kazbanov
     shapes_[size_] = nullptr;
   }
 
-  void compositeShape::dropFirst()
+  void CompositeShape::dropFirst()
   {
     remove(0);
   }
 
-  void compositeShape::dropLast()
+  void CompositeShape::dropLast()
   {
     remove(size_ - 1);
   }
 
-  void compositeShape::clear() noexcept
+  void CompositeShape::clear() noexcept
   {
     for (size_t i = 0; i < size_; i++)
     {
@@ -127,17 +127,17 @@ namespace kazbanov
     capacity_ = 0;
   }
 
-  size_t compositeShape::size() const noexcept
+  size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
 
-  bool compositeShape::empty() const noexcept
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }
 
-  void compositeShape::reserve(size_t new_cap)
+  void CompositeShape::reserve(size_t new_cap)
   {
     Shape** const new_shapes = new Shape*[new_cap];
     for (size_t i = 0; i < size_; i++)
@@ -149,7 +149,7 @@ namespace kazbanov
     capacity_ = new_cap;
   }
 
-  void compositeShape::shrink()
+  void CompositeShape::shrink()
   {
     if (size_ == capacity_)
     {
@@ -169,32 +169,32 @@ namespace kazbanov
     capacity_ = size_;
   }
 
-  size_t compositeShape::capacity() const noexcept
+  size_t CompositeShape::capacity() const noexcept
   {
     return capacity_;
   }
 
-  Shape& compositeShape::first()
+  Shape& CompositeShape::first()
   {
     return at(0);
   }
 
-  const Shape& compositeShape::first() const
+  const Shape& CompositeShape::first() const
   {
     return at(0);
   }
 
-  Shape& compositeShape::last()
+  Shape& CompositeShape::last()
   {
     return at(size_ - 1);
   }
 
-  const Shape& compositeShape::last() const
+  const Shape& CompositeShape::last() const
   {
     return at(size_ - 1);
   }
 
-  Shape& compositeShape::at(size_t index)
+  Shape& CompositeShape::at(size_t index)
   {
     if (index >= size_)
     {
@@ -203,7 +203,7 @@ namespace kazbanov
     return *shapes_[index];
   }
 
-  const Shape& compositeShape::at(size_t index) const
+  const Shape& CompositeShape::at(size_t index) const
   {
     if (index >= size_)
     {
@@ -212,17 +212,17 @@ namespace kazbanov
     return *shapes_[index];
   }
 
-  Shape& compositeShape::get(size_t index) noexcept
+  Shape& CompositeShape::get(size_t index) noexcept
   {
     return *shapes_[index];
   }
 
-  const Shape& compositeShape::get(size_t index) const noexcept
+  const Shape& CompositeShape::get(size_t index) const noexcept
   {
     return *shapes_[index];
   }
 
-  void compositeShape::swap(compositeShape& other) noexcept
+  void CompositeShape::swap(CompositeShape& other) noexcept
   {
     std::swap(size_, other.size_);
     std::swap(capacity_, other.capacity_);
