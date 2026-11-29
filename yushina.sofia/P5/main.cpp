@@ -32,9 +32,7 @@ void printShapeInfo(yushina::Shape **shapes, int count) {
     const yushina::rectangle_t frame = shapes[i]->getFrameRect();
 
     std::cout << "Shape " << i + 1 << ":\n";
-    std::cout << "  Area: " << area << "\n";
-
-    std::cout << "  Frame: Center (" << frame.pos.x << ", " << frame.pos.y
+    std::cout << "  Area: " << area << "\n";    std::cout << "  Frame: Center (" << frame.pos.x << ", " << frame.pos.y
               << "), "
               << "W: " << frame.width << ", H: " << frame.height << "\n";
 
@@ -66,9 +64,7 @@ void printShapeInfo(yushina::Shape **shapes, int count) {
   std::cout << "  Width: " << max_x - min_x << "\n";
   std::cout << "  Height: " << max_y - min_y << "\n\n";
 }
-}
-
-int main() {
+}int main() {
   yushina::Shape *shapes[max_shapes];
   int count = 0;
 
@@ -102,8 +98,7 @@ int main() {
   if (!(std::cin >> k) || k <= 0.0) {
     std::cerr << "Error: invalid scale coefficient\n";
 
-    for (int i = 0; i < count; ++i) {
-      delete shapes[i];
+    for (int i = 0; i < count; ++i) {      delete shapes[i];
     }
 
     return 1;

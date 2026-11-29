@@ -31,7 +31,6 @@ void Rectangle::scale(double k) {
   if (k <= 0.0) {
     throw std::invalid_argument("Error");
   }
-
   width_ *= k;
   height_ *= k;
 }

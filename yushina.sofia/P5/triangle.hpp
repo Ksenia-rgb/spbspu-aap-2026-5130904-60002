@@ -23,5 +23,4 @@ private:
   void updateCentroid();
 };
 }
-
 #endif
