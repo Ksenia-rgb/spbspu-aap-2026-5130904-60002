@@ -53,8 +53,7 @@ namespace gorkova
       max_y = std::max(max_y, frame.pos.y + frame.height * Half);
     }
 
-    return {max_x - min_x, max_y - min_y,
-           {(min_x + max_x) * Half, (min_y + max_y) * Half}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) * Half, (min_y + max_y) * Half}};
   }
 
   void printShapesInfo(Shape* const* shapes, std::size_t count)
@@ -71,14 +70,18 @@ namespace gorkova
       const rectangle_t frame = shapes[i]->getFrameRect();
       total_area += area;
 
-      std::cout << "Shape " << (i + 1) << ": area = " << area
-                << ", frame : width: " << frame.width << ", height: " << frame.height
-                << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+      std::cout << "Shape " << (i + 1) << ": area = "
+                << area
+                << ", frame : width: " << frame.width
+                << ", height: " << frame.height
+                << ", center: (" << frame.pos.x
+                << ", " << frame.pos.y << ")\n";
     }
 
     const rectangle_t total_frame = getTotalFrameRect(shapes, count);
     std::cout << "Total area : " << total_area << "\n";
-    std::cout << "Total frame : width: " << total_frame.width
+    std::cout << "Total frame : width: "
+              << total_frame.width
               << ", height: " << total_frame.height << ", center: ("
               << total_frame.pos.x << ", " << total_frame.pos.y << ")\n";
   }
@@ -109,7 +112,7 @@ int main()
   gorkova::Shape** shapes = nullptr;
   try
   {
-    shapes = new gorkova::Shape* [gorkova::SHAPES_COUNT]{};
+    shapes = new gorkova::Shape*[gorkova::SHAPES_COUNT]{};
     shapes[0] = new gorkova::Rectangle(six, five, {one, two});
     shapes[1] = new gorkova::Xquare(three, {-two, one});
     shapes[2] = new gorkova::Rubber(one, three, {zero, zero}, {one, zero});
