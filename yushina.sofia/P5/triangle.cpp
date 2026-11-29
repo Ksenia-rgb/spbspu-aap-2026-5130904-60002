@@ -1,23 +1,27 @@
 #include "triangle.hpp"
 
 #include <stdexcept>
-
+namespace {
+constexpr double kCentroidDivisor = 3.0;
+constexpr double kHalfAreaFactor = 0.5;
+constexpr double kCenterDivisor = 2.0;
+} // namespace
 namespace yushina {
 Triangle::Triangle(const point_t &p1, const point_t &p2, const point_t &p3)
     : pos_{}, p1_(p1), p2_(p2), p3_(p3) {
-  update_centroid();
+  updateCentroid();
 }
 
-void Triangle::update_centroid() {
-  pos_.x = (p1_.x + p2_.x + p3_.x) / 3.0;
-  pos_.y = (p1_.y + p2_.y + p3_.y) / 3.0;
+void Triangle::updateCentroid() {
+  pos_.x = (p1_.x + p2_.x + p3_.x) / kCentroidDivisor;
+  pos_.y = (p1_.y + p2_.y + p3_.y) / kCentroidDivisor;
 }
 
 double Triangle::getArea() const {
   const double cross =
       (p2_.x - p1_.x) * (p3_.y - p1_.y) - (p3_.x - p1_.x) * (p2_.y - p1_.y);
 
-  return 0.5 * (cross < 0.0 ? -cross : cross);
+  return kHalfAreaFactor * (cross < 0.0 ? -cross : cross);
 }
 
 rectangle_t Triangle::getFrameRect() const {
@@ -47,8 +51,8 @@ rectangle_t Triangle::getFrameRect() const {
   rectangle_t rect;
   rect.width = max_x - min_x;
   rect.height = max_y - min_y;
-  rect.pos.x = (min_x + max_x) / 2.0;
-  rect.pos.y = (min_y + max_y) / 2.0;
+  rect.pos.x = (min_x + max_x) / kCenterDivisor;
+  rect.pos.y = (min_y + max_y) / kCenterDivisor;
 
   return rect;
 }
@@ -68,7 +72,7 @@ void Triangle::move(double dx, double dy) {
   p3_.x += dx;
   p3_.y += dy;
 
-  update_centroid();
+  updateCentroid();
 }
 
 void Triangle::scale(double k) {

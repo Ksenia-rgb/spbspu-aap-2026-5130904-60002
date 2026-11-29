@@ -6,18 +6,24 @@
 namespace {
 const int max_shapes = 10;
 
-void print_shape_info(yushina::Shape **shapes, int count) {
+constexpr double kHalf = 2.0;
+constexpr double kEllipseRadX = 8.0;
+constexpr double kEllipseRadY = 3.0;
+constexpr double kTriangleX = 4.0;
+constexpr double kTriangleY = 3.0;
+
+void printShapeInfo(yushina::Shape **shapes, int count) {
   double total_area = 0.0;
 
   double min_x =
-      shapes[0]->getFrameRect().pos.x - shapes[0]->getFrameRect().width / 2.0;
+      shapes[0]->getFrameRect().pos.x - shapes[0]->getFrameRect().width / kHalf;
   double max_x =
-      shapes[0]->getFrameRect().pos.x + shapes[0]->getFrameRect().width / 2.0;
+      shapes[0]->getFrameRect().pos.x + shapes[0]->getFrameRect().width / kHalf;
 
-  double min_y =
-      shapes[0]->getFrameRect().pos.y - shapes[0]->getFrameRect().height / 2.0;
-  double max_y =
-      shapes[0]->getFrameRect().pos.y + shapes[0]->getFrameRect().height / 2.0;
+  double min_y = shapes[0]->getFrameRect().pos.y -
+                 shapes[0]->getFrameRect().height / kHalf;
+  double max_y = shapes[0]->getFrameRect().pos.y +
+                 shapes[0]->getFrameRect().height / kHalf;
 
   for (int i = 0; i < count; ++i) {
     const double area = shapes[i]->getArea();
@@ -28,15 +34,14 @@ void print_shape_info(yushina::Shape **shapes, int count) {
     std::cout << "Shape " << i + 1 << ":\n";
     std::cout << "  Area: " << area << "\n";
 
-    std::cout << "  Frame: Center ("
-                << frame.pos.x << ", " << frame.pos.y << "), "
-                << "W: " << frame.width
-                << ", H: " << frame.height << "\n";
+    std::cout << "  Frame: Center (" << frame.pos.x << ", " << frame.pos.y
+              << "), "
+              << "W: " << frame.width << ", H: " << frame.height << "\n";
 
-    const double left = frame.pos.x - frame.width / 2.0;
-    const double right = frame.pos.x + frame.width / 2.0;
-    const double bottom = frame.pos.y - frame.height / 2.0;
-    const double top = frame.pos.y + frame.height / 2.0;
+    const double left = frame.pos.x - frame.width / kHalf;
+    const double right = frame.pos.x + frame.width / kHalf;
+    const double bottom = frame.pos.y - frame.height / kHalf;
+    const double top = frame.pos.y + frame.height / kHalf;
 
     if (left < min_x) {
       min_x = left;
@@ -55,8 +60,8 @@ void print_shape_info(yushina::Shape **shapes, int count) {
   std::cout << "Total Area: " << total_area << "\n";
 
   std::cout << "Overall Frame:\n";
-  std::cout << "  Center: (" << (min_x + max_x) / 2.0 << ", "
-            << (min_y + max_y) / 2.0 << ")\n";
+  std::cout << "  Center: (" << (min_x + max_x) / kHalf << ", "
+            << (min_y + max_y) / kHalf << ")\n";
 
   std::cout << "  Width: " << max_x - min_x << "\n";
   std::cout << "  Height: " << max_y - min_y << "\n\n";
@@ -67,14 +72,15 @@ int main() {
   yushina::Shape *shapes[max_shapes];
   int count = 0;
 
-  shapes[count++] = new yushina::Ellipse(yushina::point_t{0.0, 0.0}, 8.0, 3.0);
+  shapes[count++] = new yushina::Ellipse(yushina::point_t{0.0, 0.0},
+                                         kEllipseRadX, kEllipseRadY);
 
   shapes[count++] = new yushina::Triangle(yushina::point_t{0.0, 0.0},
-                                          yushina::point_t{4.0, 0.0},
-                                          yushina::point_t{0.0, 3.0});
+                                          yushina::point_t{kTriangleX, 0.0},
+                                          yushina::point_t{0.0, kTriangleY});
 
   std::cout << "Before Scaling:\n";
-  print_shape_info(shapes, count);
+  printShapeInfo(shapes, count);
 
   yushina::point_t scale_center{};
   double k = 1.0;
@@ -114,7 +120,7 @@ int main() {
   }
 
   std::cout << "\nAfter Scaling:\n";
-  print_shape_info(shapes, count);
+  printShapeInfo(shapes, count);
 
   for (int i = 0; i < count; ++i) {
     delete shapes[i];
