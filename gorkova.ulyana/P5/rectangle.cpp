@@ -3,8 +3,8 @@
 
 namespace gorkova
 {
-  Rectangle::Rectangle(double width, double height, const point_t& pos)
-  : rectangle_{width, height, pos}
+  Rectangle::Rectangle(double width, double height, const point_t& pos):
+  rectangle_{width, height, pos}
   {
     if (rectangle_.width <= 0.0 || rectangle_.height <= 0.0)
     {

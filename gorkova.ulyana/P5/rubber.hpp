@@ -8,8 +8,7 @@ namespace gorkova
   class Rubber: public Shape
   {
   public:
-    Rubber(double inner_r, double outer_r,
-           const point_t& inner_c, const point_t&  outer_c);
+    Rubber(double inner_r, double outer_r, const point_t& inner_c, const point_t&  outer_c);
     virtual ~Rubber() = default;
 
     double getArea() const override;
