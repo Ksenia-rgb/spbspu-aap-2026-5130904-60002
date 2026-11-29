@@ -10,7 +10,7 @@ namespace kazbanov
   }
 
   compositeShape::compositeShape(const compositeShape& other):
-    shapes_(new Shape*[capacity_]()),
+    shapes_(new Shape*[other.capacity_]()),
     size_(other.size_),
     capacity_(other.capacity_)
   {
