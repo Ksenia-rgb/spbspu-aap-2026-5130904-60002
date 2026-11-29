@@ -4,62 +4,67 @@
 #include "triangle.hpp"
 
 namespace {
-const int MAX_SHAPES = 10;
+const int max_shapes = 10;
 
-void printShapeInfo(yushina::Shape **shapes, int count) {
-  double totalArea = 0.0;
+void print_shape_info(yushina::Shape **shapes, int count) {
+  double total_area = 0.0;
 
-  double minX =
+  double min_x =
       shapes[0]->getFrameRect().pos.x - shapes[0]->getFrameRect().width / 2.0;
-  double maxX =
+  double max_x =
       shapes[0]->getFrameRect().pos.x + shapes[0]->getFrameRect().width / 2.0;
 
-  double minY =
+  double min_y =
       shapes[0]->getFrameRect().pos.y - shapes[0]->getFrameRect().height / 2.0;
-  double maxY =
+  double max_y =
       shapes[0]->getFrameRect().pos.y + shapes[0]->getFrameRect().height / 2.0;
 
   for (int i = 0; i < count; ++i) {
-    double area = shapes[i]->getArea();
-    totalArea += area;
+    const double area = shapes[i]->getArea();
+    total_area += area;
 
-    yushina::rectangle_t frame = shapes[i]->getFrameRect();
+    const yushina::rectangle_t frame = shapes[i]->getFrameRect();
 
     std::cout << "Shape " << i + 1 << ":\n";
     std::cout << "  Area: " << area << "\n";
 
-    std::cout << "  Frame: Center (" << frame.pos.x << ", " << frame.pos.y
-              << "), "
-              << "W: " << frame.width << ", H: " << frame.height << "\n";
+    std::cout << "  Frame: Center ("
+                « frame.pos.x « ", " « frame.pos.y « "), "
+                « "W: " « frame.width
+                « ", H: " « frame.height « "\n";
 
-    double left = frame.pos.x - frame.width / 2.0;
-    double right = frame.pos.x + frame.width / 2.0;
-    double bottom = frame.pos.y - frame.height / 2.0;
-    double top = frame.pos.y + frame.height / 2.0;
+    const double left = frame.pos.x - frame.width / 2.0;
+    const double right = frame.pos.x + frame.width / 2.0;
+    const double bottom = frame.pos.y - frame.height / 2.0;
+    const double top = frame.pos.y + frame.height / 2.0;
 
-    if (left < minX)
-      minX = left;
-    if (right > maxX)
-      maxX = right;
-    if (bottom < minY)
-      minY = bottom;
-    if (top > maxY)
-      maxY = top;
+    if (left < min_x) {
+      min_x = left;
+    }
+    if (right > max_x) {
+      max_x = right;
+    }
+    if (bottom < min_y) {
+      min_y = bottom;
+    }
+    if (top > max_y) {
+      max_y = top;
+    }
   }
 
-  std::cout << "Total Area: " << totalArea << "\n";
+  std::cout << "Total Area: " << total_area << "\n";
 
   std::cout << "Overall Frame:\n";
-  std::cout << "  Center: (" << (minX + maxX) / 2.0 << ", "
-            << (minY + maxY) / 2.0 << ")\n";
+  std::cout << "  Center: (" << (min_x + max_x) / 2.0 << ", "
+            << (min_y + max_y) / 2.0 << ")\n";
 
-  std::cout << "  Width: " << maxX - minX << "\n";
-  std::cout << "  Height: " << maxY - minY << "\n\n";
+  std::cout << "  Width: " << max_x - min_x << "\n";
+  std::cout << "  Height: " << max_y - min_y << "\n\n";
 }
 } // namespace
 
 int main() {
-  yushina::Shape *shapes[MAX_SHAPES];
+  yushina::Shape *shapes[max_shapes];
   int count = 0;
 
   shapes[count++] = new yushina::Ellipse(yushina::point_t{0.0, 0.0}, 8.0, 3.0);
@@ -69,14 +74,14 @@ int main() {
                                           yushina::point_t{0.0, 3.0});
 
   std::cout << "Before Scaling:\n";
-  printShapeInfo(shapes, count);
+  print_shape_info(shapes, count);
 
-  yushina::point_t scaleCenter{};
+  yushina::point_t scale_center{};
   double k = 1.0;
 
   std::cout << "Enter scaling center (x y): ";
 
-  if (!(std::cin >> scaleCenter.x >> scaleCenter.y)) {
+  if (!(std::cin >> scale_center.x >> scale_center.y)) {
     std::cerr << "Error: invalid scaling center\n";
 
     for (int i = 0; i < count; ++i) {
@@ -99,17 +104,17 @@ int main() {
   }
 
   for (int i = 0; i < count; ++i) {
-    yushina::rectangle_t frame = shapes[i]->getFrameRect();
+    const yushina::rectangle_t frame = shapes[i]->getFrameRect();
 
-    double dx = (k - 1.0) * (frame.pos.x - scaleCenter.x);
-    double dy = (k - 1.0) * (frame.pos.y - scaleCenter.y);
+    const double dx = (k - 1.0) * (frame.pos.x - scale_center.x);
+    const double dy = (k - 1.0) * (frame.pos.y - scale_center.y);
 
     shapes[i]->scale(k);
     shapes[i]->move(dx, dy);
   }
 
   std::cout << "\nAfter Scaling:\n";
-  printShapeInfo(shapes, count);
+  print_shape_info(shapes, count);
 
   for (int i = 0; i < count; ++i) {
     delete shapes[i];
