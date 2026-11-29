@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace bikina {
-  class Rectangle: public Shape {
+namespace bikina
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(double w, double h, const point_t &pos);
     Rectangle(const point_t &p1, const point_t &p2);

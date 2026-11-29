@@ -3,7 +3,8 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bikina {
+namespace bikina
+{
   constexpr double two = 2.0;
 
   Bubble::Bubble(double radius, const point_t &circle_pos, const point_t &figure_pos):
@@ -11,18 +12,21 @@ namespace bikina {
     circle_pos_(circle_pos),
     figure_pos_(figure_pos)
   {
-    if (!std::isfinite(radius_) || radius_ <= 0.0) {
+    if (!std::isfinite(radius_) || radius_ <= 0.0)
+    {
       throw std::invalid_argument("Incorrect input. Radius must be positive");
     }
     if (!std::isfinite(circle_pos_.x) || !std::isfinite(circle_pos_.y) || !std::isfinite(figure_pos_.x)
-        || !std::isfinite(figure_pos_.y)) {
+        || !std::isfinite(figure_pos_.y))
+    {
       throw std::invalid_argument("Incorrect position");
     }
 
     const double dx = circle_pos_.x - figure_pos_.x;
     const double dy = circle_pos_.y - figure_pos_.y;
     const double distance = std::hypot(dx, dy);
-    if (distance == 0.0 || distance >= radius_) {
+    if (distance == 0.0 || distance >= radius_)
+    {
       throw std::invalid_argument("Figure center must be inside the circle and differ from its center");
     }
   }
@@ -40,7 +44,8 @@ namespace bikina {
 
   void Bubble::move(const point_t &new_pos)
   {
-    if (!std::isfinite(new_pos.x) || !std::isfinite(new_pos.y)) {
+    if (!std::isfinite(new_pos.x) || !std::isfinite(new_pos.y))
+    {
       throw std::invalid_argument("Incorrect position");
     }
     const double dx = new_pos.x - figure_pos_.x;
@@ -52,7 +57,8 @@ namespace bikina {
 
   void Bubble::move(double x, double y)
   {
-    if (!std::isfinite(x) || !std::isfinite(y)) {
+    if (!std::isfinite(x) || !std::isfinite(y))
+    {
       throw std::invalid_argument("Incorrect displacement");
     }
     circle_pos_.x += x;
@@ -63,7 +69,8 @@ namespace bikina {
 
   void Bubble::scale(double factor)
   {
-    if (!std::isfinite(factor) || factor <= 0.0) {
+    if (!std::isfinite(factor) || factor <= 0.0)
+    {
       throw std::invalid_argument("Incorrect input. Factor must be positive");
     }
     circle_pos_.x = figure_pos_.x + (circle_pos_.x - figure_pos_.x) * factor;

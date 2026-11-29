@@ -3,7 +3,8 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bikina {
+namespace bikina
+{
   constexpr double two = 2.0;
 
   Rectangle::Rectangle(double w, double h, const point_t &pos):
@@ -11,10 +12,12 @@ namespace bikina {
     height_(h),
     center_(pos)
   {
-    if (!std::isfinite(w) || !std::isfinite(h) || w <= 0.0 || h <= 0.0) {
+    if (!std::isfinite(w) || !std::isfinite(h) || w <= 0.0 || h <= 0.0)
+    {
       throw std::invalid_argument("Incorrect input. Width and height must be positive");
     }
-    if (!std::isfinite(pos.x) || !std::isfinite(pos.y)) {
+    if (!std::isfinite(pos.x) || !std::isfinite(pos.y))
+    {
       throw std::invalid_argument("Incorrect position");
     }
   }
@@ -25,7 +28,8 @@ namespace bikina {
     center_({(p1.x + p2.x) / two, (p1.y + p2.y) / two})
   {
     if (!std::isfinite(p1.x) || !std::isfinite(p1.y) || !std::isfinite(p2.x) || !std::isfinite(p2.y) || (p1.x == p2.x)
-        || (p1.y == p2.y)) {
+        || (p1.y == p2.y))
+    {
       throw std::invalid_argument("Incorrect input. Two points must form a rectangle");
     }
   }
@@ -42,7 +46,8 @@ namespace bikina {
 
   void Rectangle::move(const point_t &new_pos)
   {
-    if (!std::isfinite(new_pos.x) || !std::isfinite(new_pos.y)) {
+    if (!std::isfinite(new_pos.x) || !std::isfinite(new_pos.y))
+    {
       throw std::invalid_argument("Incorrect position");
     }
     center_ = new_pos;
@@ -50,7 +55,8 @@ namespace bikina {
 
   void Rectangle::move(double x, double y)
   {
-    if (!std::isfinite(x) || !std::isfinite(y)) {
+    if (!std::isfinite(x) || !std::isfinite(y))
+    {
       throw std::invalid_argument("Incorrect displacement");
     }
     center_.x += x;
@@ -59,7 +65,8 @@ namespace bikina {
 
   void Rectangle::scale(double factor)
   {
-    if (!std::isfinite(factor) || factor <= 0.0) {
+    if (!std::isfinite(factor) || factor <= 0.0)
+    {
       throw std::invalid_argument("Incorrect input. Factor must be positive");
     }
     width_ *= factor;

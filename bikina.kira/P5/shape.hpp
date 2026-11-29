@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace bikina {
-  class Shape {
+namespace bikina
+{
+  class Shape
+  {
   public:
     virtual double getArea() const = 0;
     virtual rectangle_t getFrameRect() const = 0;

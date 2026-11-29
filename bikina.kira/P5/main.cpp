@@ -9,13 +9,16 @@
 #include "shape.hpp"
 #include "xquare.hpp"
 
-namespace bikina {
+namespace bikina
+{
   rectangle_t getAllFrameRect(const Shape *const *shapes, size_t count)
   {
-    if (!shapes || count == 0) {
+    if (!shapes || count == 0)
+    {
       throw std::invalid_argument("Empty shapes array");
     }
-    if (!shapes[0]) {
+    if (!shapes[0])
+    {
       throw std::invalid_argument("Null shape pointer");
     }
 
@@ -26,8 +29,10 @@ namespace bikina {
     double min_y = rect.pos.y - rect.height / divisor;
     double max_y = rect.pos.y + rect.height / divisor;
 
-    for (size_t i = 1; i < count; i++) {
-      if (!shapes[i]) {
+    for (size_t i = 1; i < count; i++)
+    {
+      if (!shapes[i])
+      {
         throw std::invalid_argument("Null shape pointer");
       }
       rect = shapes[i]->getFrameRect();
@@ -36,16 +41,20 @@ namespace bikina {
       const double bottom = rect.pos.y - rect.height / divisor;
       const double top = rect.pos.y + rect.height / divisor;
 
-      if (left < min_x) {
+      if (left < min_x)
+      {
         min_x = left;
       }
-      if (right > max_x) {
+      if (right > max_x)
+      {
         max_x = right;
       }
-      if (bottom < min_y) {
+      if (bottom < min_y)
+      {
         min_y = bottom;
       }
-      if (top > max_y) {
+      if (top > max_y)
+      {
         max_y = top;
       }
     }
@@ -54,13 +63,16 @@ namespace bikina {
 
   void printShapes(const Shape *const *shapes, size_t count)
   {
-    if (!shapes || count == 0) {
+    if (!shapes || count == 0)
+    {
       throw std::invalid_argument("Empty shapes array");
     }
 
     double result = 0.0;
-    for (size_t i = 0; i < count; i++) {
-      if (!shapes[i]) {
+    for (size_t i = 0; i < count; i++)
+    {
+      if (!shapes[i])
+      {
         throw std::invalid_argument("Null shape pointer");
       }
       const rectangle_t rect = shapes[i]->getFrameRect();
@@ -84,15 +96,19 @@ namespace bikina {
 
   void scaleShapes(Shape **shapes, size_t count, double factor, const point_t &scale_center)
   {
-    if (!shapes || count == 0) {
+    if (!shapes || count == 0)
+    {
       throw std::invalid_argument("Empty shapes array");
     }
-    if (!std::isfinite(factor) || factor <= 0.0 || !std::isfinite(scale_center.x) || !std::isfinite(scale_center.y)) {
+    if (!std::isfinite(factor) || factor <= 0.0 || !std::isfinite(scale_center.x) || !std::isfinite(scale_center.y))
+    {
       throw std::invalid_argument("Incorrect scaling parameters");
     }
 
-    for (size_t i = 0; i < count; i++) {
-      if (!shapes[i]) {
+    for (size_t i = 0; i < count; i++)
+    {
+      if (!shapes[i])
+      {
         throw std::invalid_argument("Null shape pointer");
       }
 
@@ -112,10 +128,12 @@ namespace bikina {
 
   void deleteShapes(Shape **shapes, size_t count)
   {
-    if (!shapes) {
+    if (!shapes)
+    {
       return;
     }
-    for (size_t i = 0; i < count; i++) {
+    for (size_t i = 0; i < count; i++)
+    {
       delete shapes[i];
       shapes[i] = nullptr;
     }
@@ -126,7 +144,8 @@ int main()
 {
   const size_t count = 3;
   bikina::Shape *shapes[count]{};
-  try {
+  try
+  {
     const double rect_w = 10.0;
     const double rect_h = 5.0;
     const bikina::point_t rect_pos{0.0, 0.0};
@@ -148,7 +167,8 @@ int main()
     double factor = 1.0;
     bikina::point_t scale_center{0.0, 0.0};
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor) || !std::isfinite(scale_center.x)
-        || !std::isfinite(scale_center.y) || !std::isfinite(factor) || factor <= 0.0) {
+        || !std::isfinite(scale_center.y) || !std::isfinite(factor) || factor <= 0.0)
+    {
       throw std::invalid_argument("Incorrect input!!!");
     }
 
@@ -159,7 +179,9 @@ int main()
     bikina::printShapes(shapes, count);
 
     bikina::deleteShapes(shapes, count);
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception &e)
+  {
     bikina::deleteShapes(shapes, count);
     std::cerr << "Error: " << e.what() << "\n";
     return 1;

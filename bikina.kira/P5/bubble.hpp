@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace bikina {
-  class Bubble: public Shape {
+namespace bikina
+{
+  class Bubble: public Shape
+  {
   public:
     Bubble(double radius, const point_t &circle_pos, const point_t &figure_pos);
     double getArea() const override;
