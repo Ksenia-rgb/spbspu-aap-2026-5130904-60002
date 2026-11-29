@@ -10,7 +10,7 @@ namespace belogolov
 {
   const std::size_t arrSize = 6;
 
-  void scaleOfPoint(Shape  figures, point_t point, double k, std::size_t size)
+  void scaleOfPoint(Shape ** figures, point_t point, double k, std::size_t size)
   {
     if (k <= 0)
     {
@@ -28,7 +28,7 @@ namespace belogolov
     }
   }
 
-  double totalArea(Shape  figures, std::size_t size)
+  double totalArea(Shape ** figures, std::size_t size)
   {
     double area = 0.0;
     for (std::size_t i = 0; i < size; ++i)
@@ -38,7 +38,7 @@ namespace belogolov
     return area;
   }
 
-  rectangle_t totalFrameRect(Shape  figures, std::size_t size)
+  rectangle_t totalFrameRect(Shape ** figures, std::size_t size)
   {
     rectangle_t result = figures[0]->getFrameRect();
 
@@ -82,7 +82,7 @@ namespace belogolov
     };
   }
 
-  void printAll(Shape  figures, std::size_t size)
+  void printAll(Shape ** figures, std::size_t size)
   {
     for (std::size_t i = 0; i < size; ++i)
     {
