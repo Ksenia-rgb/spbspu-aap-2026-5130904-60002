@@ -5,19 +5,19 @@
 
 namespace yushina {
 class Ellipse : public Shape {
-private:
-  point_t pos_;
-  double radX_;
-  double radY_;
-
 public:
-  Ellipse(const point_t &pos, double radX, double radY);
+  Ellipse(const point_t &pos, double rad_x, double rad_y);
 
   double getArea() const override;
   rectangle_t getFrameRect() const override;
-  void move(const point_t &newPos) override;
+  void move(const point_t &new_pos) override;
   void move(double dx, double dy) override;
   void scale(double k) override;
+
+private:
+  point_t pos_;
+  double rad_x_;
+  double rad_y_;
 };
 } // namespace yushina
 

@@ -1,61 +1,62 @@
 #include "triangle.hpp"
+
 #include <stdexcept>
 
 namespace yushina {
 Triangle::Triangle(const point_t &p1, const point_t &p2, const point_t &p3)
-    : p1_(p1), p2_(p2), p3_(p3) {
-  updateCentroid();
+    : pos_{}, p1_(p1), p2_(p2), p3_(p3) {
+  update_centroid();
 }
 
-void Triangle::updateCentroid() {
+void Triangle::update_centroid() {
   pos_.x = (p1_.x + p2_.x + p3_.x) / 3.0;
   pos_.y = (p1_.y + p2_.y + p3_.y) / 3.0;
 }
 
 double Triangle::getArea() const {
-  double cross =
+  const double cross =
       (p2_.x - p1_.x) * (p3_.y - p1_.y) - (p3_.x - p1_.x) * (p2_.y - p1_.y);
-  if (cross < 0) {
-    cross = -cross;
-  }
-  return 0.5 * cross;
+
+  return 0.5 * (cross < 0.0 ? -cross : cross);
 }
 
 rectangle_t Triangle::getFrameRect() const {
-  double minX = p1_.x;
-  double maxX = p1_.x;
-  double minY = p1_.y;
-  double maxY = p1_.y;
+  double min_x = p1_.x;
+  double max_x = p1_.x;
+  double min_y = p1_.y;
+  double max_y = p1_.y;
 
-  if (p2_.x < minX)
-    minX = p2_.x;
-  if (p2_.x > maxX)
-    maxX = p2_.x;
-  if (p2_.y < minY)
-    minY = p2_.y;
-  if (p2_.y > maxY)
-    maxY = p2_.y;
+  if (p2_.x < min_x)
+    min_x = p2_.x;
+  if (p2_.x > max_x)
+    max_x = p2_.x;
+  if (p2_.y < min_y)
+    min_y = p2_.y;
+  if (p2_.y > max_y)
+    max_y = p2_.y;
 
-  if (p3_.x < minX)
-    minX = p3_.x;
-  if (p3_.x > maxX)
-    maxX = p3_.x;
-  if (p3_.y < minY)
-    minY = p3_.y;
-  if (p3_.y > maxY)
-    maxY = p3_.y;
+  if (p3_.x < min_x)
+    min_x = p3_.x;
+  if (p3_.x > max_x)
+    max_x = p3_.x;
+  if (p3_.y < min_y)
+    min_y = p3_.y;
+  if (p3_.y > max_y)
+    max_y = p3_.y;
 
   rectangle_t rect;
-  rect.width = maxX - minX;
-  rect.height = maxY - minY;
-  rect.pos.x = (minX + maxX) / 2.0;
-  rect.pos.y = (minY + maxY) / 2.0;
+  rect.width = max_x - min_x;
+  rect.height = max_y - min_y;
+  rect.pos.x = (min_x + max_x) / 2.0;
+  rect.pos.y = (min_y + max_y) / 2.0;
+
   return rect;
 }
 
-void Triangle::move(const point_t &newPos) {
-  double dx = newPos.x - pos_.x;
-  double dy = newPos.y - pos_.y;
+void Triangle::move(const point_t &new_pos) {
+  const double dx = new_pos.x - pos_.x;
+  const double dy = new_pos.y - pos_.y;
+
   move(dx, dy);
 }
 
@@ -66,13 +67,15 @@ void Triangle::move(double dx, double dy) {
   p2_.y += dy;
   p3_.x += dx;
   p3_.y += dy;
-  updateCentroid();
+
+  update_centroid();
 }
 
 void Triangle::scale(double k) {
-  if (k <= 0) {
+  if (k <= 0.0) {
     throw std::invalid_argument("Error");
   }
+
   p1_.x = pos_.x + (p1_.x - pos_.x) * k;
   p1_.y = pos_.y + (p1_.y - pos_.y) * k;
   p2_.x = pos_.x + (p2_.x - pos_.x) * k;
