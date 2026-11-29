@@ -3,16 +3,16 @@
 namespace kazbanov
 {
   compositeShape::compositeShape():
+    shapes_(nullptr),
     size_(0),
-    capacity_(0),
-    shapes_(nullptr)
+    capacity_(0)
   {
   }
 
   compositeShape::compositeShape(const compositeShape& other):
+    shapes_(new Shape*[capacity_]()),
     size_(other.size_),
-    capacity_(other.capacity_),
-    shapes_(new Shape*[capacity_]())
+    capacity_(other.capacity_)
   {
     try
     {
@@ -29,9 +29,9 @@ namespace kazbanov
   }
 
   compositeShape::compositeShape(compositeShape&& other) noexcept:
+    shapes_(nullptr),
     size_(0),
-    capacity_(0),
-    shapes_(nullptr)
+    capacity_(0)
   {
     swap(other);
   }
