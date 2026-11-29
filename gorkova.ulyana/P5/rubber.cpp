@@ -11,7 +11,7 @@ namespace
 namespace gorkova
 {
   Rubber::Rubber(double inner_r, double outer_r, const point_t& inner_c,
-                 const point_t& outer_c) :
+                 const point_t& outer_c):
     inner_r_(inner_r),
     outer_r_(outer_r),
     inner_c_(inner_c),
@@ -27,7 +27,7 @@ namespace gorkova
     }
 
     const double distance = std::hypot(outer_c_.x - inner_c_.x,
-    outer_c_.y - inner_c_.y);
+                                       outer_c_.y - inner_c_.y);
     if (distance == 0.0)
     {
       throw std::invalid_argument("Rubber: centers must differ");

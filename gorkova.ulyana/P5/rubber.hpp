@@ -9,7 +9,7 @@ namespace gorkova
   {
   public:
     Rubber(double inner_r, double outer_r,
-    const point_t& inner_c, const point_t&  outer_c);
+           const point_t& inner_c, const point_t&  outer_c);
     virtual ~Rubber() = default;
 
     double getArea() const override;

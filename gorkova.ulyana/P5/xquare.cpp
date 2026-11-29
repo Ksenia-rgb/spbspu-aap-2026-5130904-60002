@@ -10,8 +10,9 @@ namespace
 
 namespace gorkova
 {
-  Xquare::Xquare(double side, const point_t& pos) :
-    side_(side), pos_(pos)
+  Xquare::Xquare(double side, const point_t& pos):
+    side_(side),
+    pos_(pos)
   {
     if (side_ <= 0.0)
     {
