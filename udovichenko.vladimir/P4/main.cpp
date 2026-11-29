@@ -2,7 +2,9 @@
 #include <string>
 #include <iostream>
 #include <limits>
+#include <cctype>
 #include "ascii-string.hpp"
+#include "word-sequence.hpp"
 
 namespace udovichenko
 {
@@ -96,6 +98,41 @@ namespace udovichenko
 
     return true;
   }
+
+  bool isSpaceChar(char ch)
+  {
+    return std::isspace(static_cast< unsigned char >(ch)) != 0;
+  }
+
+  bool readInputLine(std::istream &input, WordSequence &string, bool (*is_delimiter)(char))
+  {
+    char ch = '\0';
+    ASCIIString current_word;
+    while (input.get(ch) && ch != '\n')
+    {
+      if (is_delimiter(ch))
+      {
+        if (current_word.size() != 0)
+        {
+          string.append(std::move(current_word));
+        }
+        continue;
+      }
+      current_word.append(ch);
+    }
+
+    if (current_word.size() != 0)
+    {
+      string.append(std::move(current_word));
+    }
+    if (string.size() == 0 && input.eof())
+    {
+      return false;
+    }
+
+
+    return true;
+  }
 }
 
 int main()
@@ -104,15 +141,18 @@ int main()
   const udovichenko::ASCIIString HAS_SAME_STRING{"abs"};
   try
   {
-    udovichenko::ASCIIString input_string;
-    if (!udovichenko::readInputLine(std::cin, input_string))
+    udovichenko::WordSequence word_sequence;
+    if (!udovichenko::readInputLine(std::cin, word_sequence, udovichenko::isSpaceChar))
     {
       std::cerr << "Failed to read string" << '\n';
       return 1;
     }
-    const udovichenko::ASCIIString result = udovichenko::getCommonSymbolsString(input_string, COMMON_SYMBOLS_STR);
-    std::cout << result.cStr() << '\n';
-    std::cout << udovichenko::hasSameChars(input_string, HAS_SAME_STRING) << '\n';
+    for (size_t i = 0; i < word_sequence.size(); i++)
+    {
+      std::cout << "Values for word: " << word_sequence[i].cStr() << '\n';
+      std::cout << udovichenko::getCommonSymbolsString(word_sequence[i], COMMON_SYMBOLS_STR).cStr() << '\n';
+      std::cout << udovichenko::hasSameChars(word_sequence[i], HAS_SAME_STRING) << "\n\n";
+    }
   }
   catch (const std::exception &e)
   {
