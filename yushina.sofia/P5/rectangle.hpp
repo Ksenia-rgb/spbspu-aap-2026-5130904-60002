@@ -19,6 +19,6 @@ private:
   double width_;
   double height_;
 };
-} // namespace yushina
+}
 
 #endif

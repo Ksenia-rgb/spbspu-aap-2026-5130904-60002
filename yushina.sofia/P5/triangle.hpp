@@ -22,6 +22,6 @@ private:
 
   void updateCentroid();
 };
-} // namespace yushina
+}
 
 #endif
