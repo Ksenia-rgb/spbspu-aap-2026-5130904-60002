@@ -20,5 +20,4 @@ private:
   double height_;
 };
 }
-
 #endif
