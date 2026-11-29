@@ -97,7 +97,8 @@ namespace budakov
     {
       const rectangle_t rect = arr[i]->getFrameRect();
       std::cout << "Frame Rectangles: \n";
-      std::cout << i + 1 << ") Height: " << rect.height << ", Width: " << rect.width << ", Center: " << rect.pos.x << " " << rect.pos.y << "\n";
+      std::cout << i + 1 << ") Height: " << rect.height << ", Width: " << rect.width;
+      std::cout << ", Center: " << rect.pos.x << " " << rect.pos.y << "\n";
     }
     const rectangle_t sum_rect = getSumFrameRect(arr, size);
     std::cout << "Sum Frame Rectangle: \n";
@@ -136,7 +137,7 @@ int main()
     std::cout << "~~~~ After ~~~~\n";
     budakov::printShapes(shps, size);
   }
-  catch(const std::exception& e)
+  catch (const std::exception& e)
   {
     std::cerr << "ERROR: " << e.what();
     budakov::freeShapes(shps, size);
@@ -144,7 +145,7 @@ int main()
     return 1;
   }
 
-  budakov::freeShapes(shps, size);
+  budakov::freeShapes(shps, size);  
 
   return 0;
 }
