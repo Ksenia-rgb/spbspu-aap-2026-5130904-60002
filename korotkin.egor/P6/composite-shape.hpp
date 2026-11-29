@@ -40,7 +40,7 @@ namespace korotkin
     std::size_t size() const;
 
     bool empty() const;
-    
+
   private:
     std::size_t size_;
     Shape **shapes_;
