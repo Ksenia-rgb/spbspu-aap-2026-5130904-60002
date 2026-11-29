@@ -15,7 +15,9 @@ namespace fedorov
     rectangle_t getFrameRect() const override;
     void move(point_t new_pos) override;
     void move(double delta_x, double delta_y) override;
-    void scale(double factor) override;
+    void scale(double factor);
+  protected:
+    void scaleUnsafely(double factor) override;
   private:
     point_t center_;
     double radius_x_;

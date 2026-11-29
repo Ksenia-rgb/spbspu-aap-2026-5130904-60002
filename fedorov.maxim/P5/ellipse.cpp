@@ -39,12 +39,8 @@ namespace fedorov
     center_.y += delta_y;
   }
 
-  void Ellipse::scale(const double factor)
+  void Ellipse::scaleUnsafely(const double factor)
   {
-    if (factor <= 0)
-    {
-      throw std::invalid_argument("Factor must be positive");
-    }
     radius_x_ *= factor;
     radius_y_ *= factor;
   }

@@ -1,5 +1,6 @@
 #include <stdexcept>
 #include <cstddef>
+#include <cmath>
 
 #include "polygon.hpp"
 #include "base-types.hpp"
@@ -8,7 +9,7 @@
 namespace fedorov
 {
   const int SIX = 6;
-  const int MIN_AREA = 1e-9;
+  const double MIN_AREA = 1e-9;
 
   Polygon::Polygon(point_t* const vertices, const std::size_t size):
     vertices_count_(size),
@@ -68,7 +69,16 @@ namespace fedorov
     }
   }
 
-  Polygon& Polygon::operator=(Polygon& other)
+  Polygon::Polygon(Polygon&& other) noexcept:
+    vertices_count_(other.vertices_count_),
+    vertices_(other.vertices_),
+    center_(other.center_)
+  {
+    other.vertices_ = nullptr;
+    other.vertices_count_ = 0;
+  }
+
+  Polygon& Polygon::operator=(const Polygon& other)
   {
     if (&other == this)
     {
@@ -154,12 +164,8 @@ namespace fedorov
     center_.y += delta_y;
   }
 
-  void Polygon::scale(const double factor)
+  void Polygon::scaleUnsafely(const double factor)
   {
-    if (factor <= 0)
-    {
-      throw std::invalid_argument("Factor must be positive");
-    }
     for (std::size_t i = 0; i < vertices_count_; i++)
     {
       vertices_[i].x = center_.x + (vertices_[i].x - center_.x) * factor;

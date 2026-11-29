@@ -36,13 +36,8 @@ namespace fedorov
     center_.y += delta_y;
   }
 
-  void Rectangle::scale(const double factor)
+  void Rectangle::scaleUnsafely(const double factor)
   {
-    if (factor <= 0)
-    {
-      throw std::invalid_argument("Factor must be positive");
-    }
-
     height_ *= factor;
     width_ *= factor;
   }

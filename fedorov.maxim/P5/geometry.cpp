@@ -9,20 +9,15 @@ namespace fedorov
 {
   void scaleRelative(Shape* const shape, const point_t point, const double factor)
   {
-    if (factor <= 0)
-    {
-      throw std::invalid_argument("Factor must be positive");
-    }
-
     const point_t frame_before = shape->getFrameRect().pos;
 
+    shape->scale(factor);
     shape->move(point);
 
     const point_t frame_at_point = shape->getFrameRect().pos;
     const point_t true_center
         = {frame_before.x - (frame_at_point.x - point.x), frame_before.y - (frame_at_point.y - point.y)};
 
-    shape->scale(factor);
     shape->move((true_center.x - point.x) * factor, (true_center.y - point.y) * factor);
   }
 

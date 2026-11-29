@@ -14,7 +14,9 @@ namespace fedorov
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(point_t new_pos) = 0;
     virtual void move(double delta_x, double delta_y) = 0;
-    virtual void scale(double factor) = 0;
+    void scale(double factor);
+  protected:
+    virtual void scaleUnsafely(double factor) = 0;
   };
 }
 
