@@ -13,6 +13,8 @@ namespace korotkin
   public:
     Concave(point_t a, point_t b, point_t c, point_t d);
 
+    Concave *clone() const override;
+
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;

@@ -70,6 +70,11 @@ namespace korotkin
     return VERTICES_NUMBER;
   }
 
+  Concave *Concave::clone() const
+  {
+    return new Concave(*this);
+  }
+
   double Concave::getArea() const
   {
     double sum = 0;

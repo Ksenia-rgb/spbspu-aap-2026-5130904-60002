@@ -10,6 +10,8 @@ namespace korotkin
   public:
     Ring(double outer_radius, double inner_radius, point_t center);
 
+    Ring *clone() const override;
+
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;

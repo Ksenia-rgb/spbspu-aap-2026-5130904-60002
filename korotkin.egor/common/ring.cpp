@@ -25,6 +25,11 @@ namespace korotkin
     }
   }
 
+  Ring *Ring::clone() const
+  {
+    return new Ring(*this);
+  }
+
   double Ring::getArea() const
   {
     return PI * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);

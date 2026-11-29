@@ -15,6 +15,11 @@ namespace korotkin
     }
   }
 
+  Rectangle *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
   double Rectangle::getArea() const
   {
     return width_ * height_;

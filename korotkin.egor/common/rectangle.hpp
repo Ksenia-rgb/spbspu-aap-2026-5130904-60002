@@ -10,6 +10,8 @@ namespace korotkin
   public:
     Rectangle(double width, double height, point_t center);
 
+    Rectangle *clone() const override;
+
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;
