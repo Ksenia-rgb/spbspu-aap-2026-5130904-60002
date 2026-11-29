@@ -18,7 +18,7 @@ namespace korotkin
     }
     else
     {
-      shapes_ = new Shape *[size_] {};
+      shapes_ = new Shape *[size_]();
 
       try
       {
@@ -68,7 +68,7 @@ namespace korotkin
       return *this;
     }
 
-    Shape **temp = new Shape *[other.size_] {};
+    Shape **const temp = new Shape *[other.size_]();
 
     try
     {
@@ -137,7 +137,7 @@ namespace korotkin
       throw std::out_of_range("ERROR: index must not be greater than size");
     }
 
-    Shape **temp = new Shape *[size_ + 1] {};
+    Shape **const temp = new Shape *[size_ + 1]();
 
     try
     {
@@ -245,7 +245,7 @@ namespace korotkin
     }
     else
     {
-      Shape **temp = new Shape *[size_ - 1] {};
+      Shape **const temp = new Shape *[size_ - 1]();
 
       for (std::size_t i = 0; i < index; i++)
       {
