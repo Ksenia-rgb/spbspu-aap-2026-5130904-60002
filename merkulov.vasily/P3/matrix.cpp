@@ -24,7 +24,8 @@ namespace merkulov {
 std::size_t merkulov::readDimension(std::istream & input)
 {
   long long value = 0;
-  if (!(input >> value) || (value < 0)) {
+  input >> value;
+  if (input.fail() || (value < 0)) {
     throw std::runtime_error("Invalid matrix dimensions");
   }
   if (static_cast< unsigned long long >(value) > std::numeric_limits< std::size_t >::max()) {
@@ -37,7 +38,8 @@ std::size_t merkulov::readDimension(std::istream & input)
 void merkulov::readMatrix(std::istream & input, int * matrix, std::size_t size)
 {
   for (std::size_t index = 0; index < size; ++index) {
-    if (!(input >> matrix[index])) {
+    input >> matrix[index];
+    if (input.fail()) {
       throw std::runtime_error("Invalid matrix element");
     }
     readSeparator(input);
@@ -72,5 +74,35 @@ std::size_t merkulov::findLongestColumn(const int * matrix, std::size_t rows, st
       }
     }
   }
+  return result;
+}
+
+std::size_t merkulov::processMatrix(std::istream & input, bool use_fixed_array)
+{
+  const std::size_t rows = readDimension(input);
+  const std::size_t columns = readDimension(input);
+  if ((columns != 0) && (rows > std::numeric_limits< std::size_t >::max() / columns)) {
+    throw std::runtime_error("Matrix is too large");
+  }
+  const std::size_t size = rows * columns;
+  if (use_fixed_array) {
+    const std::size_t capacity = 10000;
+    if (size > capacity) {
+      throw std::runtime_error("Matrix exceeds the fixed array capacity");
+    }
+    int matrix[capacity] = {};
+    readMatrix(input, matrix, size);
+    return findLongestColumn(matrix, rows, columns);
+  }
+  int * const matrix = new int[size];
+  std::size_t result = 0;
+  try {
+    readMatrix(input, matrix, size);
+    result = findLongestColumn(matrix, rows, columns);
+  } catch (...) {
+    delete[] matrix;
+    throw;
+  }
+  delete[] matrix;
   return result;
 }
