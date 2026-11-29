@@ -20,7 +20,7 @@ private:
   point_t p2_;
   point_t p3_;
 
-  void update_centroid();
+  void updateCentroid();
 };
 } // namespace yushina
 

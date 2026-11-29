@@ -5,7 +5,8 @@
 namespace yushina {
 namespace {
 constexpr double pi = 3.14159265358979323846;
-}
+constexpr double kDiameterFactor = 2.0;
+} // namespace
 
 Ellipse::Ellipse(const point_t &pos, double rad_x, double rad_y)
     : pos_(pos), rad_x_(rad_x), rad_y_(rad_y) {
@@ -17,7 +18,7 @@ Ellipse::Ellipse(const point_t &pos, double rad_x, double rad_y)
 double Ellipse::getArea() const { return pi * rad_x_ * rad_y_; }
 
 rectangle_t Ellipse::getFrameRect() const {
-  return {rad_x_ * 2.0, rad_y_ * 2.0, pos_};
+  return {rad_x_ * kDiameterFactor, rad_y_ * kDiameterFactor, pos_};
 }
 
 void Ellipse::move(const point_t &new_pos) { pos_ = new_pos; }

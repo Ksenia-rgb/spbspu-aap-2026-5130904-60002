@@ -13,5 +13,4 @@ struct rectangle_t {
   point_t pos;
 };
 } // namespace yushina
-
 #endif
