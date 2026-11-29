@@ -29,9 +29,9 @@ void print_shape_info(yushina::Shape **shapes, int count) {
     std::cout << "  Area: " << area << "\n";
 
     std::cout << "  Frame: Center ("
-                « frame.pos.x « ", " « frame.pos.y « "), "
-                « "W: " « frame.width
-                « ", H: " « frame.height « "\n";
+                << frame.pos.x << ", " << frame.pos.y << "), "
+                << "W: " << frame.width
+                << ", H: " << frame.height << "\n";
 
     const double left = frame.pos.x - frame.width / 2.0;
     const double right = frame.pos.x + frame.width / 2.0;
