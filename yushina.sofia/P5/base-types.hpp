@@ -1,16 +1,19 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace yushina {
-struct point_t {
-  double x;
-  double y;
-};
+namespace yushina
+{
+  struct point_t
+  {
+    double x;
+    double y;
+  };
 
-struct rectangle_t {
-  double width;
-  double height;
-  point_t pos;
-};
+  struct rectangle_t
+  {
+    double width;
+    double height;
+    point_t pos;
+  };
 }
 #endif
