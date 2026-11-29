@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace yushina
-{
-class Ellipse : public Shape
-{
+namespace yushina {
+class Ellipse : public Shape {
 public:
   Ellipse(const point_t &pos, double rad_x, double rad_y);
 

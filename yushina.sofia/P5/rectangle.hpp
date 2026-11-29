@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace yushina
-{
-class Rectangle : public Shape
-{
+namespace yushina {
+class Rectangle : public Shape {
 public:
   Rectangle(const point_t &pos, double width, double height);
 
