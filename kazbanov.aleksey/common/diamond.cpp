@@ -43,4 +43,9 @@ namespace kazbanov
     horiz_diag_ *= factor;
     vert_diag_ *= factor;
   }
+
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
 }
