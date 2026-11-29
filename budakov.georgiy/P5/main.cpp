@@ -145,7 +145,7 @@ int main()
     return 1;
   }
 
-  budakov::freeShapes(shps, size);  
+  budakov::freeShapes(shps, size);
 
   return 0;
 }
