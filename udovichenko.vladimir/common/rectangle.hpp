@@ -8,7 +8,7 @@ namespace udovichenko
   {
   public:
     Rectangle(double width, double height, const point_t &center);
-    Rectangle(const point_t &a, const point_t &b);
+    Rectangle(const point_t &bottom_left, const point_t &top_right);
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &p) override;

@@ -503,7 +503,7 @@ namespace udovichenko
     {
       return required_size;
     }
-    static constexpr std::size_t SMALL_CAPACITY = 4096;
+    constexpr std::size_t SMALL_CAPACITY = 4096;
     std::size_t new_capacity = capacity_;
     while (required_size > new_capacity)
     {

@@ -1,8 +1,8 @@
 #include <iostream>
-#include "ascii-string.hpp"
-#include "string-functions.hpp"
+#include "../common/ascii-string.hpp"
+#include "../common/string-functions.hpp"
 #include "variants.hpp"
-#include "word-sequence.hpp"
+#include "../common/word-sequence.hpp"
 
 int main()
 {

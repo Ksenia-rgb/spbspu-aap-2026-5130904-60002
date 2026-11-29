@@ -15,6 +15,8 @@ namespace udovichenko
     ASCIIString(const char *str);
     ~ASCIIString();
 
+    bool operator==(const char *str) const;
+    bool operator==(const ASCIIString &str) const;
     char &operator[](std::size_t index);
     const char &operator[](std::size_t index) const;
 

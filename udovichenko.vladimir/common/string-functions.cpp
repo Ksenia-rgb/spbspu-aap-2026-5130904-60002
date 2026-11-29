@@ -11,7 +11,7 @@ namespace udovichenko
 {
   bool readInputLine(std::istream &input, char *&buf, std::size_t &size)
   {
-    static constexpr std::size_t INITIAL_CAPACITY = 64;
+    constexpr std::size_t INITIAL_CAPACITY = 64;
     delete[] buf;
     buf = nullptr;
     std::size_t capacity = INITIAL_CAPACITY;
@@ -51,21 +51,15 @@ namespace udovichenko
     return true;
   }
 
-  bool readInputLine(std::istream &input, ASCIIString &string)
+  bool readInputLine(std::istream &input, ASCIIString &string, char delimeter)
   {
     string.erase();
     char ch = '\0';
-    while (input.get(ch) && ch != '\n')
+    while (input.get(ch) && ch != '\n' && ch != delimeter)
     {
       string.append(ch);
     }
-
-    if (string.size() == 0 && input.eof())
-    {
-      return false;
-    }
-
-    return true;
+    return string.size() != 0 || !input.eof();
   }
 
   bool readInputLine(std::istream &input, WordSequence &string, bool (*is_delimiter)(char))
@@ -89,12 +83,7 @@ namespace udovichenko
     {
       string.append(std::move(current_word));
     }
-    if (string.size() == 0 && input.eof())
-    {
-      return false;
-    }
-
-    return true;
+    return string.size() != 0 || !input.eof();
   }
 
   bool isSpaceChar(char ch)

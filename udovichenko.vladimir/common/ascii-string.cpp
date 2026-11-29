@@ -70,6 +70,16 @@ namespace udovichenko
     delete[] data_;
   }
 
+  bool ASCIIString::operator==(const char *str) const
+  {
+    return str != nullptr && std::strcmp(cStr(), str) == 0;
+  }
+
+  bool ASCIIString::operator==(const ASCIIString &str) const
+  {
+    return std::strcmp(cStr(), str.cStr()) == 0;
+  }
+
   char &ASCIIString::operator[](std::size_t index)
   {
     return data_[index];

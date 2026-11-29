@@ -1,13 +1,14 @@
 #ifndef POLYMORPH_SHAPE_HPP
 #define POLYMORPH_SHAPE_HPP
 #include "composite-shape.hpp"
-#include "../common/shape.hpp"
+#include "shape.hpp"
 
 namespace udovichenko
 {
   class PolymorphShape: public IShape, public CompositeShape
   {
   public:
+    PolymorphShape() = default;
     PolymorphShape(std::size_t capacity);
     PolymorphShape(IShape *shape);
 

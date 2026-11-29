@@ -67,9 +67,12 @@ namespace udovichenko
     for (std::size_t i = 0; i < size(); i++)
     {
       IShape &shape = get(i);
-      const point_t shape_center = shape.getFrameRect().center;
+      const point_t old_pos = shape.getFrameRect().center;
       IShape::doScale(shape, factor);
-      shape.move({center.x + (shape_center.x - center.x) * factor, center.y + (shape_center.y - center.y) * factor});
+      const point_t new_pos = shape.getFrameRect().center;
+      const double dx = center.x + (old_pos.x - center.x) * factor - new_pos.x;
+      const double dy = center.y + (old_pos.y - center.y) * factor - new_pos.y;
+      shape.move(dx, dy);
     }
   }
 

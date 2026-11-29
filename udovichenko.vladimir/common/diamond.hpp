@@ -8,6 +8,7 @@ namespace udovichenko
   {
   public:
     Diamond(double diagonal_x, double diagonal_y, const point_t &center);
+    Diamond(const point_t &left, const point_t &center, const point_t &top);
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &p) override;

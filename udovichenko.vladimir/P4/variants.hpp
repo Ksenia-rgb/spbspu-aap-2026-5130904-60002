@@ -1,6 +1,6 @@
 #ifndef VARIANTS_HPP
 #define VARIANTS_HPP
-#include "ascii-string.hpp"
+#include "../common/ascii-string.hpp"
 
 namespace udovichenko
 {

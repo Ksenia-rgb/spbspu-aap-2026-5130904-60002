@@ -8,7 +8,7 @@
 namespace udovichenko
 {
   bool readInputLine(std::istream &input, char *&buf, std::size_t &size);
-  bool readInputLine(std::istream &input, ASCIIString &string);
+  bool readInputLine(std::istream &input, ASCIIString &string, char delimiter = '\n');
   bool readInputLine(std::istream &input, WordSequence &string, bool (*is_delimiter)(char));
   bool isSpaceChar(char ch);
 }

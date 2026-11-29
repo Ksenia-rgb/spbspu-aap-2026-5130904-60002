@@ -14,6 +14,17 @@ namespace udovichenko
     }
   }
 
+  Diamond::Diamond(const point_t &left, const point_t &center, const point_t &top):
+    diagonal_x_(2 * (center.x - left.x)),
+    diagonal_y_(2 * (top.y - center.y)),
+    center_(center)
+  {
+    if (top.x != center.x || left.y != center.y || left.x >= center.x || top.y <= center.y)
+    {
+      throw std::invalid_argument("Invalid vertixes for diamond");
+    }
+  }
+
   double Diamond::getArea() const noexcept
   {
     return diagonal_x_ * diagonal_y_ / 2;
