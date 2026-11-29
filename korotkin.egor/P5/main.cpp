@@ -1,6 +1,6 @@
-#include "rectangle.hpp"
-#include "ring.hpp"
-#include "concave.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/concave.hpp"
 
 #include <iostream>
 #include <algorithm>

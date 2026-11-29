@@ -5,12 +5,12 @@
 namespace korotkin
 {
   CompositeShape::CompositeShape():
-  size_(0),
-  shapes_(nullptr)
+    size_(0),
+    shapes_(nullptr)
   {}
 
   CompositeShape::CompositeShape(const CompositeShape &other):
-  size_(other.size_)
+    size_(other.size_)
   {
     if (!other.shapes_)
     {
@@ -18,7 +18,7 @@ namespace korotkin
     }
     else
     {
-      shapes_ = new Shape*[size_]{};
+      shapes_ = new Shape *[size_] {};
 
       try
       {
@@ -42,8 +42,8 @@ namespace korotkin
   }
 
   CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
-  size_(other.size_),
-  shapes_(other.shapes_)
+    size_(other.size_),
+    shapes_(other.shapes_)
   {
     other.size_ = 0;
     other.shapes_ = nullptr;
@@ -68,7 +68,7 @@ namespace korotkin
       return *this;
     }
 
-    Shape **temp = new Shape*[other.size_]{};
+    Shape **temp = new Shape *[other.size_] {};
 
     try
     {
@@ -137,7 +137,7 @@ namespace korotkin
       throw std::out_of_range("ERROR: index must not be greater than size");
     }
 
-    Shape **temp = new Shape*[size_ + 1]{};
+    Shape **temp = new Shape *[size_ + 1] {};
 
     try
     {
@@ -170,7 +170,7 @@ namespace korotkin
     {
       throw std::out_of_range("ERROR: composite shape is empty");
     }
-    return *shapes_[0];
+    return get(0);
   }
 
   const Shape &CompositeShape::first() const
@@ -179,7 +179,7 @@ namespace korotkin
     {
       throw std::out_of_range("ERROR: composite shape is empty");
     }
-    return *shapes_[0];
+    return get(0);
   }
 
   Shape &CompositeShape::last()
@@ -188,7 +188,7 @@ namespace korotkin
     {
       throw std::out_of_range("ERROR: composite shape is empty");
     }
-    return *shapes_[size_ - 1];
+    return get(size_ - 1);
   }
 
   const Shape &CompositeShape::last() const
@@ -197,7 +197,7 @@ namespace korotkin
     {
       throw std::out_of_range("ERROR: composite shape is empty");
     }
-    return *shapes_[size_ - 1];
+    return get(size_ - 1);
   }
 
   Shape &CompositeShape::at(std::size_t index)
@@ -206,8 +206,7 @@ namespace korotkin
     {
       throw std::out_of_range("ERROR: index is out of range");
     }
-
-    return *shapes_[index];
+    return get(index);
   }
 
   const Shape &CompositeShape::at(std::size_t index) const
@@ -216,8 +215,7 @@ namespace korotkin
     {
       throw std::out_of_range("ERROR: index is out of range");
     }
-
-    return *shapes_[index];
+    return get(index);
   }
 
   Shape &CompositeShape::get(std::size_t index)
@@ -247,7 +245,7 @@ namespace korotkin
     }
     else
     {
-      Shape **temp = new Shape*[size_ - 1]{};
+      Shape **temp = new Shape *[size_ - 1] {};
 
       for (std::size_t i = 0; i < index; i++)
       {
