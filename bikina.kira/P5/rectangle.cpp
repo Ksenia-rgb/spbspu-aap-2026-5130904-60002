@@ -5,6 +5,8 @@
 
 namespace bikina
 {
+  constexpr double two = 2.0;
+
   Rectangle::Rectangle(double w, double h, const point_t& pos):
     width_(w),
     height_(h),
@@ -23,7 +25,7 @@ namespace bikina
   Rectangle::Rectangle(const point_t& p1, const point_t& p2):
     width_(std::abs(p2.x - p1.x)),
     height_(std::abs(p2.y - p1.y)),
-    center_({(p1.x + p2.x) / 2.0, (p1.y + p2.y) / 2.0})
+    center_({ (p1.x + p2.x) / two, (p1.y + p2.y) / two })
   {
     if (!std::isfinite(p1.x) || !std::isfinite(p1.y) ||
         !std::isfinite(p2.x) || !std::isfinite(p2.y) ||

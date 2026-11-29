@@ -5,6 +5,8 @@
 
 namespace bikina
 {
+  constexpr double two = 2.0;
+
   Xquare::Xquare(double diagonal, const point_t& pos):
     diagonal_(diagonal),
     center_(pos)
@@ -21,7 +23,7 @@ namespace bikina
 
   double Xquare::getArea() const
   {
-    return diagonal_ * diagonal_ / 2.0;
+    return diagonal_ * diagonal_ / two;
   }
 
   rectangle_t Xquare::getFrameRect() const
