@@ -15,5 +15,4 @@ public:
   virtual void scale(double k) = 0;
 };
 } // namespace yushina
-
 #endif
