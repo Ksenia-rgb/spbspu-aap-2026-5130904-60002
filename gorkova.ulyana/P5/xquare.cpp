@@ -11,7 +11,7 @@ namespace
 namespace gorkova
 {
   Xquare::Xquare(double side, const point_t& pos) :
-  side_(side), pos_(pos)
+    side_(side), pos_(pos)
   {
     if (side_ <= 0.0)
     {
@@ -25,7 +25,7 @@ namespace gorkova
   rectangle_t Xquare::getFrameRect() const
   {
     const double diag = side_ * sqrt2;
-    return { diag, diag, pos_ };
+    return {diag, diag, pos_};
   }
   void Xquare::move(const point_t& new_pos)
   {
@@ -42,7 +42,7 @@ namespace gorkova
   {
     if (factor <= 0.0)
     {
-      throw std::invalid_argument("factor must be greater than zero");
+      throw std::invalid_argument("Xquare: factor must be greater than zero");
     }
     side_ *= factor;
   }

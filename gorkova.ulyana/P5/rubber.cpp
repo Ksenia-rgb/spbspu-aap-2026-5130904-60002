@@ -10,10 +10,12 @@ namespace
 
 namespace gorkova
 {
-  Rubber::Rubber(double inner_r, double outer_r,
-  const point_t& inner_c, const point_t& outer_c) :
-    inner_r_(inner_r), outer_r_(outer_r),
-    inner_c_(inner_c), outer_c_(outer_c)
+  Rubber::Rubber(double inner_r, double outer_r, const point_t& inner_c,
+                 const point_t& outer_c) :
+    inner_r_(inner_r),
+    outer_r_(outer_r),
+    inner_c_(inner_c),
+    outer_c_(outer_c)
   {
     if (!(inner_r_ > 0.0))
     {
@@ -43,7 +45,7 @@ namespace gorkova
 
   rectangle_t Rubber::getFrameRect() const
   {
-    return { two * outer_r_, two * outer_r_, outer_c_ };
+    return {two * outer_r_, two * outer_r_, outer_c_};
   }
 
   void Rubber::move(const point_t& new_pos)
