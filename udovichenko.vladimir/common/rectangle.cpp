@@ -27,7 +27,7 @@ namespace udovichenko
     center_ = {(a.x + b.x) / 2, (a.y + b.y) / 2};
   }
 
-  double Rectangle::getArea() const
+  double Rectangle::getArea() const noexcept
   {
     return width_ * height_;
   }

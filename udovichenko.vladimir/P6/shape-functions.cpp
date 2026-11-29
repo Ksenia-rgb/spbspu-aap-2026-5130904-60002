@@ -45,13 +45,11 @@ namespace udovichenko
     for (std::size_t i = 0; i < shapes.size(); i++)
     {
       IShape &shape = shapes.get(i);
-      const point_t prev_frame_center = shape.getFrameRect().center;
-      shape.move(point);
-      const point_t new_frame_center = shape.getFrameRect().center;
-      const double dx = new_frame_center.x - prev_frame_center.x;
-      const double dy = new_frame_center.y - prev_frame_center.y;
+      const point_t shape_center = shape.getFrameRect().center;
       shape.scale(factor);
-      shape.move(-dx * factor, -dy * factor);
+      const double x = point.x + (shape_center.x - point.x) * factor;
+      const double y = point.y + (shape_center.y - point.y) * factor;
+      shape.move({x, y});
     }
   }
 }

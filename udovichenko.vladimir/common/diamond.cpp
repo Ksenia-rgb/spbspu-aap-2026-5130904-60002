@@ -14,7 +14,7 @@ namespace udovichenko
     }
   }
 
-  double Diamond::getArea() const
+  double Diamond::getArea() const noexcept
   {
     return diagonal_x_ * diagonal_y_ / 2;
   }

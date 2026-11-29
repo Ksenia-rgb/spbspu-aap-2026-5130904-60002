@@ -5,6 +5,7 @@
 #include "../common/triangle.hpp"
 #include "shape-functions.hpp"
 #include "composite-shape.hpp"
+#include "polymorph-shape.hpp"
 
 int main()
 {
@@ -15,6 +16,18 @@ int main()
     shapes.append(new udovichenko::Diamond{3, 1, {4, 4}});
     shapes.append(new udovichenko::Triangle{{0, 4}, {4, 0}, {0, 2}});
     shapes.append(new udovichenko::Rectangle{{1, 1}, {3, 3}});
+
+    auto polymorph_shape_1 = new udovichenko::PolymorphShape{3};
+    polymorph_shape_1->append(new udovichenko::Rectangle{{1, 1}, {2, 3}});
+    polymorph_shape_1->append(new udovichenko::Diamond{1, 1, {2, 1}});
+    polymorph_shape_1->append(new udovichenko::Triangle{{0, 0}, {3, 1}, {3, 3}});
+    shapes.append(polymorph_shape_1);
+
+    auto polymorph_shape_2 = new udovichenko::PolymorphShape{2};
+    polymorph_shape_2->append(new udovichenko::Rectangle{{4, 4}, {1, 1}});
+    polymorph_shape_2->append(new udovichenko::Diamond{2, 2, {3, 0}});
+    polymorph_shape_1->append(polymorph_shape_2);
+
     udovichenko::printShapes(shapes);
 
     double scale_factor = 1.0;
