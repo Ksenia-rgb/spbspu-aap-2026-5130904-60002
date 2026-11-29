@@ -15,7 +15,7 @@ const double four = 4.0;
 
 namespace kazbanov
 {
-  rectangle_t getTotalFrameRect(const compositeShape& shapes)
+  rectangle_t getTotalFrameRect(const CompositeShape& shapes)
   {
     const rectangle_t first = shapes.first().getFrameRect();
     double left = first.pos.x - first.width / two;
@@ -39,7 +39,7 @@ namespace kazbanov
               << ")";
   }
 
-  void printInfo(const compositeShape& shapes)
+  void printInfo(const CompositeShape& shapes)
   {
     double total = 0;
     for (size_t i = 0; i < shapes.size(); i++)
@@ -56,7 +56,7 @@ namespace kazbanov
     std::cout << "\n";
   }
 
-  void scaleShapes(compositeShape& shapes, const point_t& pos, double factor)
+  void scaleShapes(CompositeShape& shapes, const point_t& pos, double factor)
   {
     if (factor <= 0)
     {
@@ -83,7 +83,7 @@ int main()
 
   try
   {
-    compositeShape shapes;
+    CompositeShape shapes;
     shapes.append(new Rectangle{four, two, {0.0, 0.0}});
     shapes.append(new Rectangle{{-three, -1.0}, {-1.0, two}});
     shapes.append(new Diamond{two, four, {0.0, 0.0}});
