@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace bikina {
-class Xquare : public Shape {
+namespace bikina
+{
+class Xquare : public Shape
+{
 public:
   Xquare(double diagonal, const point_t &pos);
   double getArea() const override;
