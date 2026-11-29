@@ -19,7 +19,6 @@ namespace budakov
     void move(const point_t& target) noexcept override;
     void move(double mv_x, double mv_y) noexcept override;
     void scale(double factor) override;
-
   };
 }
 

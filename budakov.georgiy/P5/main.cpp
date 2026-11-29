@@ -51,10 +51,10 @@ namespace budakov
 
     for (int i = 0; i < size; i++)
     {
-      double cmin_x = arr[i]->getFrameRect().pos.x - half * arr[i]->getFrameRect().width;
-      double cmax_x = arr[i]->getFrameRect().pos.x + half * arr[i]->getFrameRect().width;
-      double cmin_y = arr[i]->getFrameRect().pos.y - half * arr[i]->getFrameRect().height;
-      double cmax_y = arr[i]->getFrameRect().pos.y + half * arr[i]->getFrameRect().height;
+      const double cmin_x = arr[i]->getFrameRect().pos.x - half * arr[i]->getFrameRect().width;
+      const double cmax_x = arr[i]->getFrameRect().pos.x + half * arr[i]->getFrameRect().width;
+      const double cmin_y = arr[i]->getFrameRect().pos.y - half * arr[i]->getFrameRect().height;
+      const double cmax_y = arr[i]->getFrameRect().pos.y + half * arr[i]->getFrameRect().height;
 
       min_x = std::min(cmin_x, min_x);
       max_x = std::max(cmax_x, max_x);

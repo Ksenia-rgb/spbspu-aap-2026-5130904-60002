@@ -78,17 +78,25 @@ namespace budakov
 
   double Complexquad::getArea() const
   {
-    double area1;
-    double area2;
     if (crossed_type_)
     {
-      area1 = half * std::abs((center_.x - p_[0].x) * (p_[3].y - p_[0].y) - (p_[3].x - p_[0].x) * (center_.y - p_[0].y));
-      area2 = half * std::abs((p_[2].x - p_[1].x) * (center_.y - p_[1].y) - (center_.x - p_[1].x) * (p_[2].y - p_[1].y));
+      const double term1 = (center_.x - p_[0].x) * (p_[3].y - p_[0].y);
+      const double term2 = (p_[3].x - p_[0].x) * (center_.y - p_[0].y);
+      const double area1 = half * std::abs(term1 - term2);
+
+      const double term3 = (p_[2].x - p_[1].x) * (center_.y - p_[1].y);
+      const double term4 = (center_.x - p_[1].x) * (p_[2].y - p_[1].y);
+      const double area2 = half * std::abs(term3 - term4);
 
       return area1 + area2;
     }
-    area1 = half * std::abs((p_[1].x - p_[0].x) * (center_.y - p_[0].y) - (center_.x - p_[0].x) * (p_[1].y - p_[0].y));
-    area2 = half * std::abs((p_[3].x - p_[2].x) * (center_.y - p_[2].y) - (center_.x - p_[2].x) * (p_[3].y - p_[2].y));
+    const double term1 = (p_[1].x - p_[0].x) * (center_.y - p_[0].y);
+    const double term2 = (center_.x - p_[0].x) * (p_[1].y - p_[0].y);
+    const double area1 = half * std::abs(term1 - term2);
+
+    const double term3 = (p_[3].x - p_[2].x) * (center_.y - p_[2].y);
+    const double term4 = (center_.x - p_[2].x) * (p_[3].y - p_[2].y);
+    const double area2 = half * std::abs(term3 - term4);
 
     return area1 + area2;
   }
@@ -123,7 +131,6 @@ namespace budakov
     const double width = max_x - min_x;
     const double height = max_y - min_y;
     return {width, height, {min_x + width / 2, min_y + height / 2}};
-
   }
 
   void Complexquad::move(const point_t& target) noexcept
@@ -137,7 +144,6 @@ namespace budakov
       p_[i].x += dx;
       p_[i].y += dy;
     }
-
   }
 
   void Complexquad::move(double mv_x, double mv_y) noexcept

@@ -30,7 +30,7 @@ namespace budakov
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {two * radius_, two * radius_, {center_.x - dx_, center_.y - dy_} };
+    return {two * radius_, two * radius_, {center_.x - dx_, center_.y - dy_}};
   }
 
   void Bubble::move(const point_t& target) noexcept

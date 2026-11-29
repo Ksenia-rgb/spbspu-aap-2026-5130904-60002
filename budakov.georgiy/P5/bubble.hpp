@@ -18,7 +18,7 @@ namespace budakov
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& target) noexcept override;
-    void move(double mv_x, const double mv_y) noexcept override;
+    void move(double mv_x, double mv_y) noexcept override;
     void scale(double factor) override;
   };
 }
