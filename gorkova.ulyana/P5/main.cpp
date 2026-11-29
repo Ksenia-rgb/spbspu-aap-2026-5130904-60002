@@ -70,15 +70,16 @@ namespace gorkova
       const rectangle_t frame = shapes[i]->getFrameRect();
       total_area += area;
 
-      std::cout << "Shape " << (i + 1) << ": area = " << area << ", frame : width: " << frame.width
-                << ", height: " << frame.height << ", center: (" << frame.pos.x << ", "
-                << frame.pos.y << ")\n";
+      std::cout << "Shape " << (i + 1) << ": area = " << area << ", frame : width: "
+               << frame.width << ", height: " << frame.height << ", center: ("
+               << frame.pos.x << ", " << frame.pos.y << ")\n";
     }
 
     const rectangle_t total_frame = getTotalFrameRect(shapes, count);
     std::cout << "Total area : " << total_area << "\n";
-    std::cout << "Total frame : width: " << total_frame.width << ", height: " << total_frame.height
-              << ", center: (" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n";
+    std::cout << "Total frame : width: " << total_frame.width << ", height: "
+              << total_frame.height << ", center: (" << total_frame.pos.x
+              << ", " << total_frame.pos.y << ")\n";
   }
 
   void scaleAtPoint(Shape* shape, const point_t& scale_center, double factor)
