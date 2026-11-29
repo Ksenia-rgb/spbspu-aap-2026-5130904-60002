@@ -3,10 +3,8 @@
 
 #include "base-types.hpp"
 
-namespace yushina
-{
-class Shape
-{
+namespace yushina {
+class Shape {
 public:
   virtual ~Shape() = default;
 

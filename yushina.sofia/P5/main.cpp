@@ -3,8 +3,7 @@
 #include "ellipse.hpp"
 #include "triangle.hpp"
 
-namespace
-{
+namespace {
 const int max_shapes = 10;
 
 constexpr double kHalf = 2.0;
@@ -13,8 +12,7 @@ constexpr double kEllipseRadY = 3.0;
 constexpr double kTriangleX = 4.0;
 constexpr double kTriangleY = 3.0;
 
-void printShapeInfo(yushina::Shape **shapes, int count)
-{
+void printShapeInfo(yushina::Shape **shapes, int count) {
   double total_area = 0.0;
 
   double min_x =
@@ -27,8 +25,7 @@ void printShapeInfo(yushina::Shape **shapes, int count)
   double max_y = shapes[0]->getFrameRect().pos.y +
                  shapes[0]->getFrameRect().height / kHalf;
 
-  for (int i = 0; i < count; ++i)
-  {
+  for (int i = 0; i < count; ++i) {
     const double area = shapes[i]->getArea();
     total_area += area;
 
@@ -46,20 +43,16 @@ void printShapeInfo(yushina::Shape **shapes, int count)
     const double bottom = frame.pos.y - frame.height / kHalf;
     const double top = frame.pos.y + frame.height / kHalf;
 
-    if (left < min_x)
-    {
+    if (left < min_x) {
       min_x = left;
     }
-    if (right > max_x)
-    {
+    if (right > max_x) {
       max_x = right;
     }
-    if (bottom < min_y)
-    {
+    if (bottom < min_y) {
       min_y = bottom;
     }
-    if (top > max_y)
-    {
+    if (top > max_y) {
       max_y = top;
     }
   }
@@ -75,8 +68,7 @@ void printShapeInfo(yushina::Shape **shapes, int count)
 }
 }
 
-int main()
-{
+int main() {
   yushina::Shape *shapes[max_shapes];
   int count = 0;
 
@@ -95,12 +87,10 @@ int main()
 
   std::cout << "Enter scaling center (x y): ";
 
-  if (!(std::cin >> scale_center.x >> scale_center.y))
-  {
+  if (!(std::cin >> scale_center.x >> scale_center.y)) {
     std::cerr << "Error: invalid scaling center\n";
 
-    for (int i = 0; i < count; ++i)
-    {
+    for (int i = 0; i < count; ++i) {
       delete shapes[i];
     }
 
@@ -109,20 +99,17 @@ int main()
 
   std::cout << "Enter scale coefficient (k > 0): ";
 
-  if (!(std::cin >> k) || k <= 0.0)
-  {
+  if (!(std::cin >> k) || k <= 0.0) {
     std::cerr << "Error: invalid scale coefficient\n";
 
-    for (int i = 0; i < count; ++i)
-    {
+    for (int i = 0; i < count; ++i) {
       delete shapes[i];
     }
 
     return 1;
   }
 
-  for (int i = 0; i < count; ++i)
-  {
+  for (int i = 0; i < count; ++i) {
     const yushina::rectangle_t frame = shapes[i]->getFrameRect();
 
     const double dx = (k - 1.0) * (frame.pos.x - scale_center.x);
@@ -135,8 +122,7 @@ int main()
   std::cout << "\nAfter Scaling:\n";
   printShapeInfo(shapes, count);
 
-  for (int i = 0; i < count; ++i)
-  {
+  for (int i = 0; i < count; ++i) {
     delete shapes[i];
   }
 

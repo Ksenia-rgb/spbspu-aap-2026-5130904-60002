@@ -1,36 +1,30 @@
 #include "triangle.hpp"
 
 #include <stdexcept>
-namespace
-{
+namespace {
 constexpr double kCentroidDivisor = 3.0;
 constexpr double kHalfAreaFactor = 0.5;
 constexpr double kCenterDivisor = 2.0;
 }
-namespace yushina
-{
+namespace yushina {
 Triangle::Triangle(const point_t &p1, const point_t &p2, const point_t &p3)
-    : pos_{}, p1_(p1), p2_(p2), p3_(p3)
-{
+    : pos_{}, p1_(p1), p2_(p2), p3_(p3) {
   updateCentroid();
 }
 
-void Triangle::updateCentroid()
-{
+void Triangle::updateCentroid() {
   pos_.x = (p1_.x + p2_.x + p3_.x) / kCentroidDivisor;
   pos_.y = (p1_.y + p2_.y + p3_.y) / kCentroidDivisor;
 }
 
-double Triangle::getArea() const
-{
+double Triangle::getArea() const {
   const double cross =
       (p2_.x - p1_.x) * (p3_.y - p1_.y) - (p3_.x - p1_.x) * (p2_.y - p1_.y);
 
   return kHalfAreaFactor * (cross < 0.0 ? -cross : cross);
 }
 
-rectangle_t Triangle::getFrameRect() const
-{
+rectangle_t Triangle::getFrameRect() const {
   double min_x = p1_.x;
   double max_x = p1_.x;
   double min_y = p1_.y;
@@ -63,16 +57,14 @@ rectangle_t Triangle::getFrameRect() const
   return rect;
 }
 
-void Triangle::move(const point_t &new_pos)
-{
+void Triangle::move(const point_t &new_pos) {
   const double dx = new_pos.x - pos_.x;
   const double dy = new_pos.y - pos_.y;
 
   move(dx, dy);
 }
 
-void Triangle::move(double dx, double dy)
-{
+void Triangle::move(double dx, double dy) {
   p1_.x += dx;
   p1_.y += dy;
   p2_.x += dx;
@@ -83,10 +75,8 @@ void Triangle::move(double dx, double dy)
   updateCentroid();
 }
 
-void Triangle::scale(double k)
-{
-  if (k <= 0.0)
-  {
+void Triangle::scale(double k) {
+  if (k <= 0.0) {
     throw std::invalid_argument("Error");
   }
 

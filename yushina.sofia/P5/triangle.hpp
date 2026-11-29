@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace yushina
-{
-class Triangle : public Shape
-{
+namespace yushina {
+class Triangle : public Shape {
 public:
   Triangle(const point_t &p1, const point_t &p2, const point_t &p3);
 
