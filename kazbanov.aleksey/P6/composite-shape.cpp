@@ -77,7 +77,7 @@ namespace kazbanov
     {
       throw std::out_of_range("error\n");
     }
-    if (shape == nullptr);
+    if (shape == nullptr)
     {
       throw std::invalid_argument("error\n");
     }
