@@ -8,7 +8,7 @@ namespace udovichenko
   {
   public:
     Triangle(const point_t &a, const point_t &b, const point_t &c);
-    double getArea() const override;
+    double getArea() const noexcept override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &p) override;
     void move(double dx, double dy) override;
