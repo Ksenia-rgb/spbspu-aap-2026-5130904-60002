@@ -57,7 +57,6 @@ namespace ershova
         }
         return twiceArea / 2.0;
     }
-
     rectangle_t Concave::getFrameRect() const
     {
         double minX = points_[0].x;
