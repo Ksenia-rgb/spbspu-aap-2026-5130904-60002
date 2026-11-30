@@ -24,7 +24,7 @@ namespace belogolov
       const point_t new_center = {point.x + d.x * k, point.y + d.y * k};
 
       figures[i]->move(new_center);
-      figures[i]->scale(k);
+      figures[i]->scaleUnsafely(k);
     }
   }
 
@@ -52,11 +52,11 @@ namespace belogolov
       const point_t fig_max = {frame.pos.x + frame.width / 2, frame.pos.y + frame.height / 2};
       const point_t fig_min = {frame.pos.x - frame.width / 2, frame.pos.y - frame.height / 2};
 
-      if (fig_min.x > max_point.x)
+      if (fig_max.x > max_point.x)
       {
         max_point.x = fig_max.x;
       }
-      if (fig_min.y > max_point.y)
+      if (fig_max.y > max_point.y)
       {
         max_point.y = fig_max.y;
       }

@@ -13,7 +13,7 @@ namespace belogolov
     rectangle_t getFrameRect() const override;
     void move(const point_t & new_pos) override;
     void move(double dx, double dy) override;
-    void scale(double factor) override;
+    void scaleUnsafely(double factor) override;
   private:
     rectangle_t rect_;
   };

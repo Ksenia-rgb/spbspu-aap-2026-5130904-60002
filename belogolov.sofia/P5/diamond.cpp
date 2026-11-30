@@ -36,12 +36,8 @@ namespace belogolov
     pos_.y += dy;
   }
 
-  void Diamond::scale(double factor)
+  void Diamond::scaleUnsafely(double factor)
   {
-    if (factor <= 0)
-    {
-      throw std::invalid_argument("ERROR: scale factor must be > 0");
-    }
     hor_diag_ *= factor;
     ver_diag_ *= factor;
   }
