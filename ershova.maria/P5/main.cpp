@@ -3,7 +3,7 @@
 #include "rectangle.hpp"
 #include "ellipse.hpp"
 #include "concave.hpp"
- 
+
 namespace ershova
 {
     point_t getFigureCenter(Shape* shape)
