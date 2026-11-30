@@ -22,7 +22,7 @@ namespace belogolov
       }
       scaleUnsafely(factor);
     }
-    virtual void scaleUnsafely(factor) = 0;
+    virtual void scaleUnsafely(double factor) = 0;
   };
 }
 
