@@ -81,10 +81,7 @@ namespace kazbanov
     {
       throw std::invalid_argument("error\n");
     }
-    if (size_ == capacity_)
-    {
-      reserve(capacity_ * 2);
-    }
+    reserve(capacity_ * 2);
     for (size_t i = size_; i > index; i--)
     {
       shapes_[i] = shapes_[i - 1];
@@ -142,7 +139,7 @@ namespace kazbanov
 
   void CompositeShape::reserve(size_t new_cap)
   {
-    if (new_cap <= capacity_ || new_cap < size_)
+    if (new_cap <= capacity_)
     {
       return;
     }

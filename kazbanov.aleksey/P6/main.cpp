@@ -13,9 +13,9 @@ namespace kazbanov
 {
   namespace
   {
-  const double two = 2.0;
-  const double three = 3.0;
-  const double four = 4.0;
+    const double two = 2.0;
+    const double three = 3.0;
+    const double four = 4.0;
   }
   rectangle_t getTotalFrameRect(const CompositeShape& shapes)
   {
