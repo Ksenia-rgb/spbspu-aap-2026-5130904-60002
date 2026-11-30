@@ -25,6 +25,10 @@ namespace ketov
 
   void processScale(std::istream &in, ketov::CompositeShape &shapes)
   {
+    if (shapes.empty())
+    {
+      throw std::invalid_argument("Nothing to scale");
+    }
     double x = 0.0;
     double y = 0.0;
     double factor = 0.0;
