@@ -28,7 +28,6 @@ namespace ershova
         shape->move(moveX, moveY);
 
         shape->scale(factor);
-        
         double returnX = (currentCenter.x - point.x) * factor;
         double returnY = (currentCenter.y - point.y) * factor;
         shape->move(returnX, returnY);
