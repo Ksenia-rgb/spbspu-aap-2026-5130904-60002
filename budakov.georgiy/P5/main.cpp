@@ -65,7 +65,7 @@ namespace budakov
     const double width = max_x - min_x;
     const double height = max_y - min_y;
 
-    return {width, height, {min_x + half * max_x, min_y + half * max_y}};
+    return {width, height, {half * (min_x + max_x), half * (min_y + max_y)}};
   }
 
   void scaleFromPoint(Shape* shape, const point_t& point, double factor)
