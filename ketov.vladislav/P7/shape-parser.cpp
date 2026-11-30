@@ -32,9 +32,9 @@ namespace ketov
           throw std::invalid_argument("Invalid argument");
         }
 
-        double width = x2 - x1;
-        double height = y2 - y1;
-        point_t pos = {(x1 + x2) / two, (y1 + y2) / two};
+        const double width = x2 - x1;
+        const double height = y2 - y1;
+        const point_t pos = {(x1 + x2) / two, (y1 + y2) / two};
 
         return new Rectangle({width, height, pos});
         ;
