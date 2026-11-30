@@ -98,12 +98,12 @@ int main()
     double factor = 0;
     lukonin::point_t pos{0, 0};
 
-    std::cout << "Factor: ";
-    std::cin >> factor;
     std::cout << "Pos.x: ";
     std::cin >> pos.x;
     std::cout << "Pos.y: ";
     std::cin >> pos.y;
+    std::cout << "Factor: ";
+    std::cin >> factor;
 
     if (std::cin.fail())
     {
