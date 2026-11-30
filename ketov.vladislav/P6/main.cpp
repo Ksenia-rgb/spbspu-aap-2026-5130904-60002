@@ -9,16 +9,20 @@
 #include "../common/shape.hpp"
 #include "../common/triangle.hpp"
 
-namespace {
+namespace
+{
   constexpr double two = 2.0;
   constexpr double three = 3.0;
   constexpr double four = 4.0;
 
   void appendSafe(ketov::CompositeShape &shapes, ketov::Shape *shape)
   {
-    try {
+    try
+    {
       shapes.append(shape);
-    } catch (...) {
+    }
+    catch (...)
+    {
       delete shape;
       throw;
     }
@@ -26,7 +30,8 @@ namespace {
 
   void scaleAtPoint(ketov::Shape &shape, ketov::point_t anchor, double factor)
   {
-    if (factor <= 0.0) {
+    if (factor <= 0.0)
+    {
       throw std::invalid_argument("factor must be greater than zero");
     }
 
@@ -48,7 +53,8 @@ namespace {
     double min_y = first.pos.y - first.height / two;
     double max_y = first.pos.y + first.height / two;
 
-    for (std::size_t i = 1; i < shapes.size(); ++i) {
+    for (std::size_t i = 1; i < shapes.size(); ++i)
+    {
       const ketov::rectangle_t frame = shapes.at(i).getFrameRect();
       min_x = std::min(min_x, frame.pos.x - frame.width / two);
       max_x = std::max(max_x, frame.pos.x + frame.width / two);
@@ -63,7 +69,8 @@ namespace {
   {
     double total_area = 0.0;
 
-    for (std::size_t i = 0; i < shapes.size(); ++i) {
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
       const double area = shapes.at(i).getArea();
       total_area += area;
       const ketov::rectangle_t frame = shapes.at(i).getFrameRect();
@@ -81,7 +88,8 @@ namespace {
 
 int main()
 {
-  try {
+  try
+  {
     ketov::CompositeShape shapes;
     appendSafe(shapes, new ketov::Rectangle({four, two, {1.0, 1.0}}));
     appendSafe(shapes, new ketov::Triangle({0.0, 0.0}, {four, 0.0}, {0.0, three}));
@@ -94,18 +102,22 @@ int main()
     ketov::point_t anchor{};
     double factor = 0.0;
 
-    if (!(std::cin >> anchor.x >> anchor.y >> factor) || factor <= 0.0) {
+    if (!(std::cin >> anchor.x >> anchor.y >> factor) || factor <= 0.0)
+    {
       std::cerr << "Error: invalid scaling parameters\n";
       return 1;
     }
 
-    for (std::size_t i = 0; i < shapes.size(); ++i) {
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
       scaleAtPoint(shapes.at(i), anchor, factor);
     }
 
     std::cout << "\n--- After scaling ---\n";
     printShapesInfo(shapes);
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception &e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
   }

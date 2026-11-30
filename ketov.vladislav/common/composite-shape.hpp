@@ -5,8 +5,10 @@
 #include <stdexcept>
 #include "../common/shape.hpp"
 
-namespace ketov {
-  class CompositeShape {
+namespace ketov
+{
+  class CompositeShape
+  {
   public:
     CompositeShape() noexcept = default;
     ~CompositeShape();

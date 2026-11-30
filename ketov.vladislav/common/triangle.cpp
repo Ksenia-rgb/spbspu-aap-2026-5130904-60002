@@ -3,17 +3,23 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace {
+namespace
+{
   constexpr double eps = 1e-9;
   constexpr double half = 0.5;
   constexpr double two = 2.0;
   constexpr double three = 3.0;
 }
 
-namespace ketov {
-  Triangle::Triangle(point_t p1, point_t p2, point_t p3) : p1_(p1), p2_(p2), p3_(p3)
+namespace ketov
+{
+  Triangle::Triangle(point_t p1, point_t p2, point_t p3):
+    p1_(p1),
+    p2_(p2),
+    p3_(p3)
   {
-    if (Triangle::getArea() < eps) {
+    if (Triangle::getArea() < eps)
+    {
       throw std::invalid_argument("invalid argument");
     }
   }
@@ -56,7 +62,8 @@ namespace ketov {
 
   void Triangle::scale(double factor)
   {
-    if (factor <= 0.0) {
+    if (factor <= 0.0)
+    {
       throw std::invalid_argument("invalid argument");
     }
     const point_t pos{(p1_.x + p2_.x + p3_.x) / three, (p1_.y + p2_.y + p3_.y) / three};

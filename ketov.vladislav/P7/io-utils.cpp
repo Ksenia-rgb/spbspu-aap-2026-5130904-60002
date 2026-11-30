@@ -3,14 +3,17 @@
 #include <ostream>
 #include <stdexcept>
 
-namespace ketov {
+namespace ketov
+{
   void scaleComposite(CompositeShape &shapes, point_t anchor, double factor)
   {
-    if (factor <= 0.0) {
+    if (factor <= 0.0)
+    {
       throw std::invalid_argument("factor must be positive");
     }
 
-    for (std::size_t i = 0; i < shapes.size(); i++) {
+    for (std::size_t i = 0; i < shapes.size(); i++)
+    {
       const ketov::point_t f1 = shapes.get(i).getFrameRect().pos;
       shapes.get(i).move(anchor);
       shapes.get(i).scale(factor);
@@ -25,13 +28,15 @@ namespace ketov {
   void printShapesState(std::ostream &out, const CompositeShape &shapes)
   {
     const std::ios_base::fmtflags old_flags = out.flags();
-    double sumSquare = 0.0;
-    for (std::size_t i = 0; i < shapes.size(); i++) {
-      sumSquare += shapes.get(i).getArea();
+    double sum_square = 0.0;
+    for (std::size_t i = 0; i < shapes.size(); i++)
+    {
+      sum_square += shapes.get(i).getArea();
     }
 
-    out << std::fixed << std::setprecision(1) << sumSquare;
-    for (std::size_t i = 0; i < shapes.size(); i++) {
+    out << std::fixed << std::setprecision(1) << sum_square;
+    for (std::size_t i = 0; i < shapes.size(); i++)
+    {
       const rectangle_t frame = shapes.get(i).getFrameRect();
       out << " ";
       const double min_x = frame.pos.x - frame.width / 2.0;

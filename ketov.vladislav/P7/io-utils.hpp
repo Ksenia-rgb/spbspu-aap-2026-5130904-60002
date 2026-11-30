@@ -5,7 +5,8 @@
 #include "../common/base-types.hpp"
 #include "../common/composite-shape.hpp"
 
-namespace ketov {
+namespace ketov
+{
   void scaleComposite(CompositeShape &shapes, point_t anchor, double factor);
 
   void printShapesState(std::ostream &out, const CompositeShape &shapes);
