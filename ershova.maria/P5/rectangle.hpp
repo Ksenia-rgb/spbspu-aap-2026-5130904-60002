@@ -1,28 +1,36 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
-
-#include "shape.hpp"
-
+#include "rectangle.hpp"
+#include <stdexcept>
 namespace ershova
 {
-    class Rectangle : public Shape
+    Rectangle::Rectangle(point_t center, double width, double height) :
+        center_(center),
+        width_(width),
+        height_(height)
     {
-    public:
-        Rectangle(point_t center, double width, double height);
-
-        virtual ~Rectangle() = default;
-
-        double getArea() const override;
-        rectangle_t getFrameRect() const override;
-        void move(point_t new_pos) override;
-        void move(double dx, double dy) override;
-        void scale(double factor) override;
-
-    private:
-        point_t center_;
-        double width_;
-        double height_;
-    };
+        if (width <= 0 || height <= 0) {
+            throw std::invalid_argument("Rectangle sides must be > 0");
+        }
+    }
+    double Rectangle::getArea() const
+    {
+        return width_ * height_;
+    }
+    rectangle_t Rectangle::getFrameRect() const
+    {
+        return rectangle_t{ width_, height_, center_ };
+    }
+    void Rectangle::move(point_t pos)
+    {
+        center_ = pos;
+    }
+    void Rectangle::move(double dx, double dy)
+    {
+        center_.x += dx;
+        center_.y += dy;
+    }
+    void Rectangle::scale(double factor)
+    {
+        width_ *= factor;
+        height_ *= factor;
+    }
 }
-
-#endif
