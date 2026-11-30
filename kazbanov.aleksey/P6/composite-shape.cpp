@@ -86,12 +86,12 @@ namespace kazbanov
     {
       try
       {
-        reserve(capacity_ == 0 ? 1 : capacity_ * 2)
+        reserve(capacity_ == 0 ? 1 : capacity_ * 2);
       }
       catch (...)
       {
         delete shape;
-        throw
+        throw;
       }
     }
     for (size_t i = size_; i > index; i--)
