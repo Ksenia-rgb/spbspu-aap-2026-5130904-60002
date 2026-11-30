@@ -8,7 +8,7 @@ namespace belogolov
   class Diamond: public Shape
   {
   public:
-    Diamond(const point_t & pos, double horDiag, double verDiag);
+    Diamond(const point_t & pos, double hor_diag, double ver_diag);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & newPos) override;
@@ -16,8 +16,8 @@ namespace belogolov
     void scale(double factor) override;
   private:
     point_t pos_;
-    double horDiag_;
-    double verDiag_;
+    double hor_diag_;
+    double ver_diag_;
   };
 }
 

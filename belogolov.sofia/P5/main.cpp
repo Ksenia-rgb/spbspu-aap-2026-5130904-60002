@@ -19,11 +19,11 @@ namespace belogolov
 
     for (std::size_t i = 0; i < size; ++i)
     {
-      point_t oldCenter = figures[i]->getFrameRect().pos;
-      point_t d = {oldCenter.x - point.x, oldCenter.y - point.y};
-      point_t newCenter = {point.x + d.x * k, point.y + d.y * k};
+      const point_t old_center = figures[i]->getFrameRect().pos;
+      const point_t d = {old_center.x - point.x, old_center.y - point.y};
+      const point_t new_center = {point.x + d.x * k, point.y + d.y * k};
 
-      figures[i]->move(newCenter);
+      figures[i]->move(new_center);
       figures[i]->scale(k);
     }
   }
@@ -40,46 +40,39 @@ namespace belogolov
 
   rectangle_t totalFrameRect(Shape ** figures, std::size_t size)
   {
-    rectangle_t result = figures[0]->getFrameRect();
+    const rectangle_t result = figures[0]->getFrameRect();
 
-    point_t maxPoint = {result.pos.x + result.width / 2, result.pos.y + result.height / 2};
-    point_t minPoint = {result.pos.x - result.width / 2, result.pos.y - result.height / 2};
+    point_t max_point = {result.pos.x + result.width / 2, result.pos.y + result.height / 2};
+    point_t min_point = {result.pos.x - result.width / 2, result.pos.y - result.height / 2};
 
     for (std::size_t i = 1; i < size; ++i)
     {
-      rectangle_t figureFrameRect = figures[i]->getFrameRect();
+      const rectangle_t frame = figures[i]->getFrameRect();
+      
+      const point_t fig_min = {frame.pos.x + frame.width / 2, frame.pos.y + frame.height / 2};
+      const point_t fig_min = {frame.pos.x - frame.width / 2, frame.pos.y - frame.height / 2};
 
-      point_t figureMaxPoint = {
-        figureFrameRect.pos.x + figureFrameRect.width / 2,
-        figureFrameRect.pos.y + figureFrameRect.height / 2
-      };
-      point_t figureMinPoint = {
-        figureFrameRect.pos.x - figureFrameRect.width / 2,
-        figureFrameRect.pos.y - figureFrameRect.height / 2
-      };
-
-      if (figureMaxPoint.x > maxPoint.x)
+      if (fig_min.x > max_point.x)
       {
-        maxPoint.x = figureMaxPoint.x;
+        max_point.x = fig_min.x;
       }
-      if (figureMaxPoint.y > maxPoint.y)
+      if (fig_min.y > max_point.y)
       {
-        maxPoint.y = figureMaxPoint.y;
+        max_point.y = fig_min.y;
       }
-      if (figureMinPoint.x < minPoint.x)
+      if (fig_min.x < min_point.x)
       {
-        minPoint.x = figureMinPoint.x;
+        min_point.x = fig_min.x;
       }
-      if (figureMinPoint.y < minPoint.y)
+      if (fig_min.y < min_point.y)
       {
-        minPoint.y = figureMinPoint.y;
+        min_point.y = fig_min.y;
       }
     }
-    return rectangle_t{
-      maxPoint.x - minPoint.x,
-      maxPoint.y - minPoint.y,
-      {(maxPoint.x + minPoint.x) / 2, (maxPoint.y + minPoint.y) / 2}
-    };
+    const double rec_width = max_point.x - min_point.x;
+    const double rec_height = max_point.y - min_point.y;
+    const point_t rec_center = {(max_point.x + min_point.x) / 2, (max_point.y + min_point.y) / 2};
+    return rectangle_t{rec_width, rec_height, rec_center};
   }
 
   void printAll(Shape ** figures, std::size_t size)
@@ -89,14 +82,14 @@ namespace belogolov
       std::cout << "figure number " << i + 1 << ": ";
       std::cout << "area = " << figures[i]->getArea() << ", ";
 
-      rectangle_t frameRect = figures[i]->getFrameRect();
-      std::cout << "frame rectangle: width = " << frameRect.width << ", height = " << frameRect.height;
-      std::cout << ", center = (" << frameRect.pos.x << ", " << frameRect.pos.y << ")" << '\n';
+      const rectangle_t frame_rect = figures[i]->getFrameRect();
+      std::cout << "frame rectangle: width = " << frameRect.width << ", height = " << frame_rect.height;
+      std::cout << ", center = (" << frame_rect.pos.x << ", " << frame_rect.pos.y << ")" << '\n';
     }
     std::cout << "total area = " << totalArea(figures, size) << '\n';
-    rectangle_t totalFrame = totalFrameRect(figures, size);
-    std::cout << "total frame rectangle: width = " << totalFrame.width << ", height = " << totalFrame.height;
-    std::cout << ", center = (" << totalFrame.pos.x << ", " << totalFrame.pos.y << ")" << '\n';
+    const rectangle_t total_frame = totalFrameRect(figures, size);
+    std::cout << "total frame rectangle: width = " << total_frame.width << ", height = " << total_frame.height;
+    std::cout << ", center = (" << total_frame.pos.x << ", " << total_frame.pos.y << ")" << '\n';
   }
 
   void deleteAll(Shape ** figures, std::size_t size)
@@ -110,17 +103,18 @@ namespace belogolov
 
 int main()
 {
+  
   belogolov::Shape * figures[belogolov::arrSize] = {};
   try
   {
-    figures[0] = new belogolov::Rectangle({1, 2}, 4, 5);
-    figures[1] = new belogolov::Rectangle({3, 4}, 6, 7);
+    figures[0] = new belogolov::Rectangle({1, 2}, 3, 4);
+    figures[1] = new belogolov::Rectangle({4, 3}, 2, 1);
 
-    figures[2] = new belogolov::Square({5, 6}, 4);
-    figures[3] = new belogolov::Square({7, 8}, 5);
+    figures[2] = new belogolov::Square({1, 2}, 3);
+    figures[3] = new belogolov::Square({3, 2}, 1);
 
-    figures[4] = new belogolov::Diamond({9, 10}, 6, 4);
-    figures[5] = new belogolov::Diamond({11, 12}, 1, 2);
+    figures[4] = new belogolov::Diamond({1, 2}, 3, 4);
+    figures[5] = new belogolov::Diamond({4, 3}, 2, 1);
 
     belogolov::point_t point{0, 0};
     double k = 0.0;
