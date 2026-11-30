@@ -33,12 +33,8 @@ namespace belogolov
     rect_.pos.y += dy;
   }
 
-  void Rectangle::scale(double factor)
+  void Rectangle::scaleUnsafely(double factor)
   {
-    if (factor <= 0)
-    {
-      throw std::invalid_argument("ERROR: scale factor must be > 0");
-    }
     rect_.width *= factor;
     rect_.height *= factor;
   }

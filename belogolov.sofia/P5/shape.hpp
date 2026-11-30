@@ -2,6 +2,7 @@
 #define SHAPE_HPP
 
 #include "base-types.hpp"
+#include <stdexcept>
 
 namespace belogolov
 {
@@ -13,7 +14,15 @@ namespace belogolov
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(const point_t & new_pos) = 0;
     virtual void move(double dx, double dy) = 0;
-    virtual void scale(double factor) = 0;
+    void scale(double factor)
+    {
+      if (factor <= 0)
+      {
+        throw std::invalid_argument("ERROR: scale factor must be > 0");
+      }
+      scaleUnsafely(factor);
+    }
+    virtual void scaleUnsafely(factor) = 0;
   };
 }
 
