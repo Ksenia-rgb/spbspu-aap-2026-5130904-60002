@@ -9,12 +9,14 @@
 #include <memory>
 #include <stdexcept>
 
-const double two = 2.0;
-const double three = 3.0;
-const double four = 4.0;
-
 namespace kazbanov
 {
+  namespace
+  {
+  const double two = 2.0;
+  const double three = 3.0;
+  const double four = 4.0;
+  }
   rectangle_t getTotalFrameRect(const CompositeShape& shapes)
   {
     const rectangle_t first = shapes.first().getFrameRect();
@@ -79,7 +81,6 @@ namespace kazbanov
 int main()
 {
   using namespace kazbanov;
-  int result = 0;
 
   try
   {
@@ -97,7 +98,7 @@ int main()
     if (!(std::cin >> pos.x >> pos.y >> factor))
     {
       std::cerr << "Error: invalid input\n";
-      result = 1;
+      return 1;
     }
 
     scaleShapes(shapes, pos, factor);
@@ -108,8 +109,8 @@ int main()
   catch (std::exception& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
-    result = 1;
+    return 1;
   }
 
-  return result;
+  return 0;
 }

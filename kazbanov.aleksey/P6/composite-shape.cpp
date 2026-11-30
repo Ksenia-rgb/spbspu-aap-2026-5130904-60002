@@ -73,13 +73,17 @@ namespace kazbanov
 
   void CompositeShape::add(size_t index, Shape* shape)
   {
-    if (index > size_ || shape == nullptr)
+    if (index > size_)
     {
       throw std::out_of_range("error\n");
     }
+    if (shape == nullptr);
+    {
+      throw std::invalid_argument("error\n");
+    }
     if (size_ == capacity_)
     {
-      reserve(capacity_ + 1);
+      reserve(capacity_ * 2);
     }
     for (size_t i = size_; i > index; i--)
     {
@@ -138,6 +142,10 @@ namespace kazbanov
 
   void CompositeShape::reserve(size_t new_cap)
   {
+    if (new_cap <= capacity_ || new_cap < size_)
+    {
+      return;
+    }
     Shape** const new_shapes = new Shape*[new_cap];
     for (size_t i = 0; i < size_; i++)
     {
