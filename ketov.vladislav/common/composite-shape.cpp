@@ -1,7 +1,6 @@
 #include "composite-shape.hpp"
 
-namespace ketov
-{
+namespace ketov {
   CompositeShape::~CompositeShape()
   {
     clear();
@@ -10,41 +9,34 @@ namespace ketov
 
   CompositeShape::CompositeShape(const CompositeShape &other)
   {
-    if (other.size_ > 0)
-    {
+    if (other.data_ != nullptr && other.capacity_ > 0) {
       data_ = new Shape *[other.size_];
-      try
-      {
+      try {
         copy(data_, other.data_, other.size_);
-      }
-      catch (...)
-      {
-        delete[] data_;
+      } catch (...) {
         data_ = nullptr;
         throw;
       }
-      capacity_ = other.size_;
+      size_ = other.size_;
+      capacity_ = other.capacity_;
     }
   }
 
   CompositeShape &CompositeShape::operator=(const CompositeShape &other)
   {
-    if (this == &other)
-    {
+    if (this == &other) {
       return *this;
     }
 
     Shape **new_data = nullptr;
     const std::size_t new_size = other.size_;
 
-    if (other.data_ != nullptr)
-    {
+    if (other.data_ != nullptr) {
       new_data = new Shape *[new_size];
       copy(new_data, other.data_, new_size);
     }
 
-    for (std::size_t i = 0; i < size_; i++)
-    {
+    for (std::size_t i = 0; i < size_; i++) {
       delete data_[i];
     }
     delete[] data_;
@@ -69,20 +61,18 @@ namespace ketov
 
   CompositeShape &CompositeShape::operator=(CompositeShape &&other) noexcept
   {
-    if (this == &other)
-    {
+    if (this == &other) {
       return *this;
     }
 
-    for (std::size_t i = 0; i < size_; i++)
-    {
+    for (std::size_t i = 0; i < size_; i++) {
       delete data_[i];
     }
     delete[] data_;
 
     size_ = other.size_;
     data_ = other.data_;
-    capacity_ = other.capacity_;
+    capacity_ = other.size_;
 
     other.data_ = nullptr;
     other.size_ = 0;
@@ -108,8 +98,7 @@ namespace ketov
 
   void CompositeShape::clear() noexcept
   {
-    for (std::size_t i = 0; i < size_; i++)
-    {
+    for (std::size_t i = 0; i < size_; i++) {
       delete data_[i];
     }
     size_ = 0;
@@ -117,13 +106,11 @@ namespace ketov
 
   void CompositeShape::reserve(std::size_t new_cap)
   {
-    if (new_cap <= capacity_)
-    {
+    if (new_cap <= capacity_) {
       return;
     }
     Shape **const new_data = new Shape *[new_cap];
-    for (std::size_t i = 0; i < size_; i++)
-    {
+    for (std::size_t i = 0; i < size_; i++) {
       new_data[i] = data_[i];
     }
     delete[] data_;
@@ -133,20 +120,17 @@ namespace ketov
 
   void CompositeShape::shrink()
   {
-    if (size_ == capacity_)
-    {
+    if (size_ == capacity_) {
       return;
     }
-    if (size_ == 0)
-    {
+    if (size_ == 0) {
       delete[] data_;
       data_ = nullptr;
       capacity_ = 0;
       return;
     }
     Shape **const new_data = new Shape *[size_];
-    for (std::size_t i = 0; i < size_; i++)
-    {
+    for (std::size_t i = 0; i < size_; i++) {
       new_data[i] = data_[i];
     }
     delete[] data_;
@@ -156,8 +140,7 @@ namespace ketov
 
   Shape &CompositeShape::at(std::size_t index)
   {
-    if (index >= size_)
-    {
+    if (index >= size_) {
       throw std::out_of_range("index out of range");
     }
     return *data_[index];
@@ -165,8 +148,7 @@ namespace ketov
 
   const Shape &CompositeShape::at(std::size_t index) const
   {
-    if (index >= size_)
-    {
+    if (index >= size_) {
       throw std::out_of_range("index out of range");
     }
     return *data_[index];
@@ -184,8 +166,7 @@ namespace ketov
 
   Shape &CompositeShape::first()
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("empty shape");
     }
     return *data_[0];
@@ -193,8 +174,7 @@ namespace ketov
 
   const Shape &CompositeShape::first() const
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("empty shape");
     }
     return *data_[0];
@@ -202,8 +182,7 @@ namespace ketov
 
   Shape &CompositeShape::last()
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("empty shape");
     }
     return *data_[size_ - 1];
@@ -211,8 +190,7 @@ namespace ketov
 
   const Shape &CompositeShape::last() const
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("empty shape");
     }
     return *data_[size_ - 1];
@@ -230,18 +208,15 @@ namespace ketov
 
   void CompositeShape::add(std::size_t index, Shape *shape)
   {
-    if (index > size_)
-    {
+    if (index > size_) {
       throw std::out_of_range("index out of range");
     }
-    if (shape == nullptr)
-    {
+    if (shape == nullptr) {
       throw std::invalid_argument("shape is null");
     }
 
     reserve(size_ + 1);
-    for (std::size_t i = size_; i > index; i--)
-    {
+    for (std::size_t i = size_; i > index; i--) {
       data_[i] = data_[i - 1];
     }
     data_[index] = shape;
@@ -250,14 +225,12 @@ namespace ketov
 
   void CompositeShape::remove(std::size_t index)
   {
-    if (index >= size_)
-    {
+    if (index >= size_) {
       throw std::out_of_range("index out of range");
     }
 
     delete data_[index];
-    for (std::size_t i = index; i < size_ - 1; i++)
-    {
+    for (std::size_t i = index; i < size_ - 1; i++) {
       data_[i] = data_[i + 1];
     }
     size_--;
@@ -269,8 +242,7 @@ namespace ketov
   }
   void CompositeShape::dropLast()
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("empty shape");
     }
     remove(size_ - 1);
@@ -279,20 +251,16 @@ namespace ketov
   void CompositeShape::copy(Shape **dest, const Shape *const *src, std::size_t count) const
   {
     std::size_t cnt = 0;
-    try
-    {
-      for (std::size_t i = 0; i < count; i++)
-      {
+    try {
+      for (std::size_t i = 0; i < count; i++) {
         dest[i] = src[i]->clone();
         cnt++;
       }
-    }
-    catch (...)
-    {
-      for (std::size_t j = 0; j < cnt; j++)
-      {
+    } catch (...) {
+      for (std::size_t j = 0; j < cnt; j++) {
         delete dest[j];
       }
+      delete[] dest;
       throw;
     }
   }
