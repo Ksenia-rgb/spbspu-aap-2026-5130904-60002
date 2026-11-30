@@ -147,7 +147,7 @@ namespace korotkin
     {
       temp = new Shape *[size_ + 1]();
     }
-    catch(...)
+    catch (...)
     {
       delete shape;
       throw;
