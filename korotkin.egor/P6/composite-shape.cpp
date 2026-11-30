@@ -120,32 +120,36 @@ namespace korotkin
     return *this;
   }
 
-  void CompositeShape::preappend(const Shape &shape)
+  void CompositeShape::preappend(Shape *shape)
   {
     add(shape, 0);
   }
 
-  void CompositeShape::append(const Shape &shape)
+  void CompositeShape::append(Shape *shape)
   {
     add(shape, size_);
   }
 
-  void CompositeShape::add(const Shape &shape, std::size_t index)
+  void CompositeShape::add(Shape *shape, std::size_t index)
   {
+    if (shape == nullptr)
+    {
+      throw std::invalid_argument("ERROR: shape must not be null");
+    }
+
     if (index > size_)
     {
       throw std::out_of_range("ERROR: index must not be greater than size");
     }
 
-    Shape **const temp = new Shape *[size_ + 1]();
-
+    Shape **temp = nullptr;
     try
     {
-      temp[index] = shape.clone();
+      temp = new Shape *[size_ + 1]();
     }
-    catch (...)
+    catch(...)
     {
-      delete[] temp;
+      delete shape;
       throw;
     }
 
@@ -153,6 +157,9 @@ namespace korotkin
     {
       temp[i] = shapes_[i];
     }
+
+    temp[index] = shape;
+
     for (std::size_t i = index + 1; i < size_ + 1; i++)
     {
       temp[i] = shapes_[i - 1];
@@ -218,12 +225,12 @@ namespace korotkin
     return get(index);
   }
 
-  Shape &CompositeShape::get(std::size_t index)
+  Shape &CompositeShape::get(std::size_t index) noexcept
   {
     return *shapes_[index];
   }
 
-  const Shape &CompositeShape::get(std::size_t index) const
+  const Shape &CompositeShape::get(std::size_t index) const noexcept
   {
     return *shapes_[index];
   }
@@ -275,7 +282,7 @@ namespace korotkin
     remove(size_ - 1);
   }
 
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (std::size_t i = 0; i < size_; i++)
     {
@@ -288,12 +295,12 @@ namespace korotkin
     size_ = 0;
   }
 
-  std::size_t CompositeShape::size() const
+  std::size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
 
-  bool CompositeShape::empty() const
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }

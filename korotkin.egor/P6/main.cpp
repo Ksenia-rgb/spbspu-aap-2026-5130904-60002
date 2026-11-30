@@ -111,9 +111,9 @@ int main()
   korotkin::CompositeShape shape;
   try
   {
-    shape.append(korotkin::Rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_CENTER));
-    shape.append(korotkin::Ring(RING_OUTER_RADIUS, RING_INNER_RADIUS, RING_CENTER));
-    shape.append(korotkin::Concave(CONCAVE_A, CONCAVE_B, CONCAVE_C, CONCAVE_D));
+    shape.append(new korotkin::Rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_CENTER));
+    shape.append(new korotkin::Ring(RING_OUTER_RADIUS, RING_INNER_RADIUS, RING_CENTER));
+    shape.append(new korotkin::Concave(CONCAVE_A, CONCAVE_B, CONCAVE_C, CONCAVE_D));
   }
   catch (const std::exception &e)
   {
