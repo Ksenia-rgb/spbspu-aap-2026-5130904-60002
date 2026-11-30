@@ -81,7 +81,18 @@ namespace kazbanov
     {
       throw std::invalid_argument("error\n");
     }
-    reserve(capacity_ * 2);
+    if (size_ == capacity_)
+    {
+      try
+      {
+        reserve(capacity_ == 0 ? 1 : capacity_ * 2)
+      }
+      catch (...)
+      {
+        delete shape;
+        throw
+      } 
+    }
     for (size_t i = size_; i > index; i--)
     {
       shapes_[i] = shapes_[i - 1];
