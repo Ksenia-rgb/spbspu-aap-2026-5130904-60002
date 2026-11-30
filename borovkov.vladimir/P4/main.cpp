@@ -9,27 +9,31 @@ namespace borovkov
   {
   public:
     String():
-      data_(nullptr)
+      data_(nullptr),
+      factor_(2),
+      memory_(2)
     {
-      data_ = new char[1];
+      data_ = new char[memory_];
       data_[0] = '\0';
     }
 
     String(size_t count, char ch):
-      data_(new char[count + 1])
+      data_(nullptr),
+      factor_(2),
+      memory_((count + 1) * factor_)
     {
+      data_ = new char[memory_];
       std::memset(data_, ch, count);
       data_[count] = '\0';
     }
 
-    String(const String& other):
-      data_(nullptr)
+    String(const String& other) :
+      data_(new char[other.memory_]),
+      factor_(other.factor_),
+      memory_(other.memory_)
     {
       const size_t len = std::strlen(other.data_);
-      char* const new_data = new char[len + 1];
-      std::memcpy(new_data, other.data_, len + 1);
-
-      data_ = new_data;
+      std::memcpy(data_, other.data_, len + 1);
     }
 
     String& operator=(const String& other)
@@ -38,20 +42,27 @@ namespace borovkov
       {
         return *this;
       }
+      char* const new_data = new char[other.memory_];
       const size_t len = std::strlen(other.data_);
-      char* const new_data = new char[len + 1];
       std::memcpy(new_data, other.data_, len + 1);
 
       delete[] data_;
       data_ = new_data;
+
+      factor_ = other.factor_;
+      memory_ = other.memory_;
       return *this;
     }
 
     String(String&& other) noexcept:
-      data_(nullptr)
+      data_(nullptr),
+      factor_(other.factor_),
+      memory_(other.memory_)
     {
       data_ = other.data_;
       other.data_ = nullptr;
+      other.factor_ = 0;
+      other.memory_ = 0;
     }
 
     String& operator=(String&& other) noexcept
@@ -62,12 +73,20 @@ namespace borovkov
       }
       delete[] data_;
       data_ = other.data_;
+      factor_ = other.factor_;
+      memory_ = other.memory_;
+
       other.data_ = nullptr;
+      other.factor_ = 0;
+      other.memory_ = 0;
+
       return *this;
     }
 
     ~String()
     {
+      factor_ = 0;
+      memory_ = 0;
       delete[] data_;
     }
 
@@ -78,13 +97,22 @@ namespace borovkov
       {
         throw std::invalid_argument("Incorrect position");
       }
-      char* const new_data = new char[len + 2];
-      std::memcpy(new_data, data_, pos);
-      new_data[pos] = element;
-      std::memcpy(new_data + pos + 1, data_ + pos, len - pos + 1);
+      if (len + 2 > memory_)
+      {
+        memory_ *= factor_;
+        char* const new_data = new char[memory_];
+        std::memcpy(new_data, data_, pos);
+        new_data[pos] = element;
+        std::memcpy(new_data + pos + 1, data_ + pos, len - pos + 1);
 
-      delete[] data_;
-      data_ = new_data;
+        delete[] data_;
+        data_ = new_data;
+      }
+      else
+      {
+        std::memmove(data_ + pos + 1, data_ + pos, len - pos + 1);
+        data_[pos] = element;
+      }
     }
 
     void remove(size_t pos)
@@ -94,12 +122,7 @@ namespace borovkov
       {
         throw std::invalid_argument("Incorrect position");
       }
-      char* const new_data = new char[len];
-      std::memcpy(new_data, data_, pos);
-      std::memcpy(new_data + pos, data_ + pos + 1, len - pos);
-
-      delete[] data_;
-      data_ = new_data;
+      std::memmove(data_ + pos, data_ + pos + 1, len - pos);
     }
 
     char get(size_t pos) const
@@ -118,7 +141,46 @@ namespace borovkov
 
   private:
     char* data_;
+    size_t factor_;
+    size_t memory_;
   };
+
+  String* getLine(std::istream& in, int count, bool (*isDelimiter)(char))
+  {
+    String* line = new String[count];
+    int current_count = 0;
+    int k = 0;
+    char element = 0;
+    while (in >> std::noskipws >> element)
+    {
+      if (isDelimiter(element))
+      {
+        if (k > 0)
+        {
+          current_count++;
+        }
+        k = 0;
+        if (current_count >= count)
+        {
+          break;
+        }
+      }
+      else
+      {
+        line[current_count].append(element, k++);
+      }
+    }
+    return line;
+  }
+
+  bool isspace(char element)
+  {
+    if (element == ' ' || element == '\n' || element == '\t')
+    {
+      return true;
+    }
+    return false;
+  }
 
   int findSimilarElementsInTwoLines(const String& str1, const String& str2)
   {
@@ -170,35 +232,24 @@ int main()
 {
   try
   {
-    borovkov::String str1;
-    borovkov::String str2;
+    const int count = 2;
+    borovkov::String* line = borovkov::getLine(std::cin, count, borovkov::isspace);
 
-    char s = ' ';
-    size_t pos = 0;
-    while (std::cin.get(s) && s != '\n')
-    {
-      str1.append(s, pos++);
-    }
-    pos = 0;
-    s = ' ';
-    while (std::cin.get(s) && s != '\n')
-    {
-      str2.append(s, pos++);
-    }
-
-    if (str1.getPtr()[0] == '\0')
+    if (line[0].getPtr()[0] == '\0')
     {
       std::cerr << "Error: String is empty or incorrect input\n";
       return 1;
     }
 
-    std::cout << borovkov::findSimilarElementsInTwoLines(str1, str2) << "\n";
+    std::cout << borovkov::findSimilarElementsInTwoLines(line[0], line[1]) << "\n";
 
-    const size_t total_len = std::strlen(str1.getPtr()) + std::strlen(str2.getPtr());
+    const size_t total_len = std::strlen(line[0].getPtr()) + std::strlen(line[1].getPtr());
     borovkov::String str3(total_len, '\0');
-    borovkov::createNewLinesWithElementsOnTheirPosition(str1, str2, str3);
+    borovkov::createNewLinesWithElementsOnTheirPosition(line[0], line[1], str3);
 
     std::cout << str3.getPtr() << "\n";
+
+    delete[] line;
   }
   catch (const std::exception& e)
   {
