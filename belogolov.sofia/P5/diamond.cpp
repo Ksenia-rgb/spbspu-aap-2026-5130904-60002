@@ -3,12 +3,13 @@
 
 namespace belogolov
 {
-  Diamond::Diamond(const point_t & pos, double horDiag, double verDiag):
+  const double two = 2.0;
+  Diamond::Diamond(const point_t & pos, double hor_diag, double ver_diag):
     pos_(pos),
-    horDiag_(horDiag),
-    verDiag_(verDiag)
+    hor_diag_(hor_diag),
+    ver_diag_(ver_diag)
   {
-    if (horDiag_ <= 0 || verDiag_ <= 0)
+    if (hor_diag_ <= 0 || ver_diag_ <= 0)
     {
       throw std::invalid_argument("ERROR: diagonals must be > 0");
     }
@@ -16,12 +17,12 @@ namespace belogolov
 
   double Diamond::getArea() const
   {
-    return (horDiag_ * verDiag_) / 2.0;
+    return (hor_diag_ * ver_diag_) / two;
   }
 
   rectangle_t Diamond::getFrameRect() const
   {
-    return rectangle_t{horDiag_, verDiag_, pos_};
+    return rectangle_t{hor_diag_, ver_diag_, pos_};
   }
 
   void Diamond::move(const point_t & newPos)
@@ -41,7 +42,7 @@ namespace belogolov
     {
       throw std::invalid_argument("ERROR: scale factor must be > 0");
     }
-    horDiag_ *= factor;
-    verDiag_ *= factor;
+    hor_diag_ *= factor;
+    ver_diag_ *= factor;
   }
 }
