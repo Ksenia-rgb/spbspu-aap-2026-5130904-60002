@@ -49,7 +49,7 @@ namespace belogolov
     {
       const rectangle_t frame = figures[i]->getFrameRect();
 
-      const point_t fig_min = {frame.pos.x + frame.width / 2, frame.pos.y + frame.height / 2};
+      const point_t fig_max = {frame.pos.x + frame.width / 2, frame.pos.y + frame.height / 2};
       const point_t fig_min = {frame.pos.x - frame.width / 2, frame.pos.y - frame.height / 2};
 
       if (fig_min.x > max_point.x)
@@ -83,7 +83,7 @@ namespace belogolov
       std::cout << "area = " << figures[i]->getArea() << ", ";
 
       const rectangle_t frame_rect = figures[i]->getFrameRect();
-      std::cout << "frame rectangle: width = " << frameRect.width << ", height = " << frame_rect.height;
+      std::cout << "frame rectangle: width = " << frame_rect.width << ", height = " << frame_rect.height;
       std::cout << ", center = (" << frame_rect.pos.x << ", " << frame_rect.pos.y << ")" << '\n';
     }
     std::cout << "total area = " << totalArea(figures, size) << '\n';
