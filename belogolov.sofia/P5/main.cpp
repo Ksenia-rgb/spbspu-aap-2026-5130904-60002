@@ -103,8 +103,8 @@ namespace belogolov
 
 int main()
 {
-
   belogolov::Shape * figures[belogolov::arrSize] = {};
+  const size_t last = belogolov::arrSize - 1;
   try
   {
     figures[0] = new belogolov::Rectangle({1, 2}, 3, 4);
@@ -114,7 +114,7 @@ int main()
     figures[3] = new belogolov::Square({3, 2}, 1);
 
     figures[4] = new belogolov::Diamond({1, 2}, 3, 4);
-    figures[5] = new belogolov::Diamond({4, 3}, 2, 1);
+    figures[last] = new belogolov::Diamond({4, 3}, 2, 1);
 
     belogolov::point_t point{0, 0};
     double k = 0.0;
