@@ -48,7 +48,7 @@ namespace belogolov
     for (std::size_t i = 1; i < size; ++i)
     {
       const rectangle_t frame = figures[i]->getFrameRect();
-      
+
       const point_t fig_min = {frame.pos.x + frame.width / 2, frame.pos.y + frame.height / 2};
       const point_t fig_min = {frame.pos.x - frame.width / 2, frame.pos.y - frame.height / 2};
 
@@ -103,7 +103,7 @@ namespace belogolov
 
 int main()
 {
-  
+
   belogolov::Shape * figures[belogolov::arrSize] = {};
   try
   {
