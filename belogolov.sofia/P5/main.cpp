@@ -54,11 +54,11 @@ namespace belogolov
 
       if (fig_min.x > max_point.x)
       {
-        max_point.x = fig_min.x;
+        max_point.x = fig_max.x;
       }
       if (fig_min.y > max_point.y)
       {
-        max_point.y = fig_min.y;
+        max_point.y = fig_max.y;
       }
       if (fig_min.x < min_point.x)
       {
