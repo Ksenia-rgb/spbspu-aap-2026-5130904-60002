@@ -25,9 +25,9 @@ namespace belogolov
     return rectangle_t{hor_diag_, ver_diag_, pos_};
   }
 
-  void Diamond::move(const point_t & newPos)
+  void Diamond::move(const point_t & new_pos)
   {
-    pos_ = newPos;
+    pos_ = new_pos;
   }
 
   void Diamond::move(double dx, double dy)

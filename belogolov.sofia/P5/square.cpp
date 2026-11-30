@@ -22,9 +22,9 @@ namespace belogolov
     return rect_;
   }
 
-  void Square::move(const point_t & newPos)
+  void Square::move(const point_t & new_pos)
   {
-    rect_.pos = newPos;
+    rect_.pos = new_pos;
   }
 
   void Square::move(double dx, double dy)
