@@ -2,13 +2,14 @@
 #define RING_HPP
 
 #include <iostream>
+#include <stdexcept>
 #include "shape.hpp"
 
 namespace lukonin
 {
   const double pi = 3.1415;
 
-  class Ring : public Shape
+  class Ring: public Shape
   {
   public:
     Ring(double radius1, double radius2, point_t pos)
@@ -26,9 +27,9 @@ namespace lukonin
     {
       return pi * radius2_ * radius2_ - pi * radius1_ * radius1_;
     }
-    void move(const point_t& newPos) override
+    void move(const point_t& new_pos) override
     {
-      pos_ = newPos;
+      pos_ = new_pos;
     }
     void move(double dx, double dy) override
     {

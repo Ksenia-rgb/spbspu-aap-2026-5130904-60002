@@ -2,30 +2,32 @@
 #define XQUARE_HPP
 
 #include <iostream>
+#include <stdexcept>
 #include "shape.hpp"
 
 namespace lukonin
 {
-  class Xquare : public Shape
+  class Xquare: public Shape
   {
   public:
     Xquare(double diag, point_t pos)
     {
       if (diag <= 0)
       {
-      throw std::invalid_argument("Wrong size");
+        throw std::invalid_argument("Wrong size");
       }
-    diag_ = diag;
-    pos_ = pos;
+      diag_ = diag;
+      pos_ = pos;
     }
     ~Xquare() override = default;
     double getArea() const override
     {
-      return 1.0 / 2.0 * diag_ * diag_;
+      const double half = 0.5;
+      return half * diag_ * diag_;
     }
-    void move(const point_t& newPos) override
+    void move(const point_t& new_pos) override
     {
-      pos_ = newPos;
+      pos_ = new_pos;
     }
     void move(double dx, double dy) override
     {
@@ -34,11 +36,11 @@ namespace lukonin
     }
     void scale(const double factor) override
     {
-    if (factor <= 0)
+      if (factor <= 0)
       {
-      throw std::invalid_argument("Wrong factor");
-    }
-    diag_ *= factor;
+        throw std::invalid_argument("Wrong factor");
+      }
+      diag_ *= factor;
     }
     rectangle_t getFrameRect() const override
     {

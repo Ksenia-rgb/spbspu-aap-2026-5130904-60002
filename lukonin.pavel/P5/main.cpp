@@ -1,4 +1,5 @@
 #include <iostream>
+#include <stdexcept>
 #include "rectangle.hpp"
 #include "ring.hpp"
 #include "xquare.hpp"
@@ -9,13 +10,13 @@ namespace lukonin
 
   void print(Shape** arr)
   {
-    double sumArea = 0;
+    double sum_area = 0;
     for (size_t i = 0; i < len; i++)
     {
       std::cout << "Area №" << i + 1 << " = " << arr[i]->getArea() << "\n\n";
-      sumArea += arr[i]->getArea();
+      sum_area += arr[i]->getArea();
     }
-    std::cout << "Sum Area" << " = " << sumArea << "\n\n";
+    std::cout << "Sum Area" << " = " << sum_area << "\n\n";
 
     double res_left = arr[0]->getFrameRect().pos.x - arr[0]->getFrameRect().width / 2;
     double res_right = arr[0]->getFrameRect().pos.x + arr[0]->getFrameRect().width / 2;
@@ -29,10 +30,10 @@ namespace lukonin
       std::cout << ", pos = (" << arr[i]->getFrameRect().pos.x << ", " << arr[i]->getFrameRect().pos.y << ")\n";
       std::cout << "\n";
 
-      double left = arr[i]->getFrameRect().pos.x - arr[i]->getFrameRect().width / 2;
-      double right = arr[i]->getFrameRect().pos.x + arr[i]->getFrameRect().width / 2;
-      double top = arr[i]->getFrameRect().pos.y + arr[i]->getFrameRect().height / 2;
-      double bottom = arr[i]->getFrameRect().pos.y - arr[i]->getFrameRect().height / 2;
+      const double left = arr[i]->getFrameRect().pos.x - arr[i]->getFrameRect().width / 2;
+      const double right = arr[i]->getFrameRect().pos.x + arr[i]->getFrameRect().width / 2;
+      const double top = arr[i]->getFrameRect().pos.y + arr[i]->getFrameRect().height / 2;
+      const double bottom = arr[i]->getFrameRect().pos.y - arr[i]->getFrameRect().height / 2;
 
       if (left < res_left)
       {
@@ -64,9 +65,9 @@ namespace lukonin
     for (size_t i = 0; i < lukonin::len; i++)
     {
       arr[i]->scale(factor);
-      lukonin::point_t old_pos = arr[i]->getFrameRect().pos;
+      const lukonin::point_t old_pos = arr[i]->getFrameRect().pos;
       arr[i]->move(pos);
-      lukonin::point_t new_pos = arr[i]->getFrameRect().pos;
+      const lukonin::point_t new_pos = arr[i]->getFrameRect().pos;
       arr[i]->move((old_pos.x - new_pos.x) * factor, (old_pos.y - new_pos.y) * factor);
     }
   }
@@ -76,9 +77,20 @@ int main()
 {
   try
   {
-    lukonin::Rectangle re(5.5, 10, {1, 1.5});
-    lukonin::Xquare xq(12.5, {5.5, 2.5});
-    lukonin::Ring ri(5, 6, {1, 1});
+    const double rect_w = 5.5;
+    const double rect_h = 10.0;
+    const lukonin::point_t rect_pos{1.0, 1.5};
+
+    const double xq_diag = 12.5;
+    const lukonin::point_t xq_pos{5.5, 2.5};
+
+    const double ring_r1 = 5.0;
+    const double ring_r2 = 6.0;
+    const lukonin::point_t ring_pos{1.0, 1.0};
+
+    lukonin::Rectangle re(rect_w, rect_h, rect_pos);
+    lukonin::Xquare xq(xq_diag, xq_pos);
+    lukonin::Ring ri(ring_r1, ring_r2, ring_pos);
     lukonin::Shape* arr[lukonin::len]{&re, &xq, &ri};
 
     lukonin::print(arr);
@@ -103,7 +115,7 @@ int main()
 
     lukonin::print(arr);
   }
-  catch (std::invalid_argument &e)
+  catch (const std::invalid_argument& e)
   {
     std::cerr << e.what() << "\n";
     return 1;

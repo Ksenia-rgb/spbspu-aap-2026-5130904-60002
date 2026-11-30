@@ -2,11 +2,12 @@
 #define RECTANGLE_HPP
 
 #include <iostream>
+#include <stdexcept>
 #include "shape.hpp"
 
 namespace lukonin
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(double width, double height, point_t pos)
@@ -24,9 +25,9 @@ namespace lukonin
     {
       return height_ * width_;
     }
-    void move(const point_t& newPos) override
+    void move(const point_t& new_pos) override
     {
-      pos_ = newPos;
+      pos_ = new_pos;
     }
     void move(double dx, double dy) override
     {
