@@ -1,4 +1,5 @@
 #include "ellipse.hpp"
+#include <stdexcept>
 
 namespace ershova
 {
@@ -8,7 +9,12 @@ namespace ershova
         center_(center),
         radiusX_(radiusX),
         radiusY_(radiusY)
-
+    {
+      if (radiusX_ <= 0.0 || radiusY_ <= 0.0)
+      {
+        throw std::invalid_argument("Ellipse radius must be > 0");
+      }
+    }
     double Ellipse::getArea() const
     {
         return PI * radiusX_ * radiusY_;
