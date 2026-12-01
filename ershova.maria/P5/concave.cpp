@@ -82,6 +82,7 @@ namespace ershova
             {
                 maxY = points_[i].y;
             }
+        }
         return { maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0} };
     }
     void Concave::move(point_t point)

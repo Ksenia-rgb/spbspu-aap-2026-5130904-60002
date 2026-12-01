@@ -6,21 +6,9 @@
 
 namespace ershova
 {
-    point_t getFigureCenter(Shape* shape)
-    {
-        Concave* concave = dynamic_cast<Concave*>(shape);
-
-        if (concave != nullptr)
-        {
-            return concave->getCenter();
-        }
-
-        return shape->getFrameRect().pos;
-    }
-
     void scaleToPoint(Shape* shape, point_t point, double factor)
     {
-        point_t currentCenter = getFigureCenter(shape);
+        point_t currentCenter = shape->getFrameRect().pos;
 
         double moveX = point.x - currentCenter.x;
         double moveY = point.y - currentCenter.y;
@@ -103,13 +91,14 @@ namespace ershova
 
 int main()
 {
-    ershova::Rectangle rectangle({ 0.0, 0.0 }, 6.0, 4.0);
-    ershova::Ellipse ellipse({ 8.0, 2.0 }, 3.0, 2.0);
-    ershova::Concave concave({ 0.0, 0.0 }, { 4.0, 0.0 }, { 1.0, 1.0 }, { 0.0, 4.0 });
+    ershova::Shape* figures[] = {
+      new ershova::Rectangle({ 0.0, 0.0 }, 6.0, 4.0),
+      new ershova::Ellipse({ 8.0, 2.0 }, 3.0, 2.0),
+      new ershova::Concave({ 0.0, 0.0 }, { 4.0, 0.0 }, { 1.0, 1.0 }, { 0.0, 4.0 })
+    };
 
-    ershova::Shape* figures[] = { &rectangle, &ellipse, &concave };
     const int figureCount = 3;
-    std::cout << , "Before: \n"
+    std::cout << "Before: \n";
     ershova::printFigures(figures, figureCount);
 
     std::cout << "Write point (x, y): \n";
@@ -133,6 +122,9 @@ int main()
 
     std::cout << , "After: \n"
     ershova::printFigures(figures, figureCount);
-
+    for (int i = 0; i < figureCount; ++i)
+    {
+      delete figures[i];
+    }
     return 0;
 }
