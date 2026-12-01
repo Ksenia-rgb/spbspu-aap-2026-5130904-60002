@@ -45,4 +45,9 @@ namespace borovkov
     first_diag_ *= factor;
     second_diag_ *= factor;
   }
+
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
 }

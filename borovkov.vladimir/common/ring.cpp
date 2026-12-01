@@ -51,4 +51,9 @@ namespace borovkov
     radius_out_ *= factor;
     radius_in_ *= factor;
   }
+
+  Shape* Ring::clone() const
+  {
+    return new Ring(*this);
+  }
 }

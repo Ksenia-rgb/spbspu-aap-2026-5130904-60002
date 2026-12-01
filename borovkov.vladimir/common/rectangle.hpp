@@ -16,6 +16,7 @@ namespace borovkov
     void move(const point_t& new_pos) override;
     void move(double x, double y) override;
     void scale(double factor) override;
+    Shape* clone() const override;
 
   private:
     double width_;
