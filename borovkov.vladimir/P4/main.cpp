@@ -27,7 +27,7 @@ namespace borovkov
       data_[count] = '\0';
     }
 
-    String(const String& other) :
+    String(const String& other):
       data_(new char[other.memory_]),
       factor_(other.factor_),
       memory_(other.memory_)
@@ -145,30 +145,38 @@ namespace borovkov
     size_t memory_;
   };
 
-  String* getLine(std::istream& in, int count, bool (*isDelimiter)(char))
+  String* getLine(std::istream& in, int count, bool (*is_delimiter)(char))
   {
-    String* line = new String[count];
-    int current_count = 0;
-    int k = 0;
-    char element = 0;
-    while (in >> std::noskipws >> element)
+    String* const line = new String[count];
+    try
     {
-      if (isDelimiter(element))
+      int current_count = 0;
+      int k = 0;
+      char element = 0;
+      while (in >> std::noskipws >> element)
       {
-        if (k > 0)
+        if (is_delimiter(element))
         {
-          current_count++;
+          if (k > 0)
+          {
+            current_count++;
+          }
+          k = 0;
+          if (current_count >= count)
+          {
+            break;
+          }
         }
-        k = 0;
-        if (current_count >= count)
+        else
         {
-          break;
+          line[current_count].append(element, k++);
         }
       }
-      else
-      {
-        line[current_count].append(element, k++);
-      }
+    }
+    catch (...)
+    {
+      delete[] line;
+      throw;
     }
     return line;
   }
@@ -233,10 +241,11 @@ int main()
   try
   {
     const int count = 2;
-    borovkov::String* line = borovkov::getLine(std::cin, count, borovkov::isspace);
+    borovkov::String* const line = borovkov::getLine(std::cin, count, borovkov::isspace);
 
     if (line[0].getPtr()[0] == '\0')
     {
+      delete[] line;
       std::cerr << "Error: String is empty or incorrect input\n";
       return 1;
     }
