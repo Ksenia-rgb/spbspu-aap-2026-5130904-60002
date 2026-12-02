@@ -1,11 +1,11 @@
 ﻿#include <iostream>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "xquare.hpp"
-#include "rubber.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
+#include "../common/rubber.hpp"
 
 namespace oglov
 {
