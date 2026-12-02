@@ -5,10 +5,10 @@
 #include <stdexcept>
 namespace oglov
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
-    Rectangle(double w, double h, point_t pos) :
+    Rectangle(double w, double h, point_t pos):
       w_(w),
       h_(h),
       pos_(pos)
@@ -24,7 +24,7 @@ namespace oglov
     }
     rectangle_t getFrameRect() const override
     {
-      rectangle_t rec{ w_, h_, pos_ };
+      rectangle_t rec{w_, h_, pos_};
       return rec;
     }
     void move(const point_t& point) override

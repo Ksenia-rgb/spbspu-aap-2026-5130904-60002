@@ -1,5 +1,5 @@
-#ifndef COMPOSITESHAPE_HPP
-#define COMPOSITESHAPE_HPP
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
 #include <cstddef>
 #include "../common/shape.hpp"
 namespace oglov
@@ -28,9 +28,9 @@ namespace oglov
     void scale(double k) override;
     Shape* clone() const override;
 
-    void Append(const Shape* shape);
-    void Preappend(const Shape* shape);
-    void Add(const Shape* shape, const size_t pos);
+    void append(const Shape* shape);
+    void preappend(const Shape* shape);
+    void add(const Shape* shape, size_t pos);
     Shape& last();
     const Shape& last() const;
     Shape& first();
@@ -39,7 +39,7 @@ namespace oglov
     const Shape& at(size_t pos) const;
     Shape& get(size_t pos);
     const Shape& get(size_t pos) const;
-    void Remove(const size_t pos);
+    void remove(size_t pos);
     void dropFirst();
     void dropLast();
     void clear();

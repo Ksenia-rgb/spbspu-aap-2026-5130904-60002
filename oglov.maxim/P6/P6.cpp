@@ -1,11 +1,11 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "xquare.hpp"
-#include "rubber.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
+#include "../common/rubber.hpp"
 #include "CompositeShape.hpp"
 namespace oglov
 {
@@ -105,12 +105,15 @@ int main()
   try
   {
     comp0.size();
-    comp0.Append(new oglov::Rectangle(rect_w, rect_h, rect_pos));
+    oglov::Rectangle rect(rect_w, rect_h, rect_pos);
+    comp0.append(&rect);
     comp0.size();
-    comp0.Append(new oglov::Xquare(xq_d, xq_pos));
+    oglov::Xquare xq(xq_d, xq_pos);
+    comp0.append(&xq);
 
     comp1 = comp0;
-    comp1.Append(new oglov::Rubber(rb_r_big, rb_pos_big, rb_r_small, rb_pos_small));
+    oglov::Rubber rb(rb_r_big, rb_pos_big, rb_r_small, rb_pos_small);
+    comp1.append(&rb);
 
     shapes[0] = comp0.clone();
     shapes[1] = comp1.clone();

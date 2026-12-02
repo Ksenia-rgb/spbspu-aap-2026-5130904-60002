@@ -1,6 +1,7 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
-namespace oglov {
+namespace oglov
+{
   struct point_t
   {
     double x;
