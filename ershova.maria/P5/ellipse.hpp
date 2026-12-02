@@ -1,4 +1,7 @@
-#include "ellipse.hpp"
+#ifndef ELLIPSE_HPP
+#define ELLIPSE_HPP
+
+#include "shape.hpp"
 namespace ershova
 {
     const double PI = 3.14;
@@ -29,3 +32,4 @@ namespace ershova
         radiusY_ *= factor;
     }
 }
+#endif
