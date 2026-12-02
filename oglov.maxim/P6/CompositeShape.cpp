@@ -34,10 +34,10 @@ namespace oglov
   {
     if (this != &oth)
     {
-      Shape** newData = nullptr;
+      Shape** new_data = nullptr;
       try
       {
-        newData = new Shape*[oth.capacity_]();
+        new_data = new Shape*[oth.capacity_]();
       }
       catch (...)
       {
@@ -46,11 +46,11 @@ namespace oglov
 
       for (size_t i = 0; i < oth.size_; i++)
       {
-        newData[i] = oth.shapes_[i]->clone();
+        new_data[i] = oth.shapes_[i]->clone();
       }
 
       delete[] shapes_;
-      shapes_ = newData;
+      shapes_ = new_data;
       size_ = oth.size_;
       capacity_ = oth.capacity_;
     }
@@ -85,12 +85,12 @@ namespace oglov
 
   double CompositeShape::getArea() const
   {
-    double sumArea = 0.0;
+    double sum_area = 0.0;
     for (size_t i = 0; i < size_; i++)
     {
-      sumArea += shapes_[i]->getArea();
+      sum_area += shapes_[i]->getArea();
     }
-    return sumArea;
+    return sum_area;
   }
   rectangle_t CompositeShape::getFrameRect() const
   {
@@ -164,7 +164,7 @@ namespace oglov
   {
     return new CompositeShape(*this);
   }
-  void CompositeShape::Append(const Shape* shape)
+  void CompositeShape::append(const Shape* shape)
   {
     if (size_ + 1 > capacity_)
     {
@@ -173,7 +173,7 @@ namespace oglov
     shapes_[size_] = shape->clone();
     size_++;
   }
-  void CompositeShape::Preappend(const Shape* shape)
+  void CompositeShape::preappend(const Shape* shape)
   {
     if (size_ + 1 > capacity_)
     {
@@ -186,7 +186,7 @@ namespace oglov
     shapes_[0] = shape->clone();
     size_++;
   }
-  void CompositeShape::Add(const Shape* shape, const size_t pos)
+  void CompositeShape::add(const Shape* shape, size_t pos)
   {
     if (size_ + 1 > capacity_)
     {
@@ -243,7 +243,7 @@ namespace oglov
   {
     return *shapes_[pos];
   }
-  void CompositeShape::Remove(const size_t pos)
+  void CompositeShape::remove(size_t pos)
   {
     if (pos >= size_)
     {
@@ -304,13 +304,13 @@ namespace oglov
     {
       return;
     }
-    Shape** newData = new Shape*[a]();
+    Shape** const new_data = new Shape*[a]();
     for (size_t i = 0; i < size_; i++)
     {
-      newData[i] = shapes_[i];
+      new_data[i] = shapes_[i];
     }
     delete[] shapes_;
-    shapes_ = newData;
+    shapes_ = new_data;
     capacity_ = static_cast< size_t >(a);
   }
   CompositeShape::~CompositeShape()
