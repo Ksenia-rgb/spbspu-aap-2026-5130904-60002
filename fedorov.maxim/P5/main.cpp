@@ -1,12 +1,12 @@
 #include <iostream>
 #include <cstddef>
 
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "ellipse.hpp"
-#include "polygon.hpp"
-#include "geometry.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/polygon.hpp"
+#include "../common/geometry.hpp"
 
 namespace fedorov
 {
