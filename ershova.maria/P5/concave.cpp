@@ -36,7 +36,7 @@ namespace ershova
 
             if (curCross * sign < 0.0)
             {
-                concaved_ = next;
+                concaveId_ = next;
                 return;
             }
         }
@@ -87,8 +87,8 @@ namespace ershova
     }
     void Concave::move(point_t point)
     {
-        double dx = point.x - points_[concaveIndex_].x;
-        double dy = point.y - points_[concaveIndex_].y;
+        double dx = point.x - points_[concaveId_].x;
+        double dy = point.y - points_[concaveId_].y;
         move(dx, dy);
     }
     void Concave::move(double dx, double dy)
