@@ -4,32 +4,19 @@
 #include "shape.hpp"
 namespace ershova
 {
-    const double PI = 3.14;
-    Ellipse::Ellipse(point_t center, double radiusX, double radiusY):
-        center_(center),
-        radiusX_(radiusX),
-        radiusY_(radiusY)
-    double Ellipse::getArea() const
+    class Ellipse : public Shape
     {
-        return PI * radiusX_ * radiusY_;
-    }
-    rectangle_t Ellipse::getFrameRect() const
-    {
-        return { 2.0 * radiusX_, 2.0 * radiusY_, center_ };
-    }
-    void Ellipse::move(point_t point)
-    {
-        center_ = point;
-    }
-    void Ellipse::move(double dx, double dy)
-    {
-        center_.x += dx;
-        center_.y += dy;
-    }
-    void Ellipse::scale(double factor)
-    {
-        radiusX_ *= factor;
-        radiusY_ *= factor;
-    }
+    public:
+        Ellipse(point_t center, double radiusX, double radiusY);
+        double getArea() const override;
+        rectangle_t getFrameRect() const override;
+        void move(point_t point) override;
+        void move(double dx, double dy) override;
+        void scale(double factor) override;
+    private:
+        point_t center_;
+        double rediusX_;
+        double radiusY_;
+    };
 }
 #endif
