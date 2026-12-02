@@ -30,7 +30,7 @@ namespace ershova
         return total;
     }
 
-    rectangle_t getTotalFrameRect(const Shape* figures[], int count)
+    rectangle_t getTotalFrameRect(Shape* figures[], int count)
     {
         rectangle_t first = figures[0]->getFrameRect();
         double minX = first.pos.x - (first.width / 2.0);
@@ -66,7 +66,7 @@ namespace ershova
         rectangle_t allFrame = { maxX - minX, maxY - minY, { (minX + maxX) / 2.0, (minY + maxY) / 2.0 } };
         return allFrame;
     }
-    void printFigures(const Shape* figures[], int count)
+    void printFigures(Shape* figures[], int count)
     {
         for (int i = 0; i < count; i++)
         {
@@ -79,9 +79,9 @@ namespace ershova
             std::cout << "height: " << rect.height << "\n";
             std::cout << "center: (" << rect.pos.x << ", " << rect.pos.y << ")\n";
         }
-        std::cout << "Total Area: " << getTotalArea(figures) << "\n";
+        std::cout << "Total Area: " << getTotalArea(figures, figureCount) << "\n";
 
-        rectangle_t total_rect = getTotalFrameRect(figures);
+        rectangle_t total_rect = getTotalFrameRect(figures, figureCount);
         std::cout << "Total Frame Rectangle: \n";
         std::cout << "width: " << total_rect.width << "\n";
         std::cout << "height: " << total_rect.height << "\n";
@@ -102,14 +102,18 @@ int main()
     ershova::printFigures(figures, figureCount);
 
     std::cout << "Write point (x, y): \n";
-    if (!(std::cin >> point.x >> point.y)
+    ershova::point_t point;
+    double factor;
+    std::cin >> point.x >> point.y;
+    if (std::cin.fail())
     {
         std::cerr << "ERROR: need numbers\n";
         return 1;
     }
 
     std::cout << "Write factor: \n";
-    if (!(std::cin >> factor) || factor <= 0.0)
+    std::cin >> factor;
+    if (std::cin.fail() || factor <= 0.0)
     {
         std::cerr << "ERROR: must be positive number\n";
         return 1;
@@ -120,7 +124,7 @@ int main()
         ershova::scaleToPoint(figures[i], point, factor);
     }
 
-    std::cout << , "After: \n"
+    std::cout << "After: \n";
     ershova::printFigures(figures, figureCount);
     for (int i = 0; i < figureCount; ++i)
     {
