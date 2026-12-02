@@ -50,31 +50,33 @@ namespace borovkov
     {
       return *this;
     }
-    for (size_t j = 0; j < len_; j++)
-    {
-      delete data_[j];
-    }
-    delete[] data_;
-    len_ = other.len_;
 
-    size_t i = 0;
-    try
+    Shape** new_data = nullptr;
+    if (other.len_ > 0)
     {
-      data_ = new Shape*[len_];
-      for (; i < len_; i++)
+      new_data = new Shape*[other.len_];
+      size_t i = 0;
+      try
       {
-        data_[i] = other.data_[i]->clone();
+        for (; i < other.len_; ++i)
+        {
+          new_data[i] = other.data_[i]->clone();
+        }
+      }
+      catch (...)
+      {
+        for (size_t j = 0; j < i; ++j)
+        {
+          delete new_data[j];
+        }
+        delete[] new_data;
+        throw;
       }
     }
-    catch (const std::exception&)
-    {
-      for (size_t j = 0; j < i; j++)
-      {
-        delete data_[j];
-      }
-      delete[] data_;
-      throw;
-    }
+
+    clear();
+    data_ = new_data;
+    len_ = other.len_;
     return *this;
   }
 
@@ -84,6 +86,9 @@ namespace borovkov
     {
       return *this;
     }
+
+    clear();
+
     len_ = other.len_;
     data_ = other.data_;
 
@@ -173,7 +178,16 @@ namespace borovkov
 
   void CompositeShape::scale(double factor)
   {
-    const point_t center = getFrameRect().pos;
+    scale(factor, getFrameRect().pos);
+  }
+
+  void CompositeShape::scale(double factor, const point_t& scale_center)
+  {
+    if (factor <= 0.0)
+    {
+      throw std::invalid_argument("Incorrect factor!!!");
+    }
+    const point_t center = scale_center;
     for (size_t i = 0; i < len_; i++)
     {
       const point_t shape_pos = data_[i]->getFrameRect().pos;
@@ -191,16 +205,8 @@ namespace borovkov
     {
       throw std::invalid_argument("Incorrect input!!!");
     }
-    Shape** new_data = nullptr;
-    try
-    {
-      new_data = new Shape*[len_ + 1];
-    }
-    catch (const std::exception&)
-    {
-      delete[] new_data;
-      throw;
-    }
+    Shape** const new_data = new Shape*[len_ + 1];
+
     new_data[0] = shape;
     for (size_t i = 1; i < len_ + 1; i++)
     {
@@ -218,16 +224,8 @@ namespace borovkov
     {
       throw std::invalid_argument("Incorrect input!!!");
     }
-    Shape** new_data = nullptr;
-    try
-    {
-      new_data = new Shape*[len_ + 1];
-    }
-    catch (const std::exception&)
-    {
-      delete[] new_data;
-      throw;
-    }
+    Shape** const new_data = new Shape*[len_ + 1];
+
     new_data[len_] = shape;
     for (size_t i = 0; i < len_; i++)
     {
@@ -245,16 +243,8 @@ namespace borovkov
     {
       throw std::invalid_argument("Incorrect input!!!");
     }
-    Shape** new_data = nullptr;
-    try
-    {
-      new_data = new Shape*[len_ + 1];
-    }
-    catch (const std::exception&)
-    {
-      delete[] new_data;
-      throw;
-    }
+    Shape** const new_data = new Shape*[len_ + 1];
+
     new_data[pos] = shape;
     for (size_t i = 0; i < pos; i++)
     {
@@ -272,22 +262,30 @@ namespace borovkov
 
   const Shape& CompositeShape::last() const
   {
+    if (len_ == 0)
+    {
+      throw std::invalid_argument("Empty composite shape");
+    }
     return *data_[len_ - 1];
   }
 
   const Shape& CompositeShape::first() const
   {
+    if (len_ == 0)
+    {
+      throw std::invalid_argument("Empty composite shape");
+    }
     return *data_[0];
   }
 
   const Shape& CompositeShape::at(size_t pos) const
   {
-    return *data_[pos];
+    return get(pos);
   }
 
   const Shape& CompositeShape::get(size_t pos) const
   {
-    if (pos > len_)
+    if (pos >= len_)
     {
       throw std::invalid_argument("Incorrect input position!!!");
     }
@@ -308,16 +306,8 @@ namespace borovkov
       data_ = nullptr;
       return;
     }
-    Shape** new_data = nullptr;
-    try
-    {
-      new_data = new Shape*[len_ - 1];
-    }
-    catch (const std::exception&)
-    {
-      delete[] new_data;
-      throw;
-    }
+    Shape** const new_data = new Shape*[len_ - 1];
+
     for (size_t i = 0; i < pos; i++)
     {
       new_data[i] = data_[i];
@@ -343,7 +333,7 @@ namespace borovkov
     remove(len_ - 1);
   }
 
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (size_t i = 0; i < len_; i++)
     {
@@ -354,9 +344,13 @@ namespace borovkov
     len_ = 0;
   }
 
-  size_t CompositeShape::size() const
+  size_t CompositeShape::size() const noexcept
   {
     return len_;
   }
 
+  bool CompositeShape::empty() const noexcept
+  {
+    return len_ == 0;
+  }
 }
