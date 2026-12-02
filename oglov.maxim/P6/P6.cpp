@@ -1,12 +1,12 @@
-﻿#include <iostream>
+#include <iostream>
 #include <stdexcept>
 
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/xquare.hpp"
-#include "../common/rubber.hpp"
-#include "../common/CompositeShape.hpp"
+#include "base-types.hpp"
+#include "shape.hpp"
+#include "rectangle.hpp"
+#include "xquare.hpp"
+#include "rubber.hpp"
+#include "CompositeShape.hpp"
 namespace oglov
 {
   constexpr double half = 0.5;
