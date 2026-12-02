@@ -11,7 +11,20 @@
 
 namespace borovkov
 {
-  void printShapes(const CompositeShape composite)
+  void appendShape(CompositeShape& composite, Shape* shape)
+  {
+    try
+    {
+      composite.append(shape);
+    }
+    catch (...)
+    {
+      delete shape;
+      throw;
+    }
+  }
+
+  void printShapes(const CompositeShape& composite)
   {
     if (composite.size() == 0)
     {
@@ -58,10 +71,10 @@ int main()
     const borovkov::point_t p1{5.0, 0.0};
     const borovkov::point_t p2{10.0, -5.0};
 
-    composite.append(new borovkov::Rectangle(rect_w, rect_h, rect_pos));
-    composite.append(new borovkov::Diamond(diag_x, diag_y, diag_pos));
-    composite.append(new borovkov::Ring(r_out, r_in, ring_pos));
-    composite.append(new borovkov::Rectangle(p1, p2));
+    borovkov::appendShape(composite, new borovkov::Rectangle(rect_w, rect_h, rect_pos));
+    borovkov::appendShape(composite, new borovkov::Diamond(diag_x, diag_y, diag_pos));
+    borovkov::appendShape(composite, new borovkov::Ring(r_out, r_in, ring_pos));
+    borovkov::appendShape(composite, new borovkov::Rectangle(p1, p2));
 
     std::cout << "Before scaling:\n";
     borovkov::printShapes(composite);
@@ -73,7 +86,7 @@ int main()
       throw std::invalid_argument("Incorrect input!!!");
     }
     std::cout << "\nScaling by factor " << factor << "\n\n";
-    composite.scale(factor);
+    composite.scale(factor, scale_center);
 
     std::cout << "After scaling:\n";
     borovkov::printShapes(composite);

@@ -24,6 +24,8 @@ namespace borovkov
     void move(double x, double y) override;
     void scale(double factor) override;
 
+    void scale(double factor, const point_t& scale_center);
+
     void preappend(Shape* shape);
     void append(Shape* shape);
     void add(Shape* shape, size_t pos);
@@ -37,9 +39,9 @@ namespace borovkov
     void dropFirst();
     void dropLast();
 
-    void clear();
-    size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    size_t size() const noexcept;
+    bool empty() const noexcept;
 
   private:
     Shape** data_;
