@@ -87,6 +87,13 @@ namespace ershova
         std::cout << "height: " << total_rect.height << "\n";
         std::cout << "center: (" << total_rect.pos.x << ", " << total_rect.pos.y << ")\n";
     }
+    void deleteFigures(Shape* figures[], int count)
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            delete figures[i];
+        }
+    }
 }
 
 int main()
@@ -108,9 +115,9 @@ int main()
     if (std::cin.fail())
     {
         std::cerr << "ERROR: need numbers\n";
+        ershova::deleteFigures(figures, figureCount);
         return 1;
     }
-
     std::cout << "Write factor: \n";
     std::cin >> factor;
     if (std::cin.fail() || factor <= 0.0)
@@ -118,7 +125,6 @@ int main()
         std::cerr << "ERROR: must be positive number\n";
         return 1;
     }
-
     for (int i = 0; i < figureCount; ++i)
     {
         ershova::scaleToPoint(figures[i], point, factor);
