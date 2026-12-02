@@ -4,8 +4,8 @@
 namespace oglov
 {
   CompositeShape::CompositeShape(const CompositeShape& oth):
-    size_(oth.size_),
     capacity_(oth.capacity_),
+    size_(oth.size_),
     shapes_(new Shape*[capacity_]())
   {
     try
@@ -26,8 +26,8 @@ namespace oglov
     }
   }
   CompositeShape::CompositeShape(size_t capacity):
-    size_(0),
     capacity_(capacity),
+    size_(0),
     shapes_(capacity ? new Shape*[capacity]() : nullptr)
   {}
   CompositeShape& CompositeShape::operator=(const CompositeShape& oth)
@@ -41,7 +41,7 @@ namespace oglov
       }
       catch (...)
       {
-        throw std::exception("");
+        throw std::runtime_error("");
       }
 
       for (size_t i = 0; i < oth.size_; i++)
@@ -57,9 +57,9 @@ namespace oglov
     return *this;
   }
   CompositeShape::CompositeShape(CompositeShape&& oth) noexcept:
-    shapes_(oth.shapes_),
     capacity_(oth.capacity_),
-    size_(oth.size_)
+    size_(oth.size_),
+    shapes_(oth.shapes_)
   {
     oth.shapes_ = nullptr;
     oth.size_ = 0;
@@ -186,7 +186,7 @@ namespace oglov
     shapes_[0] = shape->clone();
     size_++;
   }
-  void CompositeShape::Add(const Shape* shape, const int pos)
+  void CompositeShape::Add(const Shape* shape, const size_t pos)
   {
     if (size_ + 1 > capacity_)
     {
@@ -243,7 +243,7 @@ namespace oglov
   {
     return *shapes_[pos];
   }
-  void CompositeShape::Remove(const int pos)
+  void CompositeShape::Remove(const size_t pos)
   {
     if (pos >= size_)
     {
@@ -297,6 +297,21 @@ namespace oglov
   size_t CompositeShape::capacity() const
   {
     return capacity_;
+  }
+  void CompositeShape::reserve(int a)
+  {
+    if (a <= static_cast< int >(capacity_))
+    {
+      return;
+    }
+    Shape** newData = new Shape*[a]();
+    for (size_t i = 0; i < size_; i++)
+    {
+      newData[i] = shapes_[i];
+    }
+    delete[] shapes_;
+    shapes_ = newData;
+    capacity_ = static_cast< size_t >(a);
   }
   CompositeShape::~CompositeShape()
   {

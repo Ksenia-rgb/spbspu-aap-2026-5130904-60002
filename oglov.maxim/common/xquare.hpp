@@ -5,10 +5,10 @@
 #include <stdexcept>
 namespace oglov
 {
-  class Xquare: public Shape
+  class Xquare : public Shape
   {
   public:
-    Xquare(double d, point_t pos):
+    Xquare(double d, point_t pos) :
       d_(d),
       pos_(pos)
     {
@@ -23,7 +23,7 @@ namespace oglov
     }
     rectangle_t getFrameRect() const override
     {
-      rectangle_t rec{d_, d_, pos_};
+      rectangle_t rec{ d_, d_, pos_ };
       return rec;
     }
     void move(const point_t& point) override
@@ -39,6 +39,10 @@ namespace oglov
     void scale(double k) override
     {
       d_ = d_ * k;
+    }
+    Shape* clone() const override
+    {
+      return new Xquare(*this);
     }
     ~Xquare() override = default;
   private:

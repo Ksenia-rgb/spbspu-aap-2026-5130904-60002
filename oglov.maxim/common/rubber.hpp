@@ -10,10 +10,10 @@ namespace oglov
 {
   constexpr double pi = 3.141592;
   constexpr double two = 2.0;
-  class Rubber: public Shape
+  class Rubber : public Shape
   {
   public:
-    Rubber(double r_b, point_t pos_b, double r_s, point_t pos_s):
+    Rubber(double r_b, point_t pos_b, double r_s, point_t pos_s) :
       r_b_(r_b),
       pos_b_(pos_b),
       r_s_(r_s),
@@ -44,7 +44,7 @@ namespace oglov
 
     rectangle_t getFrameRect() const override
     {
-      return {r_b_ * oglov::two, r_b_ * oglov::two, pos_b_};
+      return { r_b_ * oglov::two, r_b_ * oglov::two, pos_b_ };
     }
 
     void move(double dx, double dy) override
@@ -70,6 +70,10 @@ namespace oglov
       const double dy = pos_b_.y - pos_s_.y;
       pos_b_.x = pos_s_.x + (dx)*k;
       pos_b_.y = pos_s_.y + (dy)*k;
+    }
+    Shape* clone() const override
+    {
+      return new Rubber(*this);
     }
     ~Rubber() override = default;
   private:

@@ -1,5 +1,6 @@
 #ifndef COMPOSITESHAPE_HPP
 #define COMPOSITESHAPE_HPP
+#include <cstddef>
 #include "../common/shape.hpp"
 namespace oglov
 {
@@ -10,9 +11,9 @@ namespace oglov
     Shape** shapes_;
   public:
     CompositeShape():
-      shapes_(nullptr),
       capacity_(0),
-      size_(0)
+      size_(0),
+      shapes_(nullptr)
     {}
     CompositeShape(size_t capacity);
     CompositeShape(const CompositeShape& oth);
@@ -29,7 +30,7 @@ namespace oglov
 
     void Append(const Shape* shape);
     void Preappend(const Shape* shape);
-    void Add(const Shape* shape, const int pos);
+    void Add(const Shape* shape, const size_t pos);
     Shape& last();
     const Shape& last() const;
     Shape& first();
@@ -38,7 +39,7 @@ namespace oglov
     const Shape& at(size_t pos) const;
     Shape& get(size_t pos);
     const Shape& get(size_t pos) const;
-    void Remove(const int pos);
+    void Remove(const size_t pos);
     void dropFirst();
     void dropLast();
     void clear();
@@ -49,4 +50,4 @@ namespace oglov
     ~CompositeShape();
   };
 }
-#endif COMPOSITESHAPE_HPP
+#endif
