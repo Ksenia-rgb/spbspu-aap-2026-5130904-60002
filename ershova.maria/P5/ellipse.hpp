@@ -15,7 +15,7 @@ namespace ershova
         void scale(double factor) override;
     private:
         point_t center_;
-        double rediusX_;
+        double radiusX_;
         double radiusY_;
     };
 }

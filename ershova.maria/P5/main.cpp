@@ -79,7 +79,7 @@ namespace ershova
             std::cout << "height: " << rect.height << "\n";
             std::cout << "center: (" << rect.pos.x << ", " << rect.pos.y << ")\n";
         }
-        std::cout << "Total Area: " << getTotalArea(figures, figureCount) << "\n";
+        std::cout << "Total Area: " << getTotalArea(figures, count) << "\n";
 
         rectangle_t total_rect = getTotalFrameRect(figures, figureCount);
         std::cout << "Total Frame Rectangle: \n";
