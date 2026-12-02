@@ -5,7 +5,7 @@
 
 namespace ershova {
 class Shape {
-public:
+ public:
   virtual ~Shape() = default;
 
   virtual double getArea() const = 0;
@@ -14,6 +14,6 @@ public:
   virtual void move(double dx, double dy) = 0;
   virtual void scale(double factor) = 0;
 };
-} // namespace ershova
+}  // namespace ershova
 
 #endif
