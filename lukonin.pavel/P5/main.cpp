@@ -47,7 +47,7 @@ namespace lukonin
       {
         res_top = top;
       }
-      if (bottom > res_bottom)
+      if (bottom < res_bottom)
       {
         res_bottom = bottom;
       }
@@ -75,6 +75,7 @@ namespace lukonin
 
 int main()
 {
+  lukonin::Shape** arr = nullptr;
   try
   {
     const double rect_w = 5.5;
@@ -88,10 +89,10 @@ int main()
     const double ring_r2 = 6.0;
     const lukonin::point_t ring_pos{1.0, 1.0};
 
-    lukonin::Rectangle re(rect_w, rect_h, rect_pos);
-    lukonin::Xquare xq(xq_diag, xq_pos);
-    lukonin::Ring ri(ring_r1, ring_r2, ring_pos);
-    lukonin::Shape* arr[lukonin::len]{&re, &xq, &ri};
+    arr = new lukonin::Shape*[lukonin::len];
+    arr[0] = new lukonin::Rectangle(rect_w, rect_h, rect_pos);
+    arr[1] = new lukonin::Xquare(xq_diag, xq_pos);
+    arr[2] = new lukonin::Ring(ring_r1, ring_r2, ring_pos);
 
     lukonin::print(arr);
 
@@ -108,21 +109,46 @@ int main()
     if (std::cin.fail())
     {
       std::cerr << "INVALID_INPUT\n";
+      for (size_t i = 0; i < lukonin::len; i++)
+      {
+        delete arr[i];
+      }
+      delete[] arr;
+      arr = nullptr;
       return 2;
     }
 
     lukonin::scaleAll(arr, factor, pos);
 
     lukonin::print(arr);
+
+    for (size_t i = 0; i < lukonin::len; i++)
+    {
+      delete arr[i];
+    }
+    delete[] arr;
+    arr = nullptr;
   }
   catch (const std::invalid_argument& e)
   {
     std::cerr << e.what() << "\n";
+    for (size_t i = 0; i < lukonin::len; i++)
+    {
+      delete arr[i];
+    }
+    delete[] arr;
+    arr = nullptr;
     return 1;
   }
   catch (...)
   {
     std::cerr << "ERROR\n";
+    for (size_t i = 0; i < lukonin::len; i++)
+    {
+      delete arr[i];
+    }
+    delete[] arr;
+    arr = nullptr;
     return 3;
   }
 
