@@ -40,6 +40,10 @@ namespace oglov
     {
       d_ = d_ * k;
     }
+    Shape* clone() const override
+    {
+      return new Xquare(*this);
+    }
     ~Xquare() override = default;
   private:
     double d_;

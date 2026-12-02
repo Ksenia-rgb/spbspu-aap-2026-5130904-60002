@@ -42,6 +42,10 @@ namespace oglov
       w_ = w_ * k;
       h_ = h_ * k;
     }
+    Shape* clone() const override
+    {
+      return new Rectangle(*this);
+    }
     ~Rectangle() override = default;
   private:
     double w_;

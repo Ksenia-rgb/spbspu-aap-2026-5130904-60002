@@ -71,6 +71,10 @@ namespace oglov
       pos_b_.x = pos_s_.x + (dx)*k;
       pos_b_.y = pos_s_.y + (dy)*k;
     }
+    Shape* clone() const override
+    {
+      return new Rubber(*this);
+    }
     ~Rubber() override = default;
   private:
     double r_b_;
