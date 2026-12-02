@@ -81,7 +81,7 @@ namespace ershova
         }
         std::cout << "Total Area: " << getTotalArea(figures, count) << "\n";
 
-        rectangle_t total_rect = getTotalFrameRect(figures, figureCount);
+        rectangle_t total_rect = getTotalFrameRect(figures, count);
         std::cout << "Total Frame Rectangle: \n";
         std::cout << "width: " << total_rect.width << "\n";
         std::cout << "height: " << total_rect.height << "\n";
