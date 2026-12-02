@@ -123,6 +123,7 @@ int main()
     if (std::cin.fail() || factor <= 0.0)
     {
         std::cerr << "ERROR: must be positive number\n";
+        ershova::deleteFigures(figures, figureCount);
         return 1;
     }
     for (int i = 0; i < figureCount; ++i)
