@@ -2,7 +2,10 @@
 #include <stdexcept>
 namespace ershova
 {
-  Rectangle::Rectangle(point_t center, double width, double height): center_(center), width_(width), height_(height)
+  Rectangle::Rectangle(point_t center, double width, double height):
+    center_(center),
+    width_(width),
+    height_(height)
   {
     if (width <= 0 || height <= 0)
     {
