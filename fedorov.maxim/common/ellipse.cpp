@@ -39,6 +39,11 @@ namespace fedorov
     center_.y += delta_y;
   }
 
+  Ellipse* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
+  }
+
   void Ellipse::scaleUnsafely(const double factor)
   {
     radius_x_ *= factor;
