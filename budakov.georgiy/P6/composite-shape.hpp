@@ -8,11 +8,11 @@ namespace budakov
 {
   class CompositeShape
   {
-    Shape** shps_;
+    Shape** shps_ = nullptr;
     size_t size_ = 0;
     size_t capacity_ = 0;
   public:
-    CompositeShape() noexcept;
+    CompositeShape() noexcept = default;
     CompositeShape(const CompositeShape& other);
     CompositeShape(CompositeShape&& other) noexcept;
 

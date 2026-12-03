@@ -5,12 +5,6 @@ namespace budakov
 {
   const size_t CAPACITY_GAP = 5;
 
-  CompositeShape::CompositeShape() :
-    size_(0),
-    capacity_(0),
-    shps_(nullptr)
-  {}
-
   CompositeShape::CompositeShape(const CompositeShape& other)
   {
     if (other.size_ > 0)
