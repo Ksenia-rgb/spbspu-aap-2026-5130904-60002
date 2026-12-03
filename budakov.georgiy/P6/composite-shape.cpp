@@ -23,7 +23,7 @@ namespace budakov
         delete[] shps_;
         shps_ = nullptr;
         throw;
-      } 
+      }
     }
   }
 
