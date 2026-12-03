@@ -1,7 +1,7 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace ershova 
+namespace ershova
 {
 struct point_t 
 {
