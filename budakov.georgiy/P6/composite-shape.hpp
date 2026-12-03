@@ -12,7 +12,7 @@ namespace budakov
     size_t size_ = 0;
     size_t capacity_ = 0;
   public:
-    CompositeShape() noexcept = default;
+    CompositeShape() noexcept;
     CompositeShape(const CompositeShape& other);
     CompositeShape(CompositeShape&& other) noexcept;
 

@@ -274,7 +274,7 @@ namespace budakov
       return;
     }
 
-    const Shape** new_shps = new Shape*[new_cap]();
+    Shape** const new_shps = new Shape*[new_cap]();
     for (size_t i = 0; i < size_; i++)
     {
       new_shps[i] = shps_[i];
