@@ -1,8 +1,8 @@
 #include "concave.hpp"
 
 namespace ershova
-const double NUM = 2.0;
 {
+  const double NUM = 2.0;
   double cross(point_t a, point_t b, point_t c)
   {
     return (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
