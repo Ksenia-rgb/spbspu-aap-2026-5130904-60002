@@ -56,4 +56,9 @@ namespace budakov
     dx_ *= factor;
     dy_ *= factor;
   }
+
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
 }

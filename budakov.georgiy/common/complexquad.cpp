@@ -179,4 +179,9 @@ namespace budakov
       p_[i].y = center_.y + (p_[i].y - center_.y) * factor;
     }
   }
+
+  Shape* Complexquad::clone() const
+  {
+    return new Complexquad(*this);
+  }
 }

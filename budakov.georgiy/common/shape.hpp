@@ -15,6 +15,7 @@ namespace budakov
     virtual void move(const point_t& target) noexcept = 0;
     virtual void move(double mv_x, double mv_y) noexcept = 0;
     virtual void scale(double factor) = 0;
+    virtual Shape* clone() const = 0;
   };
 }
 
