@@ -19,4 +19,5 @@ namespace ershova
     double width_;
     double height_;
   };
+}
 #endif

@@ -19,4 +19,5 @@ namespace ershova
     double radius_x_;
     double radius_y_;
   };
+}
 #endif

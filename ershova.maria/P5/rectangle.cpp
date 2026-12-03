@@ -34,3 +34,4 @@ namespace ershova
     width_ *= factor;
     height_ *= factor;
   }
+}

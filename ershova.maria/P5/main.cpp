@@ -94,7 +94,7 @@ namespace ershova
       delete figures[i];
     }
   }
-
+}
   int main()
   {
     ershova::Shape *figures[]
