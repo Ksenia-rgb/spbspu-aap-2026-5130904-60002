@@ -125,7 +125,7 @@ namespace budakov
 
     if (size_ == capacity_)
     {
-      size_t new_cap = capacity_ + CAPACITY_GAP;
+      const size_t new_cap = capacity_ + CAPACITY_GAP;
       reserve(new_cap);
     }
 
@@ -276,7 +276,7 @@ namespace budakov
     delete[] shps_;
 
     capacity_ = new_cap;
-    shps_ = const_cast<Shape**>(new_shps);
+    shps_ = new_shps;
   }
 
   void CompositeShape::shrink()
