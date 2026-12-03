@@ -1,6 +1,7 @@
 #include "ellipse.hpp"
 #include <stdexcept>
-namespace ershova {
+namespace ershova
+{
   const double NUM1 = 2.0;
   const double PI = 3.14;
   Ellipse::Ellipse(point_t center, double radius_x, double radius_y):
@@ -8,7 +9,8 @@ namespace ershova {
     radius_x_(radius_x),
     radius_y_(radius_y)
   {
-    if (radius_x_ <= 0.0 || radius_y_ <= 0.0) {
+    if (radius_x_ <= 0.0 || radius_y_ <= 0.0)
+    {
       throw std::invalid_argument("Ellipse radius must be > 0");
     }
   }
