@@ -26,5 +26,5 @@ namespace ershova
 
     void findConcaveV();
   };
-
+}
 #endif
