@@ -12,14 +12,16 @@ namespace ershova
       throw std::invalid_argument("Rectangle sides must be > 0");
     }
   }
-  double Rectangle::getArea() const {
+  double Rectangle::getArea() const
+  {
       return width_ * height_;
   }
   rectangle_t Rectangle::getFrameRect() const
   {
     return rectangle_t{width_, height_, center_};
   }
-  void Rectangle::move(point_t pos) {
+  void Rectangle::move(point_t pos)
+  {
       center_ = pos;
   }
   void Rectangle::move(double dx, double dy)
