@@ -1,7 +1,7 @@
 #ifndef ELLIPSE_HPP
 #define ELLIPSE_HPP
 #include "shape.hpp"
-namespace ershova 
+namespace ershova
 {
   class Ellipse: public Shape
   {
