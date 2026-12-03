@@ -12,18 +12,25 @@ namespace ershova {
       throw std::invalid_argument("Ellipse radius must be > 0");
     }
   }
-  double Ellipse::getArea() const {
+  double Ellipse::getArea() const
+  {
     return PI * radius_y_ * radius_y_;
   }
-  rectangle_t Ellipse::getFrameRect() const {
-    return {NUM1 * radius_x_,NUM1 * radius_y_, center_};
+  rectangle_t Ellipse::getFrameRect() const
+  {
+    return {NUM1 * radius_x_, NUM1 * radius_y_, center_};
   }
-  void Ellipse::move(point_t point) { center_ = point; }
-  void Ellipse::move(double dx, double dy) {
+  void Ellipse::move(point_t point)
+  {
+    center_ = point;
+  }
+  void Ellipse::move(double dx, double dy)
+  {
     center_.x += dx;
     center_.y += dy;
   }
-  void Ellipse::scale(double factor) {
+  void Ellipse::scale(double factor)
+  {
     radius_x_ *= factor;
     radius_y_ *= factor;
   }
