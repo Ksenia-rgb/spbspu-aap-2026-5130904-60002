@@ -15,7 +15,7 @@ namespace
   const ershova::point_t C2 = {4.0, 0.0};
   const ershova::point_t C3 = {1.0, 1.0};
   const ershova::point_t C4 = {0.0, 4.0};
-  }
+}
 namespace ershova
 {
   void scaleToPoint(Shape *shape, point_t point, double factor)
@@ -41,17 +41,17 @@ namespace ershova
   rectangle_t getTotalFrameRect(Shape *figures[], int count)
   {
     const rectangle_t first = figures[0]->getFrameRect();
-    double min_x = first.pos.x - (first.width /NUM1);
-    double max_x = first.pos.x + (first.width /NUM1);
-    double min_y = first.pos.y - (first.height /NUM1);
-    double max_y = first.pos.y + (first.height /NUM1);
+    double min_x = first.pos.x - (first.width / NUM1);
+    double max_x = first.pos.x + (first.width / NUM1);
+    double min_y = first.pos.y - (first.height / NUM1);
+    double max_y = first.pos.y + (first.height / NUM1);
     for (int i = 0; i < count; i++)
     {
       const rectangle_t frame = figures[i]->getFrameRect();
-      const double left = frame.pos.x - frame.width /NUM1;
-      const double right = frame.pos.x + frame.width /NUM1;
-      const double bottom = frame.pos.y - frame.height /NUM1;
-      const double top = frame.pos.y + frame.height /NUM1;
+      const double left = frame.pos.x - frame.width / NUM1;
+      const double right = frame.pos.x + frame.width / NUM1;
+      const double bottom = frame.pos.y - frame.height / NUM1;
+      const double top = frame.pos.y + frame.height / NUM1;
       if (left < min_x)
       {
         min_x = left;
@@ -69,7 +69,7 @@ namespace ershova
         max_y = top;
       }
     }
-    rectangle_t all_frame = {max_x - min_x, max_y - min_y, {(min_x + max_x) /NUM1, (min_y + max_y) /NUM1}};
+    rectangle_t all_frame = {max_x - min_x, max_y - min_y, {(min_x + max_x) / NUM1, (min_y + max_y) / NUM1}};
     return all_frame;
   }
   void printFigures(Shape *figures[], int count)
@@ -101,12 +101,7 @@ namespace ershova
 }
 int main()
 {
-  ershova::Shape *figures[] =
-  {
-      new ershova::Rectangle(R1, R2, R3),
-      new ershova::Ellipse(E1, E2, E3),
-      new ershova::Concave(C1, C2, C3, C4)
-  };
+  ershova::Shape *figures[] = {new ershova::Rectangle(R1, R2, R3), new ershova::Ellipse(E1, E2, E3), new ershova::Concave(C1, C2, C3, C4)};
   const int figure_count = 3;
   std::cout << "Before: \n";
   ershova::printFigures(figures, figure_count);
