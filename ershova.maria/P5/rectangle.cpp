@@ -14,7 +14,7 @@ namespace ershova
   }
   double Rectangle::getArea() const
   {
-      return width_ * height_;
+    return width_ * height_;
   }
   rectangle_t Rectangle::getFrameRect() const
   {
@@ -22,7 +22,7 @@ namespace ershova
   }
   void Rectangle::move(point_t pos)
   {
-      center_ = pos;
+    center_ = pos;
   }
   void Rectangle::move(double dx, double dy)
   {
