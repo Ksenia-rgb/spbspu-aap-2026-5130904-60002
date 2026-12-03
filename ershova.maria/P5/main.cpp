@@ -16,6 +16,7 @@ const ershova::point_t C1 = {0.0, 0.0};
 const ershova::point_t C2 = {4.0, 0.0};
 const ershova::point_t C3 = {1.0, 1.0};
 const ershova::point_t C4 = {0.0, 4.0};
+}
 namespace ershova {
 void scaleToPoint(Shape *shape, point_t point, double factor) {
   const point_t current_center = shape->getFrameRect().pos;
