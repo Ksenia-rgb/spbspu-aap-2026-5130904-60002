@@ -4,17 +4,19 @@
 #include "ellipse.hpp"
 #include "rectangle.hpp"
 
-namespace ershova {
-const double NUM1  = 2.0;
-const double R1 = 0.0;
+namespace {
+const double NUM1 = 2.0;
+const ershova::point_t R1 = {0.0, 0.0};
 const double R2 = 6.0;
 const double R3 = 4.0;
-const double E1 = 8.0;
+const ershova::point_t E1 = {8.0, 2.0};
 const double E2 = 2.0;
 const double E3 = 3.0;
-const double C1 = 0.0;
-const double C2 = 4.0;
-const double C3 = 1.0;
+const ershova::point_t C1 = {0.0, 0.0};
+const ershova::point_t C2 = {4.0, 0.0};
+const ershova::point_t C3 = {1.0, 1.0};
+const ershova::point_t C4 = {0.0, 4.0};
+namespace ershova {
 void scaleToPoint(Shape *shape, point_t point, double factor) {
   const point_t current_center = shape->getFrameRect().pos;
 
@@ -96,9 +98,9 @@ void deleteFigures(Shape *figures[], int count) {
 }
 int main() {
   ershova::Shape *figures[] = {
-      new ershova::Rectangle({R1, R1}, R2, R3),
-      new ershova::Ellipse({E1, E2}, E3, E2),
-      new ershova::Concave({C1, C1}, {C2, C1}, {C3, C3}, {C1, C2})};
+      new ershova::Rectangle(R1, R2, R3),
+      new ershova::Ellipse(E1, E2, E3),
+      new ershova::Concave(C1, C2, C3, C4)};
 
   const int figure_count = 3;
   std::cout << "Before: \n";
