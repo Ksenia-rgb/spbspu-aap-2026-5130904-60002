@@ -1,9 +1,7 @@
 #include <iostream>
-
 #include "concave.hpp"
 #include "ellipse.hpp"
 #include "rectangle.hpp"
-
 namespace
 {
   const double NUM1 = 2.0;
@@ -103,7 +101,7 @@ namespace ershova
 }
 int main()
 {
-  ershova::Shape *figures[] = 
+  ershova::Shape *figures[] =
   {
       new ershova::Rectangle(R1, R2, R3),
       new ershova::Ellipse(E1, E2, E3),
