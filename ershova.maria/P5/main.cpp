@@ -109,7 +109,7 @@ int main()
     figures[1] = new ershova::Ellipse(E1, E2, E3);
     figures[2] = new ershova::Concave(C1, C2, C3, C4);
   }
-  catch (const std::exception& e)
+  catch (const std::exception &e)
   {
     std::cerr << "Error: " << e.what() << '\n';
     ershova::deleteFigures(figures, figure_count);
