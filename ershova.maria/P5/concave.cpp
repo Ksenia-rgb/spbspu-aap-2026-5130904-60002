@@ -6,7 +6,9 @@ namespace ershova {
     return (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
   }
 
-  Concave::Concave(point_t a, point_t b, point_t c, point_t d):points_{a, b, c, d}, concave_id_(0)
+  Concave::Concave(point_t a, point_t b, point_t c, point_t d):
+    points_{a, b, c, d},
+    concave_id_(0)
   {
     findConcaveV();
   }
