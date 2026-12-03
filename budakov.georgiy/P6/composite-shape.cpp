@@ -3,6 +3,14 @@
 
 namespace budakov
 {
+  const size_t CAPACITY_GAP = 5;
+
+  CompositeShape::CompositeShape() :
+    size_(0),
+    capacity_(0),
+    shps_(nullptr)
+  {}
+
   CompositeShape::CompositeShape(const CompositeShape& other)
   {
     if (other.size_ > 0)
@@ -18,7 +26,7 @@ namespace budakov
           shps_[i] = other.shps_[i]->clone();
         }
       }
-      catch(...)
+      catch (...)
       {
         delete[] shps_;
         shps_ = nullptr;
@@ -52,7 +60,7 @@ namespace budakov
     }
 
     Shape** new_shps = nullptr;
-    size_t new_size = other.size_;
+    const size_t new_size = other.size_;
 
     if (other.shps_ != nullptr)
     {
@@ -83,13 +91,14 @@ namespace budakov
       return *this;
     }
 
-    size_ = other.size_;
-    capacity_ = other.capacity_;
     for (size_t i = 0; i < size_; i++)
     {
       delete shps_[i];
     }
     delete[] shps_;
+
+    size_ = other.size_;
+    capacity_ = other.capacity_;
     shps_ = other.shps_;
 
     other.size_ = 0;
@@ -122,12 +131,13 @@ namespace budakov
 
     if (size_ == capacity_)
     {
-      reserve(capacity_ + 5);
+      size_t new_cap = capacity_ + CAPACITY_GAP;
+      reserve(new_cap);
     }
 
     for (size_t i = size_; i > index; i--)
     {
-      shps_[i] = shps_[i-1];
+      shps_[i] = shps_[i - 1];
     }
     shps_[index] = shape;
     size_++;
@@ -264,7 +274,7 @@ namespace budakov
       return;
     }
 
-    Shape** new_shps = new Shape*[new_cap]();
+    const Shape** new_shps = new Shape*[new_cap]();
     for (size_t i = 0; i < size_; i++)
     {
       new_shps[i] = shps_[i];
@@ -272,7 +282,7 @@ namespace budakov
     delete[] shps_;
 
     capacity_ = new_cap;
-    shps_ = new_shps;
+    shps_ = const_cast<Shape**>(new_shps);
   }
 
   void CompositeShape::shrink()
