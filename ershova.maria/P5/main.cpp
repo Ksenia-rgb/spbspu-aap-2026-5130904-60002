@@ -101,11 +101,20 @@ namespace ershova
 }
 int main()
 {
-  ershova::Shape *figures[] = {
-      new ershova::Rectangle(R1, R2, R3),
-      new ershova::Ellipse(E1, E2, E3),
-      new ershova::Concave(C1, C2, C3, C4)};
+  ershova::Shape *figures[3]{};
   const int figure_count = 3;
+  try
+  {
+    figures[0] = new ershova::Rectangle(R1, R2, R3);
+    figures[1] = new ershova::Ellipse(E1, E2, E3);
+    figures[2] = new ershova::Concave(C1, C2, C3, C4);
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << "Error: " << e.what() << '\n';
+    ershova::deleteFigures(figures, figure_count);
+    return 1;
+  }
   std::cout << "Before: \n";
   ershova::printFigures(figures, figure_count);
   std::cout << "Write point (x, y): \n";
