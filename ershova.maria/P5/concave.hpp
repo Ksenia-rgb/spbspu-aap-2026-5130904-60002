@@ -3,11 +3,9 @@
 #include "shape.hpp"
 #include <cstddef>
 
-namespace ershova
-{
+namespace ershova {
   const std::size_t NUM = 4;
-  class Concave: public Shape
-  {
+  class Concave: public Shape {
   public:
     Concave(point_t a, point_t b, point_t c, point_t d);
     double getArea() const override;
