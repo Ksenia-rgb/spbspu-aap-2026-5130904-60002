@@ -9,9 +9,10 @@ namespace fedorov
 {
   void scaleRelative(Shape* const shape, const point_t point, const double factor)
   {
+    shape->scale(factor);
+
     const point_t frame_before = shape->getFrameRect().pos;
 
-    shape->scale(factor);
     shape->move(point);
 
     const point_t frame_at_point = shape->getFrameRect().pos;

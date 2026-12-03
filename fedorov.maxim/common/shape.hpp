@@ -15,6 +15,8 @@ namespace fedorov
     virtual void move(point_t new_pos) = 0;
     virtual void move(double delta_x, double delta_y) = 0;
     void scale(double factor);
+
+    virtual Shape* clone() const = 0;
   protected:
     virtual void scaleUnsafely(double factor) = 0;
   };

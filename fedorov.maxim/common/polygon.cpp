@@ -164,6 +164,11 @@ namespace fedorov
     center_.y += delta_y;
   }
 
+  Polygon* Polygon::clone() const
+  {
+    return new Polygon(*this);
+  }
+
   void Polygon::scaleUnsafely(const double factor)
   {
     for (std::size_t i = 0; i < vertices_count_; i++)

@@ -16,6 +16,8 @@ namespace fedorov
     void move(point_t new_pos) override;
     void move(double delta_x, double delta_y) override;
     void scale(double factor);
+
+    Ellipse* clone() const override;
   protected:
     void scaleUnsafely(double factor) override;
   private:
