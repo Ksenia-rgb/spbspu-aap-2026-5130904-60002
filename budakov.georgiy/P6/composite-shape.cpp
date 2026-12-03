@@ -186,7 +186,7 @@ namespace budakov
 
     return *shps_[index];
   }
-  
+
   const Shape& CompositeShape::at(size_t index) const
   {
     if (empty())
@@ -270,7 +270,7 @@ namespace budakov
       new_shps[i] = shps_[i];
     }
     delete[] shps_;
-    
+
     capacity_ = new_cap;
     shps_ = new_shps;
   }

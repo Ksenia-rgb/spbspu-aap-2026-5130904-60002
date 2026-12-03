@@ -15,12 +15,12 @@ namespace budakov
     CompositeShape() noexcept = default;
     CompositeShape(const CompositeShape& other);
     CompositeShape(CompositeShape&& other) noexcept;
-    
+
     ~CompositeShape();
-    
+
     CompositeShape& operator=(const CompositeShape& other);
     CompositeShape& operator=(CompositeShape&& other) noexcept;
-    
+
     void preappend(Shape* shape);
     void append(Shape* shape);
 

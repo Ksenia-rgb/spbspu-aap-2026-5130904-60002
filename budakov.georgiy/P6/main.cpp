@@ -114,7 +114,6 @@ int main()
 
   try
   {
-    
     my_shapes.append(new budakov::Rectangle(twelve, twenty, {two, two}));
     my_shapes.append(new budakov::Bubble(three, {three, three}, {four, three}));
     my_shapes.append(new budakov::Complexquad({zero, zero}, {four, four}, {four, zero}, {zero, four}));
