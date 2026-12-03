@@ -1,6 +1,7 @@
 #include "concave.hpp"
 
 namespace ershova
+const double NUM = 2.0;
 {
   double cross(point_t a, point_t b, point_t c)
   {
@@ -55,7 +56,7 @@ namespace ershova
     {
       twice_area = -twice_area;
     }
-    return twice_area / 2.0;
+    return twice_area / NUM;
   }
   rectangle_t Concave::getFrameRect() const
   {
@@ -83,7 +84,7 @@ namespace ershova
         max_y = points_[i].y;
       }
     }
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / NUM, (min_y + max_y) / NUM}};
   }
   void Concave::move(point_t point)
   {
@@ -101,7 +102,7 @@ namespace ershova
   }
   void Concave::scale(double factor)
   {
-    point_t center = getCenter();
+    const point_t center = getCenter();
 
     for (int i = 0; i < 4; ++i)
     {
