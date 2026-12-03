@@ -15,5 +15,5 @@ namespace ershova
     double height;
     point_t pos;
   };
-
+}
 #endif
