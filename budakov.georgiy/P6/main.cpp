@@ -86,15 +86,15 @@ namespace budakov
     shape.move(dx, dy);
   }
 
-  void printShapes(budakov::CompositeShape& shapes, int size)
+  void printShapes(budakov::CompositeShape& shapes, size_t size)
   {
-    for (int i = 0; i < size; i++)
+    for (size_t i = 0; i < size; i++)
     {
       std::cout << i + 1 << ") Area: " << shapes.at(i).getArea() << "\n";
     }
     std::cout << "Sum area: " << getSumArea(shapes, size) << "\n";
 
-    for (int i = 0; i < size; i++)
+    for (size_t i = 0; i < size; i++)
     {
       const rectangle_t rect = shapes.at(i).getFrameRect();
       std::cout << "Frame Rectangles: \n";
@@ -129,7 +129,7 @@ int main()
       throw std::invalid_argument("Wrong parameters\n");
     }
 
-    for (int i = 0; i < my_shapes.size(); i++)
+    for (size_t i = 0; i < my_shapes.size(); i++)
     {
       budakov::scaleFromPoint(my_shapes.at(i), point, factor);
     }
