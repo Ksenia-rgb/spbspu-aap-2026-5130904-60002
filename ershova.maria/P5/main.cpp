@@ -102,9 +102,9 @@ namespace ershova
 int main()
 {
   ershova::Shape *figures[] = {
-    new ershova::Rectangle(R1, R2, R3),
-    new ershova::Ellipse(E1, E2, E3),
-    new ershova::Concave(C1, C2, C3, C4)};
+      new ershova::Rectangle(R1, R2, R3),
+      new ershova::Ellipse(E1, E2, E3),
+      new ershova::Concave(C1, C2, C3, C4)};
   const int figure_count = 3;
   std::cout << "Before: \n";
   ershova::printFigures(figures, figure_count);
