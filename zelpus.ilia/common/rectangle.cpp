@@ -4,8 +4,7 @@
 zelpus::Rectangle::Rectangle(const point_t & center, double width, double height):
   rect_{width, height, center}
 {
-  if (width <= 0.0 || height <= 0.0)
-  {
+  if (width <= 0.0 || height <= 0.0) {
     throw std::invalid_argument("sides must be positive");
   }
 }
@@ -33,11 +32,14 @@ void zelpus::Rectangle::move(double dx, double dy)
 
 void zelpus::Rectangle::scale(double k)
 {
-  if (k <= 0.0)
-  {
+  if (k <= 0.0) {
     throw std::invalid_argument("scale factor must be positive");
   }
   rect_.width *= k;
   rect_.height *= k;
 }
 
+zelpus::Shape * zelpus::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
