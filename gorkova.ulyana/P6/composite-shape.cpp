@@ -269,7 +269,7 @@ namespace gorkova
     {
       return;
     }
-    Shape** new_shapes = new Shape*[new_capacity];
+    Shape** const new_shapes = new Shape*[new_capacity];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -292,7 +292,7 @@ namespace gorkova
       capacity_ = 0;
       return;
     }
-    Shape** new_shapes = new Shape*[size_];
+    Shape** const new_shapes = new Shape*[size_];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
