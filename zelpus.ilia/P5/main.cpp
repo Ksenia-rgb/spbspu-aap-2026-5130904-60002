@@ -2,10 +2,10 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "diamond.hpp"
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
+#include "../common/diamond.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
 namespace
 {
   int rc = 0;

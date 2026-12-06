@@ -1,8 +1,7 @@
 #include "diamond.hpp"
 #include <stdexcept>
 
-namespace
-{
+namespace {
   const double two = 2.0;
 }
 
@@ -11,8 +10,7 @@ zelpus::Diamond::Diamond(const point_t &center, double horiz_diag, double vert_d
   horiz_(horiz_diag),
   vert_(vert_diag)
 {
-  if (horiz_ <= 0.0 || vert_ <= 0.0)
-  {
+  if (horiz_ <= 0.0 || vert_ <= 0.0) {
     throw std::invalid_argument("sizes must be positive");
   }
 }
@@ -40,10 +38,14 @@ void zelpus::Diamond::move(double dx, double dy)
 
 void zelpus::Diamond::scale(double k)
 {
-  if (k <= 0.0)
-  {
+  if (k <= 0.0) {
     throw std::invalid_argument("scale factor must be positive");
   }
   horiz_ *= k;
   vert_ *= k;
+}
+
+zelpus::Shape *zelpus::Diamond::clone() const
+{
+  return new Diamond(*this);
 }
