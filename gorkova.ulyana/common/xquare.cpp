@@ -47,4 +47,8 @@ namespace gorkova
     }
     side_ *= factor;
   }
+  Xquare* Xquare::clone() const
+  {
+    return new Xquare(*this);
+  }
 }
