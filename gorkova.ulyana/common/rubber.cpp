@@ -70,4 +70,8 @@ namespace gorkova
     outer_c_.x = inner_c_.x + (outer_c_.x - inner_c_.x) * factor;
     outer_c_.y = inner_c_.y + (outer_c_.y - inner_c_.y) * factor;
   }
+  Rubber* Rubber::clone() const
+  {
+    return new Rubber(*this);
+  }
 }

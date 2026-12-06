@@ -42,5 +42,9 @@ namespace gorkova
     rectangle_.width *= factor;
     rectangle_.height *= factor;
   }
+  Rectangle* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
 
