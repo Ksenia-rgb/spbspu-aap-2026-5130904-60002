@@ -41,5 +41,5 @@ namespace zelpus {
     Shape **shapes_;
     size_t size_;
   };
-
+}
 #endif

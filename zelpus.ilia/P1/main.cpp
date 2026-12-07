@@ -1,7 +1,6 @@
 #include <iostream>
 
-int main()
-{
+int main() {
   int previous = 0;
   int current = 0;
   unsigned long long count = 0;
@@ -11,7 +10,8 @@ int main()
 
   while (true) {
     if (!(std::cin >> current)) {
-      std::cerr << "Error: input is not a sequence of integers terminated by 0\n";
+      std::cerr
+          << "Error: input is not a sequence of integers terminated by 0\n";
       return 1;
     }
     if (current == 0) {

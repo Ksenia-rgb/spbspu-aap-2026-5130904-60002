@@ -1,0 +1,8 @@
+-std=c++14
+-Wall
+-Wextra
+-Werror
+-Wold-style-cast
+-Werror=vla
+-Wno-missing-field-initializers
+-Icommon
