@@ -20,6 +20,6 @@ private:
   double rx_;
   double ry_;
 };
-} // namespace zelpus
+}
 
 #endif
