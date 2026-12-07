@@ -211,3 +211,4 @@ namespace zelpus {
   {
     return size_ == 0;
   }
+}

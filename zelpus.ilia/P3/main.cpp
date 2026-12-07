@@ -1,11 +1,10 @@
+#include <fstream>
 #include <iostream>
 #include <string>
-#include <fstream>
 
 const int MAX_SIZE = 100;
 
-bool readSizes(std::ifstream& in, int& rows, int& cols)
-{
+bool readSizes(std::ifstream &in, int &rows, int &cols) {
   if (!(in >> rows >> cols)) {
     return false;
   }
@@ -15,9 +14,8 @@ bool readSizes(std::ifstream& in, int& rows, int& cols)
   return true;
 }
 
-int** allocateMatrix(int rows, int cols)
-{
-  int** const m = new int*[rows]();
+int **allocateMatrix(int rows, int cols) {
+  int **const m = new int *[rows]();
   try {
     for (int i = 0; i < rows; ++i) {
       m[i] = new int[cols]();
@@ -32,12 +30,12 @@ int** allocateMatrix(int rows, int cols)
   return m;
 }
 
-int findLocalMinDyn(const int* const* const m, int rows, int cols)
-{
+int findLocalMinDyn(const int *const *const m, int rows, int cols) {
   int count = 0;
   for (int i = 1; i < (rows - 1); i++) {
     for (int j = 1; j < (cols - 1); j++) {
-      if ((m[i][j] < m[i - 1][j]) && (m[i][j] < m[i + 1][j]) && (m[i][j] < m[i][j - 1]) && (m[i][j] < m[i][j + 1])) {
+      if ((m[i][j] < m[i - 1][j]) && (m[i][j] < m[i + 1][j]) &&
+          (m[i][j] < m[i][j - 1]) && (m[i][j] < m[i][j + 1])) {
         count += 1;
       }
     }
@@ -45,12 +43,12 @@ int findLocalMinDyn(const int* const* const m, int rows, int cols)
   return count;
 }
 
-int findLocalMinStack(int m[MAX_SIZE][MAX_SIZE], int rows, int cols)
-{
+int findLocalMinStack(int m[MAX_SIZE][MAX_SIZE], int rows, int cols) {
   int count = 0;
   for (int i = 1; i < (rows - 1); i++) {
     for (int j = 1; j < (cols - 1); j++) {
-      if ((m[i][j] < m[i - 1][j]) && (m[i][j] < m[i + 1][j]) && (m[i][j] < m[i][j - 1]) && (m[i][j] < m[i][j + 1])) {
+      if ((m[i][j] < m[i - 1][j]) && (m[i][j] < m[i + 1][j]) &&
+          (m[i][j] < m[i][j - 1]) && (m[i][j] < m[i][j + 1])) {
         count += 1;
       }
     }
@@ -58,8 +56,7 @@ int findLocalMinStack(int m[MAX_SIZE][MAX_SIZE], int rows, int cols)
   return count;
 }
 
-void freeMatrix(int* const* const m, int rows)
-{
+void freeMatrix(int *const *const m, int rows) {
   if (m == nullptr) {
     return;
   }
@@ -69,8 +66,8 @@ void freeMatrix(int* const* const m, int rows)
   delete[] m;
 }
 
-bool readToDyn(std::ifstream& in, int* const* const matrix, int rows, int cols)
-{
+bool readToDyn(std::ifstream &in, int *const *const matrix, int rows,
+               int cols) {
   for (int i = 0; i < rows; i++) {
     for (int j = 0; j < cols; j++) {
       if (!(in >> matrix[i][j])) {
@@ -81,8 +78,8 @@ bool readToDyn(std::ifstream& in, int* const* const matrix, int rows, int cols)
   return true;
 }
 
-bool readToStack(std::ifstream& in, int matrix[MAX_SIZE][MAX_SIZE], int rows, int cols)
-{
+bool readToStack(std::ifstream &in, int matrix[MAX_SIZE][MAX_SIZE], int rows,
+                 int cols) {
   for (int i = 0; i < rows; ++i) {
     for (int j = 0; j < cols; ++j) {
       if (!(in >> matrix[i][j])) {
@@ -93,8 +90,7 @@ bool readToStack(std::ifstream& in, int matrix[MAX_SIZE][MAX_SIZE], int rows, in
   return true;
 }
 
-int main(int argc, char* argv[])
-{
+int main(int argc, char *argv[]) {
   if (argc != 4) {
     std::cerr << "Usage: " << argv[0] << "mode input_file output_file\n";
     return 1;
@@ -135,7 +131,7 @@ int main(int argc, char* argv[])
     }
     result = findLocalMinStack(matrix, rows, cols);
   } else {
-    int* const* matrix = nullptr;
+    int *const *matrix = nullptr;
     try {
       matrix = allocateMatrix(rows, cols);
     } catch (...) {
