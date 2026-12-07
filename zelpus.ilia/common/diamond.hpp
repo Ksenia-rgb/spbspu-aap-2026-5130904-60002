@@ -20,6 +20,6 @@ private:
   double horiz_;
   double vert_;
 };
-} // namespace zelpus
+}
 
 #endif

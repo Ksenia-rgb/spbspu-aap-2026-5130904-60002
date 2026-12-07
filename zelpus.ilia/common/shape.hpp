@@ -14,6 +14,6 @@ public:
   virtual void scale(double k) = 0;
   virtual Shape *clone() const = 0;
 };
-} // namespace zelpus
+}
 
 #endif
