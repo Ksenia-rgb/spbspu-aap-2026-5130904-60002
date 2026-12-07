@@ -1,8 +1,8 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
 
-#include <cstddef>
 #include "../common/shape.hpp"
+#include <cstddef>
 
 namespace zelpus {
   class CompositeShape {
@@ -41,7 +41,5 @@ namespace zelpus {
     Shape **shapes_;
     size_t size_;
   };
-}
 
 #endif
-
