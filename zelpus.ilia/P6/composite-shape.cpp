@@ -93,16 +93,16 @@ namespace zelpus {
     }
     const size_t new_size = size_ + 1;
     Shape **const new_shapes = new Shape *[new_size];
-    new_shapes[index] = shape;
     for (size_t i = 0; i < index; i++) {
       new_shapes[i] = shapes_[i];
     }
-    for (size_t i = index + 1; i < new_size; i++) {
-      new_shapes[i] = shapes_[i];
+    new_shapes[index] = shape;
+    for (size_t i = index; i < size_; i++) {
+      new_shapes[i + 1] = shapes_[i];
     }
-    clear();
-    size_ = new_size;
+    delete[] shapes_;
     shapes_ = new_shapes;
+    size_ = new_size;
   }
 
   void CompositeShape::preappend(Shape *shape)
@@ -130,7 +130,7 @@ namespace zelpus {
     if (size_ == 0) {
       throw std::out_of_range("no shapes");
     }
-    return at(size_);
+    return at(size_ - 1);
   }
 
   const Shape &CompositeShape::last() const
@@ -195,7 +195,7 @@ namespace zelpus {
   void CompositeShape::clear() noexcept
   {
     for (size_t i = 0; i < size_; i++) {
-      delete[] shapes_[i];
+      delete shapes_[i];
     }
     delete[] shapes_;
     shapes_ = nullptr;
@@ -211,4 +211,3 @@ namespace zelpus {
   {
     return size_ == 0;
   }
-}
