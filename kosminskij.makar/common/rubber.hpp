@@ -5,7 +5,6 @@
 
 namespace kosminskij
 {
-
   class Rubber: public Shape
   {
   public:
@@ -16,6 +15,7 @@ namespace kosminskij
     void move(const point_t& p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
 
   private:
     point_t center_;
