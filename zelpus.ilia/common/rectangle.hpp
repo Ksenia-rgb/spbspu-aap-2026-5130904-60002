@@ -17,6 +17,6 @@ public:
 private:
   rectangle_t rect_;
 };
-}
+} 
 
 #endif
