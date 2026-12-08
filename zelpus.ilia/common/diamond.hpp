@@ -22,6 +22,6 @@ private:
   double horiz_;
   double vert_;
 };
-} 
+}
 
 #endif
