@@ -66,4 +66,9 @@ namespace kosminskij
     outer_center_.x = center_.x + (outer_center_.x - center_.x) * k;
     outer_center_.y = center_.y + (outer_center_.y - center_.y) * k;
   }
+
+  Shape* Rubber::clone() const
+  {
+    return new Rubber(*this);
+  }
 }
