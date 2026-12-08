@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace zelpus {
-class Shape {
+namespace zelpus
+{
+class Shape
+{
 public:
   virtual ~Shape() = default;
   virtual double getArea() const = 0;

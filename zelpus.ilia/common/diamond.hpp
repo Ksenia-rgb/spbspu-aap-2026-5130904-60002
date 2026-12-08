@@ -3,9 +3,11 @@
 
 #include "shape.hpp"
 
-namespace zelpus {
+namespace zelpus
+{
 
-class Diamond final : public Shape {
+class Diamond final : public Shape
+{
 public:
   Diamond(const point_t &center, double horiz_diag, double vert_diag);
   double getArea() const override;

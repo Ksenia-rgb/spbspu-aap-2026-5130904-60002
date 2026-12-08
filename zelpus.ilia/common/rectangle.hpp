@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace zelpus {
-class Rectangle final : public Shape {
+namespace zelpus
+{
+class Rectangle final : public Shape
+{
 public:
   Rectangle(const point_t &center, double width, double height);
   double getArea() const override;
