@@ -57,8 +57,8 @@ int main()
   try
   {
     std::string name;
-    bool hasErrors = false;
-    bool hasScale = false;
+    bool has_errors = false;
+    bool has_scale = false;
     double factor = 1.0;
     double sx = 0.0, sy = 0.0;
 
@@ -68,7 +68,7 @@ int main()
       {
         if (std::cin >> sx >> sy >> factor && factor > 0.0)
         {
-          hasScale = true;
+          has_scale = true;
           break;
         }
         else
@@ -86,9 +86,9 @@ int main()
         }
         else
         {
-          hasErrors = true;
+          has_errors = true;
           std::cin.clear();
-          std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+          std::cin.ignore(std::numeric_limits< std::streamsize >::max(), '\n');
         }
       }
       else if (name == "RING")
@@ -100,9 +100,9 @@ int main()
         }
         else
         {
-          hasErrors = true;
+          has_errors = true;
           std::cin.clear();
-          std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+          std::cin.ignore(std::numeric_limits< std::streamsize >::max(), '\n');
         }
       }
       else if (name == "DIAMOND")
@@ -116,23 +116,23 @@ int main()
           }
           catch (const std::exception&)
           {
-            hasErrors = true;
+            has_errors = true;
           }
         }
         else
         {
-          hasErrors = true;
+          has_errors = true;
           std::cin.clear();
-          std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+          std::cin.ignore(std::numeric_limits< std::streamsize >::max(), '\n');
         }
       }
       else
       {
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cin.ignore(std::numeric_limits< std::streamsize >::max(), '\n');
       }
     }
 
-    if (!hasScale)
+    if (!has_scale)
     {
       std::cerr << "SCALE command not found\n";
       return 1;
@@ -146,7 +146,7 @@ int main()
 
     composite.clear();
 
-    if (hasErrors)
+    if (has_errors)
     {
       std::cerr << "Warning: some supported shapes had invalid descriptions\n";
     }

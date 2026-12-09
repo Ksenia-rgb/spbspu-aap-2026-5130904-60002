@@ -5,6 +5,7 @@
 
 namespace borovkov
 {
+  const double half_to_full = 2.0;
   Diamond::Diamond(double fg, double sd, const point_t& pos):
     first_diag_(fg),
     second_diag_(sd),
@@ -24,38 +25,38 @@ namespace borovkov
     if (x1 == x2 && y1 == y3)
     {
       center_ = {x1, y1};
-      first_diag_ = 2.0 * std::abs(x3 - x1);
-      second_diag_ = 2.0 * std::abs(y2 - y1);
+      first_diag_ = half_to_full * std::abs(x3 - x1);
+      second_diag_ = half_to_full * std::abs(y2 - y1);
     }
     else if (x1 == x3 && y1 == y2)
     {
       center_ = {x1, y1};
-      first_diag_ = 2.0 * std::abs(x2 - x1);
-      second_diag_ = 2.0 * std::abs(y3 - y1);
+      first_diag_ = half_to_full * std::abs(x2 - x1);
+      second_diag_ = half_to_full * std::abs(y3 - y1);
     }
     else if (x2 == x1 && y2 == y3)
     {
       center_ = {x2, y2};
-      first_diag_ = 2.0 * std::abs(x3 - x2);
-      second_diag_ = 2.0 * std::abs(y1 - y2);
+      first_diag_ = half_to_full * std::abs(x3 - x2);
+      second_diag_ = half_to_full * std::abs(y1 - y2);
     }
     else if (x2 == x3 && y2 == y1)
     {
       center_ = {x2, y2};
-      first_diag_ = 2.0 * std::abs(x1 - x2);
-      second_diag_ = 2.0 * std::abs(y3 - y2);
+      first_diag_ = half_to_full * std::abs(x1 - x2);
+      second_diag_ = half_to_full * std::abs(y3 - y2);
     }
     else if (x3 == x1 && y3 == y2)
     {
       center_ = {x3, y3};
-      first_diag_ = 2.0 * std::abs(x2 - x3);
-      second_diag_ = 2.0 * std::abs(y1 - y3);
+      first_diag_ = half_to_full * std::abs(x2 - x3);
+      second_diag_ = half_to_full * std::abs(y1 - y3);
     }
     else if (x3 == x2 && y3 == y1)
     {
       center_ = {x3, y3};
-      first_diag_ = 2.0 * std::abs(x1 - x3);
-      second_diag_ = 2.0 * std::abs(y2 - y3);
+      first_diag_ = half_to_full * std::abs(x1 - x3);
+      second_diag_ = half_to_full * std::abs(y2 - y3);
     }
     else
     {
