@@ -19,7 +19,7 @@ namespace borovkov
   Diamond::Diamond(double x1, double y1, double x2, double y2, double x3, double y3):
     first_diag_(0),
     second_diag_(0),
-    center_(0)
+    center_({0.0, 0.0})
   {
     if (x1 == x2 && y1 == y3)
     {
