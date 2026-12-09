@@ -51,4 +51,9 @@ namespace kazbanov
     rect_.width *= factor;
     rect_.height *= factor;
   }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }

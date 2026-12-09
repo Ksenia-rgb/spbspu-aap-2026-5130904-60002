@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-const double PI = 3.14159265358979323846;
+const double PI = 3.141592653589793;
 const double two = 2.0;
 
 namespace kazbanov
@@ -43,5 +43,10 @@ namespace kazbanov
   {
     radius_x_ *= factor;
     radius_y_ *= factor;
+  }
+
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
   }
 }
