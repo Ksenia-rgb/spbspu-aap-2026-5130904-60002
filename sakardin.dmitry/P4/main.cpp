@@ -53,7 +53,7 @@ int main()
 {
   const std::size_t initial_capacity = 16;
   const std::size_t growth_factor = 2;
-  const std::size_t max_size = std::numeric_limits<std::size_t>::max();
+  const std::size_t max_size = std::numeric_limits < std::size_t >::max();
 
   std::size_t capacity = initial_capacity;
   std::size_t input_length = 0;
