@@ -111,7 +111,7 @@ namespace fedorov
   {
     if (pos > size_)
     {
-      throw std::invalid_argument("Position must be pos<=size");
+      throw std::out_of_range("Position must be pos<=size");
     }
     Shape** const new_shapes = new Shape*[size_ + 1];
 
@@ -250,7 +250,7 @@ namespace fedorov
     return *shapes_[pos];
   }
 
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (std::size_t i = 0; i < size_; i++)
     {
@@ -261,12 +261,12 @@ namespace fedorov
     size_ = 0;
   }
 
-  std::size_t CompositeShape::size() const
+  std::size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
 
-  bool CompositeShape::empty() const
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }

@@ -36,9 +36,9 @@ namespace fedorov
     void remove(std::size_t pos);
     void dropFirst();
     void dropLast();
-    void clear();
-    std::size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    std::size_t size() const noexcept;
+    bool empty() const noexcept;
   private:
     std::size_t size_;
     Shape** shapes_;
