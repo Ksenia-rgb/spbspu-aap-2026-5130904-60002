@@ -1,131 +1,99 @@
-#include <cctype>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <stddef.h>
+#include <cstddef>
+#include <iostream>
 
-int isLatinLetter(char symbol)
+bool isLatinLetter(char symbol)
 {
-  unsigned char value = static_cast<unsigned char>(symbol);
-
-  return std::isalpha(value) != 0 &&
-    ((value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z'));
+  return (symbol >= 'A' && symbol <= 'Z') || (symbol >= 'a' && symbol <= 'z');
 }
 
 void interleaveStrings(const char* first, const char* second, char* result)
 {
-  size_t firstLength = std::strlen(first);
-  size_t secondLength = std::strlen(second);
-  size_t resultLength = 0;
+  std::size_t first_index = 0;
+  std::size_t second_index = 0;
+  std::size_t result_index = 0;
 
-  for (size_t i = 0; i < firstLength || i < secondLength; ++i)
+  while (first[first_index] != '\0' || second[second_index] != '\0')
   {
-    if (i < firstLength)
+    if (first[first_index] != '\0')
     {
-      result[resultLength++] = first[i];
+      result[result_index++] = first[first_index++];
     }
 
-    if (i < secondLength)
+    if (second[second_index] != '\0')
     {
-      result[resultLength++] = second[i];
+      result[result_index++] = second[second_index++];
     }
   }
 
-  result[resultLength] = '\0';
+  result[result_index] = '\0';
 }
 
 void removeLatinLetters(const char* source, char* result)
 {
-  size_t resultLength = 0;
+  std::size_t result_index = 0;
 
-  for (size_t i = 0; source[i] != '\0'; ++i)
+  for (std::size_t i = 0; source[i] != '\0'; ++i)
   {
     if (!isLatinLetter(source[i]))
     {
-      result[resultLength++] = source[i];
+      result[result_index++] = source[i];
     }
   }
 
-  result[resultLength] = '\0';
+  result[result_index] = '\0';
 }
 
 int main()
 {
-  size_t capacity = 16;
-  size_t inputLength = 0;
-  size_t maxSize = static_cast<size_t>(-1);
+  const std::size_t initial_capacity = 16;
+  const std::size_t growth_factor = 2;
+  std::size_t capacity = initial_capacity;
+  std::size_t input_length = 0;
+  char* input = new char[capacity];
+  char character = '\0';
 
-  char* input = static_cast<char*>(std::malloc(capacity));
-
-  if (input == nullptr)
+  while (std::cin.get(character) && character != '\n')
   {
-    std::fprintf(stderr, "Memory allocation failed\n");
-    return 1;
-  }
-
-  int character = 0;
-
-  while ((character = std::getchar()) != EOF && character != '\n')
-  {
-    if (inputLength == capacity - 1)
+    if (input_length + 1 >= capacity)
     {
-      if (capacity > maxSize / 2)
+      const std::size_t new_capacity = capacity * growth_factor;
+      char* const new_input = new char[new_capacity];
+
+      for (std::size_t i = 0; i < input_length; ++i)
       {
-        std::free(input);
-        std::fprintf(stderr, "Input is too large\n");
-        return 1;
+        new_input[i] = input[i];
       }
 
-      size_t newCapacity = capacity * 2;
-      char* newInput = static_cast<char*>(std::realloc(input, newCapacity));
-
-      if (newInput == nullptr)
-      {
-        std::free(input);
-        std::fprintf(stderr, "Memory allocation failed\n");
-        return 1;
-      }
-
-      input = newInput;
-      capacity = newCapacity;
+      delete[] input;
+      input = new_input;
+      capacity = new_capacity;
     }
 
-    input[inputLength++] = static_cast<char>(character);
+    input[input_length++] = character;
   }
 
-  input[inputLength] = '\0';
+  if (input_length == 0)
+  {
+    std::cerr << "Error: no input\n";
+    delete[] input;
+    return 1;
+  }
+
+  input[input_length] = '\0';
 
   const char second[] = "def_";
-  size_t secondLength = std::strlen(second);
+  char* const interleaved_result = new char[input_length + sizeof(second)];
+  char* const filtered_result = new char[input_length + 1];
 
-  if (inputLength > maxSize - secondLength - 1)
-  {
-    std::free(input);
-    std::fprintf(stderr, "Result is too large\n");
-    return 1;
-  }
+  interleaveStrings(input, second, interleaved_result);
+  removeLatinLetters(input, filtered_result);
 
-  char* result12 = static_cast<char*>(std::malloc(inputLength + secondLength + 1));
-  char* result3 = static_cast<char*>(std::malloc(inputLength + 1));
+  std::cout << interleaved_result << '\n';
+  std::cout << filtered_result << '\n';
 
-  if (result12 == nullptr || result3 == nullptr)
-  {
-    std::free(input);
-    std::free(result12);
-    std::free(result3);
-    std::fprintf(stderr, "Memory allocation failed\n");
-    return 1;
-  }
-
-  interleaveStrings(input, second, result12);
-  removeLatinLetters(input, result3);
-
-  std::puts(result12);
-  std::puts(result3);
-
-  std::free(input);
-  std::free(result12);
-  std::free(result3);
+  delete[] input;
+  delete[] interleaved_result;
+  delete[] filtered_result;
 
   return 0;
 }
