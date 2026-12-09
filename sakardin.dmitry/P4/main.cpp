@@ -1,6 +1,7 @@
 
 #include <cstddef>
 #include <iostream>
+#include <limits>
 #include <new>
 
 namespace sakardin
@@ -52,7 +53,7 @@ int main()
 {
   const std::size_t initial_capacity = 16;
   const std::size_t growth_factor = 2;
-  const std::size_t max_size = static_cast<std::size_t>(-1);
+  const std::size_t max_size = std::numeric_limits<std::size_t>::max();
 
   std::size_t capacity = initial_capacity;
   std::size_t input_length = 0;
@@ -74,13 +75,12 @@ int main()
         if (capacity > max_size / growth_factor)
         {
           std::cerr << "Error: input is too large\n";
-
           delete[] input;
           return 1;
         }
 
         const std::size_t new_capacity = capacity * growth_factor;
-        char* new_input = new char[new_capacity];
+        char* const new_input = new char[new_capacity];
 
         for (std::size_t i = 0; i < input_length; ++i)
         {
@@ -98,7 +98,6 @@ int main()
     if (input_length == 0)
     {
       std::cerr << "Error: no input\n";
-
       delete[] input;
       return 1;
     }
@@ -110,15 +109,6 @@ int main()
     if (input_length > max_size - sizeof(second))
     {
       std::cerr << "Error: result is too large\n";
-
-      delete[] input;
-      return 1;
-    }
-
-    if (input_length == max_size)
-    {
-      std::cerr << "Error: result is too large\n";
-
       delete[] input;
       return 1;
     }
