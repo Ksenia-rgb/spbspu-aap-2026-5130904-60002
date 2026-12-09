@@ -1,16 +1,13 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace zelpus
-{
-  struct point_t
-  {
+namespace zelpus {
+  struct point_t {
     double x;
     double y;
   };
 
-  struct rectangle_t
-  {
+  struct rectangle_t {
     double width;
     double height;
     point_t pos;
