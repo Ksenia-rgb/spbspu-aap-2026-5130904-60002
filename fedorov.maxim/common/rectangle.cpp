@@ -36,6 +36,11 @@ namespace fedorov
     center_.y += delta_y;
   }
 
+  Rectangle* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
   void Rectangle::scaleUnsafely(const double factor)
   {
     height_ *= factor;
