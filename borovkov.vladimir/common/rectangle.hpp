@@ -1,24 +1,26 @@
-#ifndef RING_HPP
-#define RING_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace borovkov
 {
-  class Ring: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Ring(double r_out, double r_in, const point_t& pos);
+    Rectangle(double w, double h, const point_t& pos);
+    Rectangle(const point_t& p1, const point_t& p2);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& new_pos) override;
     void move(double x, double y) override;
     void scale(double factor) override;
+    Shape* clone() const override;
 
   private:
-    double radius_out_;
-    double radius_in_;
+    double width_;
+    double height_;
     point_t center_;
   };
 }
