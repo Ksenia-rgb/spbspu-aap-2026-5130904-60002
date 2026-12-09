@@ -5,7 +5,7 @@
 #include <stdexcept>
 
 namespace merkulov {
-  static void readSeparator(std::istream & input)
+  void readSeparator(std::istream & input)
   {
     if (input.eof()) {
       return;
