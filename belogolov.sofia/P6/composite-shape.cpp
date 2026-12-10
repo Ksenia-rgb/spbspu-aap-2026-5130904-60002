@@ -5,6 +5,7 @@ namespace belogolov
 {
   CompositeShape::CompositeShape():
     size_(0),
+    capacity_(0),
     shapes_(nullptr)
   {}
 
@@ -15,7 +16,8 @@ namespace belogolov
 
   CompositeShape::CompositeShape(const CompositeShape &other):
     size_(other.size_),
-    shapes_(new Shape *[size_])
+    capacity_(other.capacity_),
+    shapes_(new Shape *[capacity_])
   {
     std::size_t count = 0;
     try
@@ -39,9 +41,11 @@ namespace belogolov
 
   CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
     size_(other.size_),
+    capacity_(other.capacity_),
     shapes_(other.shapes_)
   {
     other.shapes_ = nullptr;
+    other.capacity_ = 0;
     other.size_ = 0;
   }
 
@@ -53,10 +57,12 @@ namespace belogolov
     }
     clear();
     size_ = other.size_;
+    capacity_ = other.capacity_;
     shapes_ = other.shapes_;
 
     other.shapes_ = nullptr;
     other.size_ = 0;
+    other.capacity_ = 0;
 
     return *this;
   }
@@ -94,28 +100,30 @@ namespace belogolov
     clear();
     shapes_ = new_shapes;
     size_ = other.size_;
+    capacity_ = other.size_;
     return *this;
   }
 
   void CompositeShape::add(std::size_t index, Shape *shape)
   {
+    if (shape == nullptr)
+    {
+      throw std::invalid_argument("ERROR: shape is null");
+    }
     if (index > size_)
     {
       throw std::out_of_range("ERROR: index out of range");
     }
-    Shape **const new_shapes = new Shape *[size_ + 1];
-    for (std::size_t i = 0; i < index; ++i)
+    if (size_ == capacity_)
     {
-      new_shapes[i] = shapes_[i];
+      reserve(capacity_ == 0 ? 1 : capacity_ * 2);
     }
-    new_shapes[index] = shape;
-    for (std::size_t i = index; i < size_; ++i)
+    for (std::size_t i = size_; i > index; --i)
     {
-      new_shapes[i + 1] = shapes_[i];
+      shapes_[i] = shapes_[i - 1];
     }
-    delete[] shapes_;
-    shapes_ = new_shapes;
-    size_++;
+    shapes_[index] = shape;
+    ++size_;
   }
 
   void CompositeShape::preappend(Shape *shape)
@@ -130,30 +138,46 @@ namespace belogolov
 
   Shape &CompositeShape::first()
   {
+    if (empty())
+    {
+      throw std::out_of_range("ERROR: composite shape is empty");
+    }
     return *shapes_[0];
   }
 
   const Shape &CompositeShape::first() const
   {
+    if (empty())
+    {
+      throw std::out_of_range("ERROR: composite shape is empty");
+    }
     return *shapes_[0];
   }
 
   Shape &CompositeShape::last()
   {
+    if (empty())
+    {
+      throw std::out_of_range("ERROR: composite shape is empty");
+    }
     return *shapes_[size_ - 1];
   }
 
   const Shape &CompositeShape::last() const
   {
+    if (empty())
+    {
+      throw std::out_of_range("ERROR: composite shape is empty");
+    }
     return *shapes_[size_ - 1];
   }
 
-  Shape &CompositeShape::get(std::size_t index)
+  Shape &CompositeShape::get(std::size_t index) noexcept
   {
     return *shapes_[index];
   }
 
-  const Shape &CompositeShape::get(std::size_t index) const
+  const Shape &CompositeShape::get(std::size_t index) const noexcept
   {
     return *shapes_[index];
   }
@@ -188,6 +212,7 @@ namespace belogolov
       shapes_[i - 1] = shapes_[i];
     }
     --size_;
+    shapes_[size_] = nullptr;
   }
 
   void CompositeShape::dropFirst()
@@ -208,7 +233,7 @@ namespace belogolov
     remove(size_ - 1);
   }
 
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -217,15 +242,54 @@ namespace belogolov
     delete[] shapes_;
     shapes_ = nullptr;
     size_ = 0;
+    capacity_ = 0;
   }
 
-  std::size_t CompositeShape::size() const
+  std::size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
 
-  bool CompositeShape::empty() const
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
+  }
+  size_t CompositeShape::capacity() const noexcept
+  {
+    return capacity_;
+  }
+  void CompositeShape::reserve(std::size_t new_capacity)
+  {
+    if (new_capacity <= capacity_)
+    {
+      return;
+    }
+    Shape **const new_shapes = new Shape *[new_capacity];
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      new_shapes[i] = shapes_[i];
+    }
+    delete[] shapes_;
+    shapes_ = new_shapes;
+    capacity_ = new_capacity;
+  }
+  void CompositeShape::shrink()
+  {
+    if (size_ == capacity_)
+    {
+      return;
+    }
+    Shape **new_shapes = nullptr;
+    if (size_ > 0)
+    {
+      new_shapes = new Shape *[size_];
+      for (std::size_t i = 0; i < size_; ++i)
+      {
+        new_shapes[i] = shapes_[i];
+      }
+    }
+    delete[] shapes_;
+    shapes_ = new_shapes;
+    capacity_ = size_;
   }
 }

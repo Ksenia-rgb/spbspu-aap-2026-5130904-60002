@@ -26,8 +26,8 @@ namespace belogolov
     Shape & last();
     const Shape & last() const;
 
-    Shape & get(std::size_t index);
-    const Shape & get(std::size_t index) const;
+    Shape & get(std::size_t index) noexcept;
+    const Shape & get(std::size_t index) const noexcept;
     Shape & at(std::size_t index);
     const Shape & at(std::size_t index) const;
 
@@ -36,11 +36,15 @@ namespace belogolov
     void dropFirst();
     void dropLast();
 
-    void clear();
-    std::size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    std::size_t size() const noexcept;
+    bool empty() const noexcept;
+    void reserve(std::size_t new_capacity);
+    void shrink();
+    std::size_t capacity() const noexcept;
   private:
     std::size_t size_;
+    std::size_t capacity_;
     Shape ** shapes_;
   };
 }
