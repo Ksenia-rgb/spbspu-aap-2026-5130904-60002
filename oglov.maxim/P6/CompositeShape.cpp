@@ -209,7 +209,7 @@ namespace oglov
     {
       try
       {
-        const Shape* copy = shape->clone();
+        Shape* const copy = shape->clone();
         for (size_t i = size_; i > pos; i--)
         {
           shapes_[i] = shapes_[i - 1];
@@ -292,7 +292,7 @@ namespace oglov
     }
     size_--;
   }
-  void CompositeShape::dropFirst()
+  void CompositeShape::dropFirst() noexcept
   {
     checkNotEmpty();
     delete shapes_[0];
@@ -302,7 +302,7 @@ namespace oglov
     }
     size_--;
   }
-  void CompositeShape::dropLast()
+  void CompositeShape::dropLast() noexcept
   {
     checkNotEmpty();
     if (shapes_[size_ - 1] != nullptr)
