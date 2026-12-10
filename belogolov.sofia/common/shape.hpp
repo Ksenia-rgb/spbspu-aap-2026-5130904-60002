@@ -23,6 +23,7 @@ namespace belogolov
       scaleUnsafely(factor);
     }
     virtual void scaleUnsafely(double factor) = 0;
+    virtual Shape* clone() const = 0;
   };
 }
 

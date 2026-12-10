@@ -3,7 +3,7 @@
 
 namespace belogolov
 {
-  Rectangle::Rectangle(const point_t & pos, double width, double height):
+  Rectangle::Rectangle(const point_t& pos, double width, double height):
     rect_{width, height, pos}
   {
     if (width <= 0 || height <= 0)
@@ -22,7 +22,7 @@ namespace belogolov
     return rect_;
   }
 
-  void Rectangle::move(const point_t & new_pos)
+  void Rectangle::move(const point_t& new_pos)
   {
     rect_.pos = new_pos;
   }
@@ -37,5 +37,9 @@ namespace belogolov
   {
     rect_.width *= factor;
     rect_.height *= factor;
+  }
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }
