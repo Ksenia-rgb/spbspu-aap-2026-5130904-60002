@@ -41,13 +41,13 @@ namespace budakov
     void dropLast();
     void dropFirst();
 
-    void clear();
-    size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    size_t size() const noexcept;
+    bool empty() const noexcept;
 
     void reserve(size_t new_size);
     void shrink();
-    size_t capacity() const;
+    size_t capacity() const noexcept;
   };
 }
 

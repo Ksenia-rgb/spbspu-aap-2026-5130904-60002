@@ -3,7 +3,7 @@
 
 namespace budakov
 {
-  const size_t CAPACITY_GAP = 5;
+  const size_t CAPACITY_FACTOR = 2;
 
   CompositeShape::CompositeShape(const CompositeShape& other)
   {
@@ -22,6 +22,10 @@ namespace budakov
       }
       catch (...)
       {
+        for (size_t i = 0; i < size_; i++)
+        {
+          delete shps_[i];
+        }
         delete[] shps_;
         shps_ = nullptr;
         throw;
@@ -58,10 +62,23 @@ namespace budakov
 
     if (other.shps_ != nullptr)
     {
-      new_shps = new Shape*[new_size]();
-      for (size_t i = 0; i < new_size; i++)
+      try
       {
-        new_shps[i] = other.shps_[i]->clone();
+        new_shps = new Shape*[other.capacity_]();
+        for (size_t i = 0; i < new_size; i++)
+        {
+          new_shps[i] = other.shps_[i]->clone();
+        }
+      }
+      catch (...)
+      {
+        for (size_t i = 0; i < new_size; i++)
+        {
+          delete new_shps[i];
+        }
+        delete[] new_shps;
+
+        throw;
       }
     }
 
@@ -116,6 +133,7 @@ namespace budakov
   {
     if (index > size_)
     {
+      delete shape;
       throw std::out_of_range("add(): Out of bounds\n");
     }
     if (shape == nullptr)
@@ -125,8 +143,17 @@ namespace budakov
 
     if (size_ == capacity_)
     {
-      const size_t new_cap = capacity_ + CAPACITY_GAP;
-      reserve(new_cap);
+      const size_t new_cap = (capacity_ == 0) ? 2 : capacity_ * CAPACITY_FACTOR;
+
+      try
+      {
+        reserve(new_cap);
+      }
+      catch (...)
+      {
+        delete shape;
+        throw;
+      }
     }
 
     for (size_t i = size_; i > index; i--)
@@ -183,7 +210,7 @@ namespace budakov
     {
       throw std::out_of_range("at(): the CompositeShape is empty\n");
     }
-    if (index > size_)
+    if (index >= size_)
     {
       throw std::out_of_range("at(): out of bounds\n");
     }
@@ -197,7 +224,7 @@ namespace budakov
     {
       throw std::out_of_range("at(): the CompositeShape is empty\n");
     }
-    if (index > size_)
+    if (index >= size_)
     {
       throw std::out_of_range("at(): out of bounds\n");
     }
@@ -241,7 +268,7 @@ namespace budakov
     remove(0);
   }
 
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (size_t i = 0; i < size_; i++)
     {
@@ -251,12 +278,12 @@ namespace budakov
     size_ = 0;
   }
 
-  size_t CompositeShape::size() const
+  size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
 
-  bool CompositeShape::empty() const
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }
@@ -268,7 +295,60 @@ namespace budakov
       return;
     }
 
-    Shape** const new_shps = new Shape*[new_cap]();
+    Shape** new_shps = nullptr;
+    try
+    {
+      new_shps = new Shape*[new_cap]();
+      for (size_t i = 0; i < size_; i++)
+      {
+        new_shps[i] = shps_[i];
+      }
+      delete[] shps_;
+    }
+    catch (...)
+    {
+      for (size_t i = 0; i < size_; i++)
+      {
+        delete new_shps[i];
+      }
+      delete[] new_shps;
+
+      throw;
+    }
+
+    capacity_ = new_cap;
+    shps_ = new_shps;
+  }
+
+  void CompositeShape::shrink()
+  {
+    if (capacity_ == size_)
+    {
+      return;
+    }
+
+    size_t new_cap = size_;
+
+    Shape** new_shps = nullptr;
+    try
+    {
+      new_shps = new Shape*[new_cap]();
+      for (size_t i = 0; i < size_; i++)
+      {
+        new_shps[i] = shps_[i];
+      }
+      delete[] shps_;
+    }
+    catch (...)
+    {
+      for (size_t i = 0; i < size_; i++)
+      {
+        delete new_shps[i];
+      }
+      delete[] new_shps;
+
+      throw;
+    }
     for (size_t i = 0; i < size_; i++)
     {
       new_shps[i] = shps_[i];
@@ -279,12 +359,7 @@ namespace budakov
     shps_ = new_shps;
   }
 
-  void CompositeShape::shrink()
-  {
-    capacity_ = size_;
-  }
-
-  size_t CompositeShape::capacity() const
+  size_t CompositeShape::capacity() const noexcept
   {
     return capacity_;
   }
