@@ -12,11 +12,7 @@ std::unique_ptr< char[] > merkulov::readLine(std::istream & input)
   std::unique_ptr< char[] > buffer(new char[capacity]);
   std::size_t length = 0;
   char symbol = 0;
-  while (input.get(symbol)) {
-    if (symbol == '\n') {
-      buffer[length] = '\0';
-      return buffer;
-    }
+  while (input.get(symbol) && (symbol != '\n')) {
     if (symbol == '\0') {
       throw std::runtime_error("A null character cannot be part of a C string");
     }
@@ -34,8 +30,8 @@ std::unique_ptr< char[] > merkulov::readLine(std::istream & input)
     buffer[length] = symbol;
     ++length;
   }
-  if (input.bad() || !input.eof() || (length == 0)) {
-    throw std::runtime_error("Failed to read a line");
+  if (!input) {
+    throw std::runtime_error("Expected a line ending with a newline");
   }
   buffer[length] = '\0';
   return buffer;
