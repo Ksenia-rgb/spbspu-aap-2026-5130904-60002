@@ -103,7 +103,7 @@ namespace belogolov
     {
       throw std::out_of_range("ERROR: index out of range");
     }
-    const Shape **new_shapes = new Shape *[size_ + 1];
+    Shape **const new_shapes = new Shape *[size_ + 1];
     for (std::size_t i = 0; i < index; ++i)
     {
       new_shapes[i] = shapes_[i];
