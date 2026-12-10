@@ -42,12 +42,14 @@ namespace oglov
     void remove(size_t pos);
     void dropFirst();
     void dropLast();
-    void clear();
+    void clear() noexcept;
     size_t size() const;
     bool empty() const;
     size_t capacity() const;
     void reserve(int a);
     ~CompositeShape();
+
+    void checkNotEmpty() const;
   };
 }
 #endif
