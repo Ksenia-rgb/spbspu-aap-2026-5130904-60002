@@ -327,7 +327,7 @@ namespace budakov
       return;
     }
 
-    size_t new_cap = size_;
+    const size_t new_cap = size_;
 
     Shape** new_shps = nullptr;
     try
