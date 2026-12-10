@@ -1,48 +1,70 @@
 #include <iostream>
+#include "after-max.hpp"
+#include "local-min.hpp"
+
+namespace udovichenko
+{
+  constexpr std::size_t MAX_PROPERTIES = 2;
+
+  void deleteProperties(ISeqProperty *properties[MAX_PROPERTIES])
+  {
+    for (std::size_t i = 0; i < MAX_PROPERTIES; i++)
+    {
+      delete properties[i];
+      properties[i] = nullptr;
+    }
+  }
+}
 
 int main()
 {
-  const int return_code_cannot_calculate_any_parameter = 2;
-  int x = 0;
-  int prev = 0;
-  int prev_prev = 0;
-  int count = 0;
-  int max_value = 0;
-  int count_local_minimums = 0;
-  int count_after_max = 0;
-
-  while (std::cin >> x && x != 0)
+  udovichenko::ISeqProperty *properties[udovichenko::MAX_PROPERTIES]{};
+  try
   {
-    if (prev_prev != 0 && prev < prev_prev && prev < x)
-    {
-      count_local_minimums++;
-    }
+    properties[0] = new udovichenko::LocalMinSeqProperty();
+    properties[1] = new udovichenko::AfterMaxSeqProperty();
+  }
+  catch (const std::bad_alloc &e)
+  {
+    std::cerr << "Allocation failed: " << e.what() << '\n';
+    udovichenko::deleteProperties(properties);
+    return 2;
+  }
 
-    count_after_max++;
-    if (count == 0 || x > max_value)
+  int value = 0;
+  while (std::cin >> value && value != 0)
+  {
+    for (auto &property : properties)
     {
-      max_value = x;
-      count_after_max = 0;
+      if (property)
+      {
+        (*property)(value);
+      }
     }
-
-    prev_prev = prev;
-    prev = x;
-    count++;
   }
   if (!std::cin)
   {
     std::cerr << "The input isn't a sequence\n";
+    udovichenko::deleteProperties(properties);
     return 1;
   }
-
-  std::cout << count_after_max << "\n";
-
-  if (count == 0)
+  bool error = false;
+  for (auto &property : properties)
   {
-    std::cerr << "Not enough elements to find local minimum\n";
-    return return_code_cannot_calculate_any_parameter;
+    if (property)
+    {
+      try
+      {
+        std::cout << (*property)() << '\n';
+      }
+      catch (const std::exception &e)
+      {
+        error = true;
+        std::cerr << "Failed to calculate parameter: " << e.what() << '\n';
+      }
+    }
   }
-  std::cout << count_local_minimums << "\n";
 
-  return 0;
+  udovichenko::deleteProperties(properties);
+  return error ? 2 : 0;
 }

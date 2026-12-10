@@ -1,3 +1,6 @@
+#include "matrix-variants.hpp"
+#include "matrix-utils.hpp"
+
 #include <iostream>
 #include <string>
 #include <fstream>
@@ -11,33 +14,6 @@ const int variant_stack = 1;
 const int variant_heap = 2;
 constexpr int invalid_terminal_elements = 1;
 constexpr int invalid_elements_in_file = 2;
-
-void deleteMatrix(int** matrix, int rows)
-{
-  for (int i = 0; i < rows; i++)
-  {
-    delete[] matrix[i];
-  }
-  delete[] matrix;
-}
-
-int** createMatrix(int rows, int cols)
-{
-  int** const matrix = new int*[rows]();
-  try
-  {
-    for (int i = 0; i < rows; i++)
-    {
-      matrix[i] = new int[cols]();
-    }
-    return matrix;
-  }
-  catch (...)
-  {
-    deleteMatrix(matrix, rows);
-    throw;
-  }
-}
 
 int main(int argc, char* argv[])
 {
@@ -126,47 +102,7 @@ int main(int argc, char* argv[])
         file_output.close();
         return 0;
       }
-      int rows_start = 0;
-      int rows_end = rows - 1;
-      int cols_start = 0;
-      int cols_end = cols - 1;
-      int increment = 1;
-      while (rows_start <= rows_end && cols_start <= cols_end)
-      {
-        for (int i = cols_start; i <= cols_end; i++)
-        {
-          matrix[rows_end][i] += increment;
-          increment++;
-        }
-        rows_end--;
-        if (rows_start <= rows_end)
-        {
-          for (int i = rows_end; i >= rows_start; i--)
-          {
-            matrix[i][cols_end] += increment;
-            increment++;
-          }
-          cols_end--;
-        }
-        if (cols_start <= cols_end)
-        {
-          for (int i = cols_end; i >= cols_start; i--)
-          {
-            matrix[rows_start][i] += increment;
-            increment++;
-          }
-          rows_start++;
-        }
-        if (rows_start <= rows_end)
-        {
-          for (int i = rows_start; i <= rows_end; i++)
-          {
-            matrix[i][cols_start] += increment;
-            increment++;
-          }
-          cols_start++;
-        }
-      }
+      borovkov::stack(matrix, rows, cols);
       std::ofstream file_output(name_output);
       if (!file_output.is_open())
       {
@@ -211,7 +147,7 @@ int main(int argc, char* argv[])
       int** matrix = nullptr;
       try
       {
-        matrix = createMatrix(rows, cols);
+        matrix = borovkov::createMatrix(rows, cols);
       }
       catch (const std::bad_alloc&)
       {
@@ -226,7 +162,7 @@ int main(int argc, char* argv[])
           if (!(file_input >> x))
           {
             std::cerr << "Incorrect element in file";
-            deleteMatrix(matrix, rows);
+            borovkov::deleteMatrix(matrix, rows);
             return invalid_elements_in_file;
           }
           matrix[i][j] = x;
@@ -239,60 +175,20 @@ int main(int argc, char* argv[])
         if (!file_output.is_open())
         {
           std::cerr << "File can not open";
-          deleteMatrix(matrix, rows);
+          borovkov::deleteMatrix(matrix, rows);
           return invalid_elements_in_file;
         }
         file_output << rows << " " << cols;
         file_output.close();
-        deleteMatrix(matrix, rows);
+        borovkov::deleteMatrix(matrix, rows);
         return 0;
       }
-      int rows_start = 0;
-      int rows_end = rows - 1;
-      int cols_start = 0;
-      int cols_end = cols - 1;
-      int increment = 1;
-      while (rows_start <= rows_end && cols_start <= cols_end)
-      {
-        for (int i = cols_start; i <= cols_end; i++)
-        {
-          matrix[rows_end][i] += increment;
-          increment++;
-        }
-        rows_end--;
-        if (rows_start <= rows_end)
-        {
-          for (int i = rows_end; i >= rows_start; i--)
-          {
-            matrix[i][cols_end] += increment;
-            increment++;
-          }
-          cols_end--;
-        }
-        if (cols_start <= cols_end)
-        {
-          for (int i = cols_end; i >= cols_start; i--)
-          {
-            matrix[rows_start][i] += increment;
-            increment++;
-          }
-          rows_start++;
-        }
-        if (rows_start <= rows_end)
-        {
-          for (int i = rows_start; i <= rows_end; i++)
-          {
-            matrix[i][cols_start] += increment;
-            increment++;
-          }
-          cols_start++;
-        }
-      }
+      borovkov::heap(matrix, rows, cols);
       std::ofstream file_output(name_output);
       if (!file_output.is_open())
       {
         std::cerr << "File can not open";
-        deleteMatrix(matrix, rows);
+        borovkov::deleteMatrix(matrix, rows);
         return invalid_elements_in_file;
       }
       file_output << rows << " " << cols;
@@ -303,7 +199,7 @@ int main(int argc, char* argv[])
           file_output << " " << matrix[i][j];
         }
       }
-      deleteMatrix(matrix, rows);
+      borovkov::deleteMatrix(matrix, rows);
       file_output.close();
     }
   }

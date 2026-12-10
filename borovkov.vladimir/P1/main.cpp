@@ -1,70 +1,58 @@
 #include <iostream>
+#include <stdexcept>
+#include <cstddef>
+
+#include "eqlseq.hpp"
+#include "locmax.hpp"
 
 int main()
 {
-  constexpr int second_element_pos = 2;
-  constexpr int third_element_pos = 3;
-  constexpr int error_sequence_too_short = 2;
-  int max_count = 0;
-  int count = 1;
-  int current_element = 0;
-  int previous_element = 0;
-  int left = 0, right = 0, middle = 0, counter = 0, count_local_max = 0;
-  while (true)
+  const int error_out_of_range = 2;
+  const int error_invalid_input = 1;
+  const int count_array_elements = 2;
+
+  borovkov::ISeqProperty* props[count_array_elements]{};
+
+  try
   {
-    std::cin >> current_element;
+    props[0] = new borovkov::EqlSeq();
+    props[1] = new borovkov::LocMax();
+    borovkov::ISeqProperty& max_similar_count = *(props[0]);
+    borovkov::ISeqProperty& count_local_max = *(props[1]);
+
+    int value = 0;
+    while (std::cin >> value)
+    {
+      if (value == 0)
+      {
+        break;
+      }
+      max_similar_count(value);
+      count_local_max(value);
+    }
+
     if (std::cin.fail())
     {
-      std::cerr << "ERROR: Input is not a sequence" << "\n";
-      return 1;
+      std::cerr << "Error: incorrect input number!!!\n";
+      return error_invalid_input;
     }
-    if (current_element == 0)
+
+    std::cout << max_similar_count() << "\n";
+    std::cout << count_local_max() << "\n";
+
+    for (size_t i = 0; i < count_array_elements; i++)
     {
-      break;
-    }
-    if (current_element == previous_element)
-    {
-      count++;
-    }
-    if (current_element != previous_element)
-    {
-      previous_element = current_element;
-      count = 1;
-    }
-    if (count > max_count)
-    {
-      max_count = count;
-    }
-    counter++;
-    if (counter == 1)
-    {
-      left = current_element;
-    }
-    else if (counter == second_element_pos)
-    {
-      middle = current_element;
-    }
-    else if (counter == third_element_pos)
-    {
-      right = current_element;
-    }
-    else if (counter > third_element_pos)
-    {
-      left = middle;
-      middle = right;
-      right = current_element;
-    }
-    if (counter >= third_element_pos && middle > left && middle > right)
-    {
-      count_local_max++;
+      delete props[i];
     }
   }
-  std::cout << max_count << "\n";
-  if (counter == 0)
+  catch (const std::exception& e)
   {
-    std::cerr << "ERROR: Sequence is too short" << "\n";
-    return error_sequence_too_short;
+    for (size_t i = 0; i < count_array_elements; i++)
+    {
+      delete props[i];
+    }
+    std::cerr << "Error: " << e.what() << "\n";
+    return error_out_of_range;
   }
-  std::cout << count_local_max << "\n";
   return 0;
 }
