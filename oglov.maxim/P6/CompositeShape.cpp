@@ -22,7 +22,7 @@ namespace oglov
         delete shapes_[i];
       }
       delete[] shapes_;
-      throw std::exception();
+      throw;
     }
   }
   CompositeShape::CompositeShape(size_t capacity):
@@ -41,14 +41,26 @@ namespace oglov
       }
       catch (...)
       {
-        throw std::runtime_error("");
+        throw;
       }
 
       for (size_t i = 0; i < oth.size_; i++)
       {
-        new_data[i] = oth.shapes_[i]->clone();
+        try
+        {
+          new_data[i] = oth.shapes_[i]->clone();
+        }
+        catch (...)
+        {
+          for (size_t j = 0; j < i; j++)
+          {
+            delete new_data[j];
+          }
+          delete[] new_data;
+          throw;
+        }
       }
-
+      clear();
       delete[] shapes_;
       shapes_ = new_data;
       size_ = oth.size_;
@@ -94,6 +106,7 @@ namespace oglov
   }
   rectangle_t CompositeShape::getFrameRect() const
   {
+    checkNotEmpty();
     const double half = 0.5;
     rectangle_t init = shapes_[0]->getFrameRect();
     double min_x = init.pos.x - init.width * half;
@@ -194,29 +207,52 @@ namespace oglov
     }
     if (size_ >= pos)
     {
-      for (size_t i = size_; i > pos; i--)
+      try
       {
-        shapes_[i] = shapes_[i - 1];
+        Shape* copy = shape->clone();
+        for (size_t i = size_; i > pos; i--)
+        {
+          shapes_[i] = shapes_[i - 1];
+        }
+        shapes_[pos] = copy;
+        size_++;
+      }
+      catch (...)
+      {
+        throw;
       }
     }
-    shapes_[pos] = shape->clone();
-    size_++;
+    else
+    {
+      throw std::out_of_range("Position is out of range");
+    }
   }
 
+  void CompositeShape::checkNotEmpty() const
+  {
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
+  }
   Shape& CompositeShape::last()
   {
+    checkNotEmpty();
     return *shapes_[size_ - 1];
   }
   const Shape& CompositeShape::last() const
   {
+    checkNotEmpty();
     return *shapes_[size_ - 1];
   }
   Shape& CompositeShape::first()
   {
+    checkNotEmpty();
     return *shapes_[0];
   }
   const Shape& CompositeShape::first() const
   {
+    checkNotEmpty();
     return *shapes_[0];
   }
   Shape& CompositeShape::at(size_t pos)
@@ -258,6 +294,7 @@ namespace oglov
   }
   void CompositeShape::dropFirst()
   {
+    checkNotEmpty();
     delete shapes_[0];
     for (size_t i = 0; i < size_ - 1; i++)
     {
@@ -267,6 +304,7 @@ namespace oglov
   }
   void CompositeShape::dropLast()
   {
+    checkNotEmpty();
     if (shapes_[size_ - 1] != nullptr)
     {
       delete shapes_[size_ - 1];
@@ -274,7 +312,7 @@ namespace oglov
     }
     size_--;
   }
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (size_t i = 0; i < size_; i++)
     {
@@ -300,6 +338,10 @@ namespace oglov
   }
   void CompositeShape::reserve(int a)
   {
+    if (a < 0)
+    {
+      throw std::invalid_argument("Negative capacity");
+    }
     if (a <= static_cast< int >(capacity_))
     {
       return;

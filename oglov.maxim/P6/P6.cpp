@@ -104,10 +104,8 @@ int main()
   constexpr oglov::point_t rb_pos_small{0.0, 0.0};
   try
   {
-    comp0.size();
     oglov::Rectangle rect(rect_w, rect_h, rect_pos);
     comp0.append(&rect);
-    comp0.size();
     oglov::Xquare xq(xq_d, xq_pos);
     comp0.append(&xq);
 
