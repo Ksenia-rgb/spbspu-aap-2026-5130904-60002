@@ -3,30 +3,46 @@
 #include <exception>
 #include <iostream>
 #include <limits>
-#include <memory>
 #include <stdexcept>
-#include "input.hpp"
 #include "string.hpp"
+
+namespace {
+  bool hasAdjacentEqual(const char * text)
+  {
+    while (*text != '\0') {
+      if (*text == *(text + 1)) {
+        return true;
+      }
+      ++text;
+    }
+    return false;
+  }
+}
 
 int main()
 {
+  char * input = nullptr;
+  char * result = nullptr;
+  int status = 0;
   try {
-    const std::unique_ptr< char[] > input = merkulov::readLine(std::cin);
+    input = merkulov::readLine(std::cin);
     const char second[] = "def ";
-    const std::size_t first_length = std::strlen(input.get());
+    const std::size_t first_length = std::strlen(input);
     if (first_length > std::numeric_limits< std::size_t >::max() - sizeof(second)) {
       throw std::length_error("The result is too long");
     }
-    const std::unique_ptr< char[] > result(new char[first_length + sizeof(second)]);
-    merkulov::interleave(result.get(), input.get(), second);
-    std::cout << merkulov::hasAdjacentEqual(input.get()) << '\n' << result.get() << '\n';
+    result = new char[first_length + sizeof(second)];
+    merkulov::interleave(result, input, second);
+    std::cout << hasAdjacentEqual(input) << '\n' << result << '\n';
     std::cout.flush();
     if (!std::cout) {
       throw std::runtime_error("Failed to write the results");
     }
   } catch (const std::exception & error) {
     std::cerr << error.what() << '\n';
-    return 1;
+    status = 1;
   }
-  return 0;
+  delete[] result;
+  delete[] input;
+  return status;
 }
