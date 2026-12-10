@@ -209,7 +209,7 @@ namespace oglov
     {
       try
       {
-        Shape* copy = shape->clone();
+        const Shape* copy = shape->clone();
         for (size_t i = size_; i > pos; i--)
         {
           shapes_[i] = shapes_[i - 1];
