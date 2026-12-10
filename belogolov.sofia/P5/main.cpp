@@ -1,10 +1,10 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "square.hpp"
-#include "diamond.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/square.hpp"
+#include "../common/diamond.hpp"
 
 namespace belogolov
 {

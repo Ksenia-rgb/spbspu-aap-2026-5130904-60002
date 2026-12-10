@@ -14,6 +14,7 @@ namespace belogolov
     void move(const point_t & new_pos) override;
     void move(double dx, double dy) override;
     void scaleUnsafely(double factor) override;
+    Shape* clone() const override;
   private:
     point_t pos_;
     double hor_diag_;

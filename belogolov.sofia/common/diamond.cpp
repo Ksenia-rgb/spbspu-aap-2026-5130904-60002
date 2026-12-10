@@ -4,7 +4,7 @@
 namespace belogolov
 {
   const double two = 2.0;
-  Diamond::Diamond(const point_t & pos, double hor_diag, double ver_diag):
+  Diamond::Diamond(const point_t& pos, double hor_diag, double ver_diag):
     pos_(pos),
     hor_diag_(hor_diag),
     ver_diag_(ver_diag)
@@ -25,7 +25,7 @@ namespace belogolov
     return rectangle_t{hor_diag_, ver_diag_, pos_};
   }
 
-  void Diamond::move(const point_t & new_pos)
+  void Diamond::move(const point_t& new_pos)
   {
     pos_ = new_pos;
   }
@@ -40,5 +40,9 @@ namespace belogolov
   {
     hor_diag_ *= factor;
     ver_diag_ *= factor;
+  }
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
   }
 }
