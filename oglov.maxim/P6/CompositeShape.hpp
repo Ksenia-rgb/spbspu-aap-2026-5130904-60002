@@ -40,8 +40,8 @@ namespace oglov
     Shape& get(size_t pos);
     const Shape& get(size_t pos) const;
     void remove(size_t pos);
-    void dropFirst();
-    void dropLast();
+    void dropFirst() noexcept;
+    void dropLast() noexcept;
     void clear() noexcept;
     size_t size() const;
     bool empty() const;
