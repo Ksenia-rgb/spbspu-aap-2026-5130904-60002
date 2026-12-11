@@ -1,9 +1,9 @@
 #include <iostream>
 #include <algorithm>
-#include "base-types.hpp"
-#include "rectangle.hpp"
-#include "bubble.hpp"
-#include "complexquad.hpp"
+#include "../common/base-types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/bubble.hpp"
+#include "../common/complexquad.hpp"
 
 namespace
 {
