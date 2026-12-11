@@ -1,14 +1,12 @@
 #include "string.hpp"
 #include <cstddef>
-#include <cstring>
 #include <istream>
 #include <limits>
 #include <stdexcept>
 
 char * merkulov::readLine(std::istream & input)
 {
-  const std::size_t initial_capacity = 128;
-  std::size_t capacity = initial_capacity;
+  std::size_t capacity = 128;
   std::size_t length = 0;
   char * line = new char[capacity];
   try {
@@ -21,12 +19,13 @@ char * merkulov::readLine(std::istream & input)
         if (capacity > std::numeric_limits< std::size_t >::max() / 2) {
           throw std::length_error("The line is too long");
         }
-        const std::size_t new_capacity = capacity * 2;
-        char * const larger = new char[new_capacity];
-        std::memcpy(larger, line, length);
+        capacity *= 2;
+        char * larger = new char[capacity];
+        for (std::size_t i = 0; i < length; ++i) {
+          larger[i] = line[i];
+        }
         delete[] line;
         line = larger;
-        capacity = new_capacity;
       }
       line[length] = symbol;
       ++length;
@@ -44,19 +43,17 @@ char * merkulov::readLine(std::istream & input)
 
 char * merkulov::interleave(char * destination, const char * first, const char * second)
 {
-  char * output = destination;
-  while ((*first != '\0') || (*second != '\0')) {
-    if (*first != '\0') {
-      *output = *first;
-      ++output;
-      ++first;
+  std::size_t i = 0;
+  std::size_t j = 0;
+  std::size_t pos = 0;
+  while ((first[i] != '\0') || (second[j] != '\0')) {
+    if (first[i] != '\0') {
+      destination[pos++] = first[i++];
     }
-    if (*second != '\0') {
-      *output = *second;
-      ++output;
-      ++second;
+    if (second[j] != '\0') {
+      destination[pos++] = second[j++];
     }
   }
-  *output = '\0';
+  destination[pos] = '\0';
   return destination;
 }

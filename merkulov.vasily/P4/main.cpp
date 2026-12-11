@@ -9,11 +9,10 @@
 namespace {
   bool hasAdjacentEqual(const char * text)
   {
-    while (*text != '\0') {
-      if (*text == *(text + 1)) {
+    for (std::size_t i = 0; text[i] != '\0'; ++i) {
+      if (text[i] == text[i + 1]) {
         return true;
       }
-      ++text;
     }
     return false;
   }
