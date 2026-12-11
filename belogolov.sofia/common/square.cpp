@@ -3,7 +3,7 @@
 
 namespace belogolov
 {
-  Square::Square(const point_t & pos, double side):
+  Square::Square(const point_t& pos, double side):
     rect_{side, side, pos}
   {
     if (side <= 0)
@@ -22,7 +22,7 @@ namespace belogolov
     return rect_;
   }
 
-  void Square::move(const point_t & new_pos)
+  void Square::move(const point_t& new_pos)
   {
     rect_.pos = new_pos;
   }
@@ -37,5 +37,9 @@ namespace belogolov
   {
     rect_.width *= factor;
     rect_.height *= factor;
+  }
+  Shape* Square::clone() const
+  {
+    return new Square(*this);
   }
 }
