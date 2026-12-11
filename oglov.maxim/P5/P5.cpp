@@ -1,11 +1,11 @@
 ﻿#include <iostream>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "xquare.hpp"
-#include "rubber.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
+#include "../common/rubber.hpp"
 
 namespace oglov
 {
@@ -68,7 +68,7 @@ namespace oglov
     printFrameRect(commonFrameRect(shapes));
   }
 
-  void scaleAll(Shape* const* shapes, const point_t& center, double k)
+  void scaleAll(Shape* const* shapes, const oglov::point_t& center, double k)
   {
     if (k <= 0)
     {
@@ -81,7 +81,7 @@ namespace oglov
       const double dy = fr.pos.y - center.y;
 
       shapes[i]->scale(k);
-      shapes[i]->move(point_t{center.x + dx * k, center.y + dy * k});
+      shapes[i]->move(oglov::point_t{center.x + dx * k, center.y + dy * k});
     }
   }
 }
@@ -92,15 +92,15 @@ int main()
 
   constexpr double rect_w = 3.0;
   constexpr double rect_h = 4.0;
-  constexpr point_t rect_pos{1.0, 1.0};
+  constexpr oglov::point_t rect_pos{1.0, 1.0};
 
   constexpr double xq_d = 7.0;
-  constexpr point_t xq_pos{2.0, 2.0};
+  constexpr oglov::point_t xq_pos{2.0, 2.0};
 
   constexpr double rb_r_big = 5.0;
-  constexpr point_t rb_pos_big{-1.0, -1.0};
+  constexpr oglov::point_t rb_pos_big{-1.0, -1.0};
   constexpr double rb_r_small = 2.0;
-  constexpr point_t rb_pos_small{0.0, 0.0};
+  constexpr oglov::point_t rb_pos_small{0.0, 0.0};
 
   try
   {
@@ -118,7 +118,7 @@ int main()
       throw std::runtime_error("Invalid input");
     }
 
-    oglov::scaleAll(shapes, point_t{x, y}, k);
+    oglov::scaleAll(shapes, oglov::point_t{x, y}, k);
 
     oglov::printShape(shapes);
   }
