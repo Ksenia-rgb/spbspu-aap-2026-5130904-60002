@@ -16,7 +16,7 @@ namespace gorkova
     void move(const point_t& new_pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
-
+    Rubber* clone() const override;
   private:
     double inner_r_;
     double outer_r_;
