@@ -7,14 +7,16 @@ namespace udovichenko
   class ASCIIString
   {
   public:
-    ASCIIString();
-    ASCIIString(const char *str);
+    ASCIIString() = default;
     ASCIIString(const ASCIIString &str);
     ASCIIString &operator=(const ASCIIString &str);
     ASCIIString(ASCIIString &&str) noexcept;
     ASCIIString &operator=(ASCIIString &&str) noexcept;
+    ASCIIString(const char *str);
     ~ASCIIString();
 
+    bool operator==(const char *str) const;
+    bool operator==(const ASCIIString &str) const;
     char &operator[](std::size_t index);
     const char &operator[](std::size_t index) const;
 
@@ -31,12 +33,13 @@ namespace udovichenko
     void erase(std::size_t index, std::size_t count);
 
   private:
-    std::size_t size_;
-    std::size_t capacity_;
-    char *data_;
+    std::size_t size_ = 0;
+    std::size_t capacity_ = 0;
+    char *data_ = nullptr;
 
     std::size_t calculateNewCapacity(std::size_t required_size) const;
     void reserve(std::size_t new_capacity);
+    void swap(ASCIIString &other) noexcept;
   };
 }
 

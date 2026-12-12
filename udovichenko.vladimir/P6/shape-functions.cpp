@@ -40,18 +40,17 @@ namespace udovichenko
     std::cout << " center=(" << (min_x + max_x) / 2 << ", " << (min_y + max_y) / 2 << ")\n\n";
   }
 
-  void allotropicScaleShapes(CompositeShape &shapes, const point_t &point, double factor)
+  void isotropicScaleShapes(CompositeShape &shapes, const point_t &point, double factor)
   {
     for (std::size_t i = 0; i < shapes.size(); i++)
     {
       IShape &shape = shapes.get(i);
-      const point_t prev_frame_center = shape.getFrameRect().center;
-      shape.move(point);
-      const point_t new_frame_center = shape.getFrameRect().center;
-      const double dx = new_frame_center.x - prev_frame_center.x;
-      const double dy = new_frame_center.y - prev_frame_center.y;
+      const point_t old_pos = shape.getFrameRect().center;
       shape.scale(factor);
-      shape.move(-dx * factor, -dy * factor);
+      const point_t new_pos = shape.getFrameRect().center;
+      const double dx = point.x + (old_pos.x - point.x) * factor - new_pos.x;
+      const double dy = point.y + (old_pos.y - point.y) * factor - new_pos.y;
+      shape.move(dx, dy);
     }
   }
 }
