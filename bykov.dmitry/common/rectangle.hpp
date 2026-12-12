@@ -1,14 +1,15 @@
-#ifndef DIAMOND_HPP
-#define DIAMOND_HPP
-#include "base-types.hpp"
-#include "shape.hpp"
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace bykov
 {
-  class Diamond: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Diamond(point_t center, double width, double height);
+    Rectangle(point_t center, double width, double height);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;

@@ -1,14 +1,15 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
-#include "base-types.hpp"
-#include "shape.hpp"
+#ifndef RING_HPP
+#define RING_HPP
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace bykov
 {
-  class Rectangle: public Shape
+  class Ring: public Shape
   {
   public:
-    Rectangle(point_t center, double width, double height);
+    Ring(point_t center, double inner_radius, double outer_radius);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;
@@ -18,7 +19,9 @@ namespace bykov
     void scaleUnsafely(double factor) override;
 
   private:
-    rectangle_t frame_;
+    point_t center_;
+    double inner_radius_;
+    double outer_radius_;
   };
 }
 

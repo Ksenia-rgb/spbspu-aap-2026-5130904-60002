@@ -1,8 +1,8 @@
-#include "diamond.hpp"
+#include <diamond.hpp>
 #include <cmath>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "geometry.hpp"
+#include <base-types.hpp>
+#include <geometry.hpp>
 
 bykov::Diamond::Diamond(point_t center, double width, double height):
   frame_{width, height, center}
@@ -44,4 +44,9 @@ void bykov::Diamond::scaleUnsafely(double factor)
 {
   const Diamond scaled(frame_.pos, frame_.width * factor, frame_.height * factor);
   frame_ = scaled.frame_;
+}
+
+bykov::Shape* bykov::Diamond::clone() const
+{
+  return new Diamond(*this);
 }
