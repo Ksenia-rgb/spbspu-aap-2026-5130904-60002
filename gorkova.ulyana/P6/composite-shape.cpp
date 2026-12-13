@@ -260,7 +260,7 @@ namespace gorkova
     {
       return;
     }
-    if (new_capacity <= size_)
+    if (new_capacity < size_)
     {
       throw std::invalid_argument("CompositeShape::reserve: capasity < size");
     }
