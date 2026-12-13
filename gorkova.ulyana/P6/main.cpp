@@ -89,6 +89,18 @@ namespace
     const double dy = (scale_center.y + (f1.y - scale_center.y) * factor) - f2.y;
     shape.move(dx, dy);
   }
+  void appendShapeSafe(gorkova::CompositeShape& composite, gorkova::Shape* shape)
+  {
+    try
+    {
+      composite.append(shape);
+    }
+    catch (...)
+    {
+      delete shape;
+      throw;
+    }
+  }
 }
 
 int main()
@@ -97,9 +109,9 @@ int main()
   {
     gorkova::CompositeShape composite;
 
-    composite.append(new gorkova::Rectangle(six, five, {one, two}));
-    composite.append(new gorkova::Xquare(three, {-two, one}));
-    composite.append(new gorkova::Rubber(one, three, {zero, zero}, {one, zero}));
+    appendShapeSafe(composite, new gorkova::Rectangle(six, five, {one, two}));
+    appendShapeSafe(composite, new gorkova::Xquare(three, {-two, one}));
+    appendShapeSafe(composite, new gorkova::Rubber(one, three, {zero, zero}, {one, zero}));
 
     std::cout << "Before scaling\n";
     printShapesInfo(composite);
