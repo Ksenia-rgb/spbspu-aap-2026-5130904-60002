@@ -119,7 +119,6 @@ namespace gorkova
     }
     if (index > size_)
     {
-      delete shape;
       throw std::out_of_range("ERROR: CompositeShape::add: index out of range");
     }
 
@@ -130,15 +129,7 @@ namespace gorkova
       {
         new_capacity = 1;
       }
-      try
-      {
-        reserve(new_capacity);
-      }
-      catch (...)
-      {
-        delete shape;
-        throw;
-      }
+      reserve(new_capacity);
     }
 
     for (std::size_t i = size_; i > index; --i)
@@ -268,6 +259,10 @@ namespace gorkova
     if (new_capacity <= capacity_)
     {
       return;
+    }
+    if (new_capacity <= size_)
+    {
+      throw std::invalid_argument("CompositeShape::reserve: capasity < size");
     }
     Shape** const new_shapes = new Shape*[new_capacity];
     for (std::size_t i = 0; i < size_; ++i)
