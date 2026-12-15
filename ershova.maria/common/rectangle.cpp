@@ -39,4 +39,3 @@ namespace ershova
     return new Rectangle(*this);
   }
 }
-}
