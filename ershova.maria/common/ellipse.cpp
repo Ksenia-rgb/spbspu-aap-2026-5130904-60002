@@ -41,4 +41,3 @@ namespace ershova
     return new Ellipse(*this);
   }
 }
-}
