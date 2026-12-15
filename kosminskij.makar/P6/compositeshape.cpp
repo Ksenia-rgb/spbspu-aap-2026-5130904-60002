@@ -23,6 +23,7 @@ namespace kosminskij
         data_ = nullptr;
         throw;
       }
+      size_ = other.size_;
       capacity_ = other.size_;
     }
   }
@@ -37,10 +38,18 @@ namespace kosminskij
     Shape** new_data = nullptr;
     const std::size_t new_size = other.size_;
 
-    if (other.data_ != nullptr)
+    if (other.size_ > 0)
     {
       new_data = new Shape*[new_size];
-      copy(new_data, other.data_, new_size);
+      try
+      {
+        copy(new_data, other.data_, new_size);
+      }
+      catch (...)
+      {
+        delete[] new_data;
+        throw;
+      }
     }
 
     for (std::size_t i = 0; i < size_; i++)
@@ -239,7 +248,11 @@ namespace kosminskij
       throw std::invalid_argument("shape is null");
     }
 
-    reserve(size_ + 1);
+    if (size_ == capacity_)
+    {
+      reserve(capacity_ == 0 ? 1 : capacity_ * 2);
+    }
+
     for (std::size_t i = size_; i > index; i--)
     {
       data_[i] = data_[i - 1];
@@ -260,6 +273,7 @@ namespace kosminskij
     {
       data_[i] = data_[i + 1];
     }
+    data_[size_ - 1] = nullptr;
     size_--;
   }
 
