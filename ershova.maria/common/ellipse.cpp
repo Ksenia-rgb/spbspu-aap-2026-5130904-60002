@@ -36,4 +36,9 @@ namespace ershova
     radius_x_ *= factor;
     radius_y_ *= factor;
   }
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
+  }
+}
 }
