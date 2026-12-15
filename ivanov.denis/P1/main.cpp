@@ -2,7 +2,8 @@
 
 namespace ivanov {
 
-bool isTriple(long long x, long long y, long long z) {
+bool isTriple(long long x, long long y, long long z)
+{
     return x * x + y * y == z * z ||
            x * x + z * z == y * y ||
            y * y + z * z == x * x;
@@ -10,7 +11,8 @@ bool isTriple(long long x, long long y, long long z) {
 
 }
 
-int main() {
+int main()
+{
     using namespace ivanov;
 
     int value = 0;
