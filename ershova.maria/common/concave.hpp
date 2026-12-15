@@ -20,6 +20,7 @@ namespace ershova
     point_t points_[NUM];
     int concave_id_;
     void findConcaveV();
+    Shape* clone() const override;
   };
 }
 #endif
