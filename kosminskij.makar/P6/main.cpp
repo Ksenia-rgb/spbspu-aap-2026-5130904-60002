@@ -15,6 +15,8 @@ namespace
   constexpr double two = 2.0;
   constexpr double three = 3.0;
   constexpr double four = 4.0;
+  constexpr double five = 5.0;
+  constexpr double six = 6.0;
 
   void appendCheck(kosminskij::CompositeShape& shapes, kosminskij::Shape* shape)
   {
@@ -48,6 +50,10 @@ namespace
 
   kosminskij::rectangle_t getTotalFrameRect(const kosminskij::CompositeShape& shapes)
   {
+    if (shapes.empty())
+    {
+      throw std::invalid_argument("composite shape is empty");
+    }
     const kosminskij::rectangle_t first = shapes.first().getFrameRect();
     double min_x = first.pos.x - first.width / two;
     double max_x = first.pos.x + first.width / two;
@@ -89,12 +95,6 @@ namespace
 
 int main()
 {
-  constexpr double two = 2.0;
-  constexpr double three = 3.0;
-  constexpr double four = 4.0;
-  constexpr double five = 5.0;
-  constexpr double six = 6.0;
-
   try
   {
     kosminskij::CompositeShape composite;
