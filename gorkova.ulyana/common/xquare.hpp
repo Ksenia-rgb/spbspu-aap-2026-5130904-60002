@@ -16,7 +16,7 @@ namespace gorkova
     void move(const point_t& new_pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
-
+    Xquare* clone() const override;
   private:
     double side_;
     point_t pos_;
