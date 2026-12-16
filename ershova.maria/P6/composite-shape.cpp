@@ -1,6 +1,5 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
-
 namespace ershova
 {
     CompositeShape::CompositeShape() :
@@ -65,7 +64,6 @@ namespace ershova
             copy.size_ = old_size;
             copy.capacity_ = old_capacity;
         }
-
         return *this;
     }
     CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
@@ -78,7 +76,6 @@ namespace ershova
             shapes_ = other.shapes_;
             size_ = other.size_;
             capacity_ = other.capacity_;
-
             other.shapes_ = nullptr;
             other.size_ = 0;
             other.capacity_ = 0;
@@ -92,16 +89,12 @@ namespace ershova
         {
             return;
         }
-
         Shape** new_shapes = new Shape * [new_capacity];
-
         for (std::size_t i = 0; i < size_; ++i)
         {
             new_shapes[i] = shapes_[i];
         }
-
         delete[] shapes_;
-
         shapes_ = new_shapes;
         capacity_ = new_capacity;
     }
@@ -111,7 +104,6 @@ namespace ershova
         {
             return;
         }
-
         if (size_ == 0)
         {
             delete[] shapes_;
@@ -119,16 +111,12 @@ namespace ershova
             capacity_ = 0;
             return;
         }
-
         Shape** new_shapes = new Shape * [size_];
-
         for (std::size_t i = 0; i < size_; ++i)
         {
             new_shapes[i] = shapes_[i];
         }
-
         delete[] shapes_;
-
         shapes_ = new_shapes;
         capacity_ = size_;
     }
@@ -146,16 +134,13 @@ namespace ershova
         {
             throw std::invalid_argument("Error: Cannot add a null shape");
         }
-
         if (index > size_)
         {
             throw std::out_of_range("Error: Invalid index");
         }
-
         if (size_ == capacity_)
         {
             std::size_t new_capacity;
-
             if (capacity_ == 0)
             {
                 new_capacity = 1;
@@ -164,15 +149,12 @@ namespace ershova
             {
                 new_capacity = capacity_ * 2;
             }
-
             reserve(new_capacity);
         }
-
         for (std::size_t i = size_; i > index; --i)
         {
             shapes_[i] = shapes_[i - 1];
         }
-
         shapes_[index] = shape;
         ++size_;
     }
@@ -180,7 +162,6 @@ namespace ershova
     {
         return at(0);
     }
-
     const Shape& CompositeShape::first() const
     {
         return at(0);
@@ -191,17 +172,14 @@ namespace ershova
         {
             throw std::out_of_range("Error: CompositeShape is empty");
         }
-
         return *shapes_[size_ - 1];
     }
-
     const Shape& CompositeShape::last() const
     {
         if (empty())
         {
             throw std::out_of_range("Error: CompositeShape is empty");
         }
-
         return *shapes_[size_ - 1];
     }
     Shape& CompositeShape::at(std::size_t index)
@@ -210,24 +188,20 @@ namespace ershova
         {
             throw std::out_of_range("Error: Invalid index");
         }
-
         return *shapes_[index];
     }
-
     const Shape& CompositeShape::at(std::size_t index) const
     {
         if (index >= size_)
         {
             throw std::out_of_range("Error: Invalid index");
         }
-
         return *shapes_[index];
     }
     Shape& CompositeShape::get(std::size_t index)
     {
         return *shapes_[index];
     }
-
     const Shape& CompositeShape::get(std::size_t index) const
     {
         return *shapes_[index];
@@ -238,14 +212,11 @@ namespace ershova
         {
             throw std::out_of_range("Error: Invalid index");
         }
-
         delete shapes_[index];
-
         for (std::size_t i = index; i + 1 < size_; ++i)
         {
             shapes_[i] = shapes_[i + 1];
         }
-
         --size_;
     }
     void CompositeShape::dropFirst()
@@ -258,7 +229,6 @@ namespace ershova
         {
             throw std::out_of_range("Error: CompositeShape is empty");
         }
-
         remove(size_ - 1);
     }
     void CompositeShape::clear()
@@ -267,7 +237,6 @@ namespace ershova
         {
             delete shapes_[i];
         }
-
         size_ = 0;
     }
     std::size_t CompositeShape::size() const
