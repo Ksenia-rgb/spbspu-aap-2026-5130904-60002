@@ -50,4 +50,9 @@ namespace kosminskij
     hor_diagonal_ *= k;
     ver_diagonal_ *= k;
   }
+
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
 }
