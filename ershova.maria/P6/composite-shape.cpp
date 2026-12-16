@@ -60,7 +60,6 @@ namespace ershova
         {
             clear();
             delete[] shapes_;
-
             shapes_ = other.shapes_;
             size_ = other.size_;
             capacity_ = other.capacity_;
@@ -68,7 +67,6 @@ namespace ershova
             other.size_ = 0;
             other.capacity_ = 0;
         }
-
         return *this;
     }
     void CompositeShape::reserve(std::size_t new_capacity)
