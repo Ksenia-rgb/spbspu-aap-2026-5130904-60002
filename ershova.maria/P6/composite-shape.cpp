@@ -5,7 +5,10 @@ namespace ershova
     CompositeShape::CompositeShape(): shapes_(nullptr), size_(0), capacity_(0)
     {
     }
-    CompositeShape::CompositeShape(const CompositeShape& other): shapes_(new Shape*[other.capacity_]), size_(other.size_), capacity_(other.capacity_)
+    CompositeShape::CompositeShape(const CompositeShape& other):
+        shapes_(new Shape*[other.capacity_]),
+        size_(other.size_),
+        capacity_(other.capacity_)
     {
         std::size_t count = 0;
         try
@@ -26,7 +29,10 @@ namespace ershova
             throw;
         }
     }
-    CompositeShape::CompositeShape(CompositeShape&& other) noexcept: shapes_(other.shapes_), size_(other.size_), capacity_(other.capacity_)
+    CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
+        shapes_(other.shapes_),
+        size_(other.size_),
+        capacity_(other.capacity_)
     {
         other.shapes_ = nullptr;
         other.size_ = 0;
