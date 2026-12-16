@@ -2,16 +2,10 @@
 #include <stdexcept>
 namespace ershova
 {
-    CompositeShape::CompositeShape() :
-        shapes_(nullptr),
-        size_(0),
-        capacity_(0)
+    CompositeShape::CompositeShape(): shapes_(nullptr), size_(0), capacity_(0)
     {
     }
-    CompositeShape::CompositeShape(const CompositeShape& other) :
-        shapes_(new Shape*[other.capacity_]),
-        size_(other.size_),
-        capacity_(other.capacity_)
+    CompositeShape::CompositeShape(const CompositeShape& other): shapes_(new Shape*[other.capacity_]), size_(other.size_), capacity_(other.capacity_)
     {
         std::size_t count = 0;
         try
@@ -32,10 +26,7 @@ namespace ershova
             throw;
         }
     }
-    CompositeShape::CompositeShape(CompositeShape&& other) noexcept :
-        shapes_(other.shapes_),
-        size_(other.size_),
-        capacity_(other.capacity_)
+    CompositeShape::CompositeShape(CompositeShape&& other) noexcept: shapes_(other.shapes_), size_(other.size_), capacity_(other.capacity_)
     {
         other.shapes_ = nullptr;
         other.size_ = 0;
@@ -51,15 +42,12 @@ namespace ershova
         if (this != &other)
         {
             CompositeShape copy(other);
-
             Shape** old_shapes = shapes_;
             std::size_t old_size = size_;
             std::size_t old_capacity = capacity_;
-
             shapes_ = copy.shapes_;
             size_ = copy.size_;
             capacity_ = copy.capacity_;
-
             copy.shapes_ = old_shapes;
             copy.size_ = old_size;
             copy.capacity_ = old_capacity;
