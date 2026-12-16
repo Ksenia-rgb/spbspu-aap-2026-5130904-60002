@@ -31,22 +31,22 @@ namespace ershova
     Shape& at(std::size_t index);
     const Shape& at(std::size_t index) const;
 
-    Shape& get(std::size_t index);
-    const Shape& get(std::size_t index) const;
+    Shape& get(std::size_t index) noexcept;
+    const Shape& get(std::size_t index) const noexcept;
 
     void remove(std::size_t index);
     void dropFirst();
     void dropLast();
 
-    void clear();
+    void clear() noexcept;
 
     void reserve(std::size_t new_capacity);
     void shrink();
 
-    std::size_t size() const;
-    std::size_t capacity() const;
+    std::size_t size() const noexcept;
+    std::size_t capacity() const noexcept;
 
-    bool empty() const;
+    bool empty() const noexcept;
 
   private:
     Shape** shapes_;
