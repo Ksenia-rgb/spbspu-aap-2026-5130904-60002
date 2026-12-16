@@ -114,4 +114,8 @@ namespace ershova
   {
     return points_[concave_id_];
   }
+  Shape* Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }
