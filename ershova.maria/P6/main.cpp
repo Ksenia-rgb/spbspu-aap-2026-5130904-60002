@@ -104,6 +104,7 @@ namespace ershova
         std::cout << "center: (" << total_rect.pos.x
             << ", " << total_rect.pos.y << ")\n";
     }
+}
 int main()
 {
     ershova::CompositeShape shapes;
