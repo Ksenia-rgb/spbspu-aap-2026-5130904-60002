@@ -1,8 +1,10 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
-namespace ershova
-{
-    CompositeShape::CompositeShape(): shapes_(nullptr), size_(0), capacity_(0)
+namespace ershova {
+    CompositeShape::CompositeShape():
+        shapes_(nullptr),
+        size_(0),
+        capacity_(0)
     {
     }
     CompositeShape::CompositeShape(const CompositeShape& other):
