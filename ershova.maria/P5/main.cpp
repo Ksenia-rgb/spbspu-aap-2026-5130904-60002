@@ -1,7 +1,9 @@
 #include <iostream>
-#include "concave.hpp"
-#include "ellipse.hpp"
-#include "rectangle.hpp"
+#include "../common/concave.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
 namespace
 {
   const double NUM1 = 2.0;
