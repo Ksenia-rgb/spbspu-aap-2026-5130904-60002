@@ -155,7 +155,7 @@ namespace ershova
         if (size_ == capacity_)
         {
             std::size_t new_capacity;
-            
+
             if (capacity_ == 0)
             {
                 new_capacity = 1;
