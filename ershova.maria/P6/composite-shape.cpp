@@ -52,7 +52,7 @@ namespace ershova
     {
       CompositeShape copy(other);
 
-      Shape** const* old_shapes = shapes_;
+      Shape** const old_shapes = shapes_;
       const std::size_t old_size = size_;
       const std::size_t old_capacity = capacity_;
 
@@ -92,7 +92,7 @@ namespace ershova
       return;
     }
 
-    Shape** const* new_shapes = new Shape*[new_capacity];
+    Shape** const new_shapes = new Shape*[new_capacity];
 
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -119,7 +119,7 @@ namespace ershova
       return;
     }
 
-    Shape** const* new_shapes = new Shape*[size_];
+    Shape** const new_shapes = new Shape*[size_];
 
     for (std::size_t i = 0; i < size_; ++i)
     {
