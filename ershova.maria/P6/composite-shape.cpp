@@ -222,12 +222,12 @@ namespace ershova
 
     return *shapes_[index];
   }
-  Shape& CompositeShape::get(std::size_t index)
+  Shape& CompositeShape::get(std::size_t index) noexcept
   {
     return *shapes_[index];
   }
 
-  const Shape& CompositeShape::get(std::size_t index) const
+  const Shape& CompositeShape::get(std::size_t index) const noexcept
   {
     return *shapes_[index];
   }
@@ -244,7 +244,7 @@ namespace ershova
     {
       shapes_[i] = shapes_[i + 1];
     }
-
+    shapes_[size_ - 1] = nullptr;
     --size_;
   }
   void CompositeShape::dropFirst()
@@ -260,7 +260,7 @@ namespace ershova
 
     remove(size_ - 1);
   }
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -269,15 +269,15 @@ namespace ershova
 
     size_ = 0;
   }
-  std::size_t CompositeShape::size() const
+  std::size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
-  std::size_t CompositeShape::capacity() const
+  std::size_t CompositeShape::capacity() const noexcept
   {
     return capacity_;
   }
-  bool CompositeShape::empty() const
+  bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }
