@@ -124,57 +124,43 @@ namespace ershova
     std::cout << "height: " << total_rect.height << '\n';
     std::cout << "center: (" << total_rect.pos.x << ", " << total_rect.pos.y << ")\n";
   }
-
-  int main()
-  {
-    ershova::CompositeShape shapes;
-
-    try
-    {
-      ershova::appendShape(shapes, new ershova::Rectangle(R1, R2, R3));
-
-      ershova::appendShape(shapes, new ershova::Ellipse(E1, E2, E3));
-
-      ershova::appendShape(shapes, new ershova::Concave(C1, C2, C3, C4));
-
-      std::cout << "Before:\n";
-      ershova::printFigures(shapes);
-
-      std::cout << "Write point (x, y):\n";
-
-      ershova::point_t point;
-      double factor = 0.0;
-
-      std::cin >> point.x >> point.y;
-
-      if (std::cin.fail())
-      {
-        throw std::invalid_argument("Error: Need numbers");
-      }
-
-      std::cout << "Write factor:\n";
-
-      std::cin >> factor;
-
-      if (std::cin.fail() || factor <= 0.0)
-      {
-        throw std::invalid_argument("Error: Factor must be positive");
-      }
-
-      for (std::size_t i = 0; i < shapes.size(); ++i)
-      {
-        ershova::scaleToPoint(shapes.at(i), point, factor);
-      }
-
-      std::cout << "After:\n";
-      ershova::printFigures(shapes);
-    }
-    catch (const std::exception& e)
-    {
-      std::cerr << "Error: " << e.what() << '\n';
-      return 1;
-    }
-
-    return 0;
-  }
 }
+int main()
+{
+  ershova::CompositeShape shapes;
+  try
+  {
+    ershova::appendShape(shapes, new ershova::Rectangle(R1, R2, R3));
+    ershova::appendShape(shapes, new ershova::Ellipse(E1, E2, E3));
+    ershova::appendShape(shapes, new ershova::Concave(C1, C2, C3, C4));
+    std::cout << "Before:\n";
+    ershova::printFigures(shapes);
+    std::cout << "Write point (x, y):\n";
+    ershova::point_t point;
+    double factor = 0.0;
+    std::cin >> point.x >> point.y;
+    if (std::cin.fail())
+    {
+      throw std::invalid_argument("Error: Need numbers");
+    }
+    std::cout << "Write factor:\n";
+    std::cin >> factor;
+    if (std::cin.fail() || factor <= 0.0)
+    {
+      throw std::invalid_argument("Error: Factor must be positive");
+    }
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
+      ershova::scaleToPoint(shapes.at(i), point, factor);
+    }
+    std::cout << "After:\n";
+    ershova::printFigures(shapes);
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << "Error: " << e.what() << '\n';
+    return 1;
+  }
+  return 0;
+}
+
