@@ -152,7 +152,6 @@ namespace lukonin
       }
       catch (...)
       {
-        delete shape;
         throw;
       }
     }

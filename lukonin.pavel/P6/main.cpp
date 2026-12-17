@@ -9,7 +9,7 @@ namespace lukonin
 {
   const size_t len = 3;
 
-  void print(const CompositeShape comp)
+  void print(const CompositeShape& comp)
   {
     double sum_area = 0;
     for (size_t i = 0; i < comp.size(); i++)
