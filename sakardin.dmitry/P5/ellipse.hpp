@@ -9,8 +9,9 @@
 namespace geometry
 {
   constexpr double pi = 3.14159265358979323846;
+  constexpr double ellipse_diameter_factor = 2.0;
 
-  class Ellipse : public Shape
+  class Ellipse: public Shape
   {
   public:
     Ellipse(double rx, double ry);
@@ -18,7 +19,7 @@ namespace geometry
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t& newPos) override;
+    void move(const point_t& new_pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
 
@@ -28,26 +29,24 @@ namespace geometry
     point_t center_;
   };
 
-  inline Ellipse::Ellipse(double rx, double ry)
-    : rx_(rx),
-      ry_(ry),
-      center_{ 0.0, 0.0 }
+  inline Ellipse::Ellipse(double rx, double ry):
+    rx_(rx),
+    ry_(ry),
+    center_{0.0, 0.0}
   {
-    if (!std::isfinite(rx_) || !std::isfinite(ry_) ||
-      rx_ <= 0.0 || ry_ <= 0.0)
+    if (!std::isfinite(rx_) || !std::isfinite(ry_) || rx_ <= 0.0 || ry_ <= 0.0)
     {
       throw std::invalid_argument("Ellipse: radii must be positive");
     }
   }
 
-  inline Ellipse::Ellipse(double rx, double ry, const point_t& center)
-    : rx_(rx),
-      ry_(ry),
-      center_(center)
+  inline Ellipse::Ellipse(double rx, double ry, const point_t& center):
+    rx_(rx),
+    ry_(ry),
+    center_(center)
   {
-    if (!std::isfinite(rx_) || !std::isfinite(ry_) ||
-      rx_ <= 0.0 || ry_ <= 0.0 ||
-      !std::isfinite(center_.x) || !std::isfinite(center_.y))
+    if (!std::isfinite(rx_) || !std::isfinite(ry_) || rx_ <= 0.0 || ry_ <= 0.0 || !std::isfinite(center_.x)
+        || !std::isfinite(center_.y))
     {
       throw std::invalid_argument("Ellipse: invalid parameters");
     }
@@ -60,12 +59,12 @@ namespace geometry
 
   inline rectangle_t Ellipse::getFrameRect() const
   {
-    return { 2.0 * rx_, 2.0 * ry_, center_ };
+    return {ellipse_diameter_factor * rx_, ellipse_diameter_factor * ry_, center_};
   }
 
-  inline void Ellipse::move(const point_t& newPos)
+  inline void Ellipse::move(const point_t& new_pos)
   {
-    center_ = newPos;
+    center_ = new_pos;
   }
 
   inline void Ellipse::move(double dx, double dy)

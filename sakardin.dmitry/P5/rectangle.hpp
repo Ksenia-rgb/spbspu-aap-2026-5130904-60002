@@ -8,7 +8,7 @@
 
 namespace geometry
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(double width, double height);
@@ -16,8 +16,8 @@ namespace geometry
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t& newPos) override;
-    void move(double moveX, double moveY) override;
+    void move(const point_t& new_pos) override;
+    void move(double move_x, double move_y) override;
     void scale(double factor) override;
 
   private:
@@ -26,26 +26,24 @@ namespace geometry
     point_t center_;
   };
 
-  inline Rectangle::Rectangle(double width, double height)
-    : width_(width),
-      height_(height),
-      center_{ 0.0, 0.0 }
+  inline Rectangle::Rectangle(double width, double height):
+    width_(width),
+    height_(height),
+    center_{0.0, 0.0}
   {
-    if (!std::isfinite(width_) || !std::isfinite(height_) ||
-      width_ <= 0.0 || height_ <= 0.0)
+    if (!std::isfinite(width_) || !std::isfinite(height_) || width_ <= 0.0 || height_ <= 0.0)
     {
       throw std::invalid_argument("Rectangle: width and height must be positive");
     }
   }
 
-  inline Rectangle::Rectangle(double width, double height, const point_t& center)
-    : width_(width),
-      height_(height),
-      center_(center)
+  inline Rectangle::Rectangle(double width, double height, const point_t& center):
+    width_(width),
+    height_(height),
+    center_(center)
   {
-    if (!std::isfinite(width_) || !std::isfinite(height_) ||
-      width_ <= 0.0 || height_ <= 0.0 ||
-      !std::isfinite(center_.x) || !std::isfinite(center_.y))
+    if (!std::isfinite(width_) || !std::isfinite(height_) || width_ <= 0.0 || height_ <= 0.0
+        || !std::isfinite(center_.x) || !std::isfinite(center_.y))
     {
       throw std::invalid_argument("Rectangle: invalid parameters");
     }
@@ -58,18 +56,18 @@ namespace geometry
 
   inline rectangle_t Rectangle::getFrameRect() const
   {
-    return { width_, height_, center_ };
+    return {width_, height_, center_};
   }
 
-  inline void Rectangle::move(const point_t& newPos)
+  inline void Rectangle::move(const point_t& new_pos)
   {
-    center_ = newPos;
+    center_ = new_pos;
   }
 
-  inline void Rectangle::move(double moveX, double moveY)
+  inline void Rectangle::move(double move_x, double move_y)
   {
-    center_.x += moveX;
-    center_.y += moveY;
+    center_.x += move_x;
+    center_.y += move_y;
   }
 
   inline void Rectangle::scale(double factor)

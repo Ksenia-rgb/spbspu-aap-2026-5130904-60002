@@ -10,8 +10,8 @@ namespace geometry
   public:
     virtual double getArea() const = 0;
     virtual rectangle_t getFrameRect() const = 0;
-    virtual void move(const point_t& newPos) = 0;
-    virtual void move(double moveX, double moveY) = 0;
+    virtual void move(const point_t& new_pos) = 0;
+    virtual void move(double move_x, double move_y) = 0;
     virtual void scale(double factor) = 0;
 
     virtual ~Shape() = default;

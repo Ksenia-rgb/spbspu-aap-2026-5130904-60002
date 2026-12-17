@@ -9,7 +9,7 @@
 
 namespace geometry
 {
-  class Triangle : public Shape
+  class Triangle: public Shape
   {
   public:
     Triangle(const point_t& a, const point_t& b, const point_t& c)
@@ -38,22 +38,20 @@ namespace geometry
 
     rectangle_t getFrameRect() const override
     {
-      const double minX = std::min({ a_.x, b_.x, c_.x });
-      const double maxX = std::max({ a_.x, b_.x, c_.x });
-      const double minY = std::min({ a_.y, b_.y, c_.y });
-      const double maxY = std::max({ a_.y, b_.y, c_.y });
+      constexpr double frame_half_divisor = 2.0;
+      const double min_x = std::min({a_.x, b_.x, c_.x});
+      const double max_x = std::max({a_.x, b_.x, c_.x});
+      const double min_y = std::min({a_.y, b_.y, c_.y});
+      const double max_y = std::max({a_.y, b_.y, c_.y});
 
       return {
-        maxX - minX,
-        maxY - minY,
-        { (minX + maxX) / 2.0, (minY + maxY) / 2.0 }
-      };
+          max_x - min_x, max_y - min_y, {(min_x + max_x) / frame_half_divisor, (min_y + max_y) / frame_half_divisor}};
     }
 
-    void move(const point_t& newPos) override
+    void move(const point_t& new_pos) override
     {
-      const point_t currentCentroid = centroid();
-      move(newPos.x - currentCentroid.x, newPos.y - currentCentroid.y);
+      const point_t current_centroid = centroid();
+      move(new_pos.x - current_centroid.x, new_pos.y - current_centroid.y);
     }
 
     void move(double dx, double dy) override
@@ -70,10 +68,10 @@ namespace geometry
         throw std::invalid_argument("Triangle: scale factor must be positive");
       }
 
-      const point_t currentCentroid = centroid();
-      scaleAbout(a_, currentCentroid, factor);
-      scaleAbout(b_, currentCentroid, factor);
-      scaleAbout(c_, currentCentroid, factor);
+      const point_t current_centroid = centroid();
+      scaleAbout(a_, current_centroid, factor);
+      scaleAbout(b_, current_centroid, factor);
+      scaleAbout(c_, current_centroid, factor);
     }
 
   private:
@@ -83,18 +81,14 @@ namespace geometry
 
     double areaOf() const
     {
-      return 0.5 * std::abs(
-        (b_.x - a_.x) * (c_.y - a_.y) -
-        (c_.x - a_.x) * (b_.y - a_.y)
-      );
+      constexpr double area_coefficient = 0.5;
+      return area_coefficient * std::abs((b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y));
     }
 
     point_t centroid() const
     {
-      return {
-        (a_.x + b_.x + c_.x) / 3.0,
-        (a_.y + b_.y + c_.y) / 3.0
-      };
+      constexpr double vertex_count = 3.0;
+      return {(a_.x + b_.x + c_.x) / vertex_count, (a_.y + b_.y + c_.y) / vertex_count};
     }
 
     static bool isFinite(const point_t& point)
