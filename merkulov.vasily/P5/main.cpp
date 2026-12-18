@@ -2,6 +2,7 @@
 #include <cctype>
 #include <cmath>
 #include <cstddef>
+#include <exception>
 #include <iomanip>
 #include <iostream>
 #include "complexquad.hpp"
@@ -82,23 +83,37 @@ int main()
   constexpr merkulov::point_t b{6.0, 6.0};
   constexpr merkulov::point_t c{0.0, 6.0};
   constexpr merkulov::point_t d{3.0, 0.0};
-  merkulov::Rectangle rectangle(width, height, {0.0, 0.0});
-  merkulov::Square square(side, center);
-  merkulov::Complexquad quad(a, b, c, d);
-  merkulov::Shape * shapes[] = {&rectangle, &square, &quad};
-  const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+  constexpr std::size_t count = 3;
+  merkulov::Shape ** shapes = nullptr;
+  int status = 0;
+  try {
+    shapes = new merkulov::Shape *[count]{};
+    shapes[0] = new merkulov::Rectangle(width, height, {0.0, 0.0});
+    shapes[1] = new merkulov::Square(side, center);
+    shapes[2] = new merkulov::Complexquad(a, b, c, d);
 
-  std::cout << std::setprecision(10);
-  merkulov::printShapes(shapes, count);
+    std::cout << std::setprecision(10);
+    merkulov::printShapes(shapes, count);
 
-  merkulov::point_t pivot{};
-  double factor = 0.0;
-  if (!merkulov::readScale(pivot, factor)) {
-    std::cerr << "Expected two finite coordinates and a positive scale factor\n";
-    return 1;
+    merkulov::point_t pivot{};
+    double factor = 0.0;
+    if (merkulov::readScale(pivot, factor)) {
+      merkulov::scaleShapes(shapes, count, pivot, factor);
+      merkulov::printShapes(shapes, count);
+    } else {
+      std::cerr << "Expected two finite coordinates and a positive scale factor\n";
+      status = 1;
+    }
+  } catch (const std::exception & error) {
+    std::cerr << error.what() << '\n';
+    status = 1;
   }
 
-  merkulov::scaleShapes(shapes, count, pivot, factor);
-  merkulov::printShapes(shapes, count);
-  return 0;
+  if (shapes != nullptr) {
+    for (std::size_t i = 0; i < count; ++i) {
+      delete shapes[i];
+    }
+    delete[] shapes;
+  }
+  return status;
 }
