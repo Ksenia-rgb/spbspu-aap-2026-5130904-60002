@@ -7,7 +7,7 @@
 #include "../common/rectangle.hpp"
 #include "../common/ring.hpp"
 #include "../common/shape.hpp"
-#include "composite-shape.hpp"
+#include "../common/composite-shape.hpp"
 
 namespace borovkov
 {

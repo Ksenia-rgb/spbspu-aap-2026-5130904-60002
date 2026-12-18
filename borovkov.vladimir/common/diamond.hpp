@@ -10,6 +10,7 @@ namespace borovkov
   {
   public:
     Diamond(double fd, double sd, const point_t& pos);
+    Diamond(double x1, double y1, double x2, double y2, double x3, double y3);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& new_pos) override;
