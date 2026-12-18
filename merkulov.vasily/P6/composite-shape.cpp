@@ -8,7 +8,7 @@ namespace merkulov {
     size_(0)
   {}
 
-  CompositeShape::CompositeShape(const CompositeShape & other):
+  CompositeShape::CompositeShape(const CompositeShape &other):
     CompositeShape()
   {
     if (!other.empty()) {
@@ -19,7 +19,7 @@ namespace merkulov {
     }
   }
 
-  CompositeShape::CompositeShape(CompositeShape && other) noexcept:
+  CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
     CompositeShape()
   {
     swap(other);
@@ -30,13 +30,13 @@ namespace merkulov {
     clear();
   }
 
-  void CompositeShape::swap(CompositeShape & other) noexcept
+  void CompositeShape::swap(CompositeShape &other) noexcept
   {
     std::swap(shapes_, other.shapes_);
     std::swap(size_, other.size_);
   }
 
-  CompositeShape & CompositeShape::operator=(const CompositeShape & other)
+  CompositeShape &CompositeShape::operator=(const CompositeShape &other)
   {
     if (this != &other) {
       CompositeShape copy(other);
@@ -45,7 +45,7 @@ namespace merkulov {
     return *this;
   }
 
-  CompositeShape & CompositeShape::operator=(CompositeShape && other) noexcept
+  CompositeShape &CompositeShape::operator=(CompositeShape &&other) noexcept
   {
     if (this != &other) {
       clear();
@@ -54,22 +54,22 @@ namespace merkulov {
     return *this;
   }
 
-  void CompositeShape::append(const Shape & shape)
+  void CompositeShape::append(const Shape &shape)
   {
     add(size_, shape);
   }
 
-  void CompositeShape::preappend(const Shape & shape)
+  void CompositeShape::preappend(const Shape &shape)
   {
     add(0, shape);
   }
 
-  void CompositeShape::add(std::size_t index, const Shape & shape)
+  void CompositeShape::add(std::size_t index, const Shape &shape)
   {
     if (index > size_) {
       throw std::out_of_range("Invalid insertion index");
     }
-    Shape ** next = new Shape *[size_ + 1];
+    Shape **next = new Shape *[size_ + 1];
     try {
       next[index] = shape.clone();
     } catch (...) {
@@ -84,22 +84,22 @@ namespace merkulov {
     ++size_;
   }
 
-  Shape & CompositeShape::first()
+  Shape &CompositeShape::first()
   {
     return at(0);
   }
 
-  const Shape & CompositeShape::first() const
+  const Shape &CompositeShape::first() const
   {
     return at(0);
   }
 
-  Shape & CompositeShape::last()
+  Shape &CompositeShape::last()
   {
     return at(size_ - 1);
   }
 
-  const Shape & CompositeShape::last() const
+  const Shape &CompositeShape::last() const
   {
     return at(size_ - 1);
   }
@@ -111,24 +111,24 @@ namespace merkulov {
     }
   }
 
-  Shape & CompositeShape::at(std::size_t index)
+  Shape &CompositeShape::at(std::size_t index)
   {
     checkIndex(index);
     return get(index);
   }
 
-  const Shape & CompositeShape::at(std::size_t index) const
+  const Shape &CompositeShape::at(std::size_t index) const
   {
     checkIndex(index);
     return get(index);
   }
 
-  Shape & CompositeShape::get(std::size_t index) noexcept
+  Shape &CompositeShape::get(std::size_t index) noexcept
   {
     return *shapes_[index];
   }
 
-  const Shape & CompositeShape::get(std::size_t index) const noexcept
+  const Shape &CompositeShape::get(std::size_t index) const noexcept
   {
     return *shapes_[index];
   }
@@ -177,7 +177,7 @@ namespace merkulov {
     return size_ == 0;
   }
 
-  Shape * const * CompositeShape::data() noexcept
+  Shape *const *CompositeShape::data() noexcept
   {
     return shapes_;
   }
