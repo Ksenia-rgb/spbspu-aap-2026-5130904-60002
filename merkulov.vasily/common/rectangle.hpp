@@ -1,12 +1,13 @@
-#ifndef COMPLEXQUAD_HPP
-#define COMPLEXQUAD_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace merkulov {
-  class Complexquad: public Shape {
+  class Rectangle: public Shape {
   public:
-    Complexquad(const point_t & a, const point_t & b, const point_t & c, const point_t & d);
+    Rectangle(double width, double height, const point_t & center);
+    Shape * clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & position) override;
@@ -14,8 +15,7 @@ namespace merkulov {
     void scale(double factor) override;
 
   private:
-    point_t vertices_[4];
-    point_t center_;
+    rectangle_t frame_;
   };
 }
 

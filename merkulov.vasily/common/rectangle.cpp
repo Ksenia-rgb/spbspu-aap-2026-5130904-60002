@@ -39,3 +39,8 @@ void merkulov::Rectangle::scale(double factor)
   frame_.width *= factor;
   frame_.height *= factor;
 }
+
+merkulov::Shape * merkulov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

@@ -28,3 +28,8 @@ void merkulov::Square::scale(double factor)
 {
   rectangle_.scale(factor);
 }
+
+merkulov::Shape * merkulov::Square::clone() const
+{
+  return new Square(*this);
+}

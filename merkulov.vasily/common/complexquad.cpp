@@ -96,3 +96,8 @@ void merkulov::Complexquad::scale(double factor)
     vertex.y = center_.y + (vertex.y - center_.y) * factor;
   }
 }
+
+merkulov::Shape * merkulov::Complexquad::clone() const
+{
+  return new Complexquad(*this);
+}
