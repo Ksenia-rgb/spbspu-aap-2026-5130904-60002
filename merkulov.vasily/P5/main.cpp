@@ -35,7 +35,7 @@ namespace merkulov {
   {
     point_t lower = shapes[0]->getFrameRect().pos;
     point_t upper = lower;
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (std::size_t i = 0; i < count; ++i) {
       const rectangle_t frame = shapes[i]->getFrameRect();
       const double x1 = frame.pos.x - frame.width / 2.0;
@@ -48,11 +48,11 @@ namespace merkulov {
       upper.y = std::max(upper.y, y2);
 
       const double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
       std::cout << "Area: " << area << ", frame: ";
       std::cout << x1 << ' ' << y1 << ' ' << x2 << ' ' << y2 << '\n';
     }
-    std::cout << "Total area: " << totalArea << '\n';
+    std::cout << "Total area: " << total_area << '\n';
     std::cout << "Total frame: " << lower.x << ' ' << lower.y << ' ';
     std::cout << upper.x << ' ' << upper.y << '\n';
   }
@@ -74,6 +74,23 @@ namespace merkulov {
 
 int main()
 {
+  constexpr double width = 4.0;
+  constexpr double height = 2.0;
+  constexpr double side = 2.0;
+  constexpr merkulov::point_t center{4.0, 2.0};
+  constexpr merkulov::point_t a{0.0, 0.0};
+  constexpr merkulov::point_t b{6.0, 6.0};
+  constexpr merkulov::point_t c{0.0, 6.0};
+  constexpr merkulov::point_t d{3.0, 0.0};
+  merkulov::Rectangle rectangle(width, height, {0.0, 0.0});
+  merkulov::Square square(side, center);
+  merkulov::Complexquad quad(a, b, c, d);
+  merkulov::Shape * shapes[] = {&rectangle, &square, &quad};
+  const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+
+  std::cout << std::setprecision(10);
+  merkulov::printShapes(shapes, count);
+
   merkulov::point_t pivot{};
   double factor = 0.0;
   if (!merkulov::readScale(pivot, factor)) {
@@ -81,14 +98,6 @@ int main()
     return 1;
   }
 
-  merkulov::Rectangle rectangle(4.0, 2.0, {0.0, 0.0});
-  merkulov::Square square(2.0, {4.0, 2.0});
-  merkulov::Complexquad quad({0.0, 0.0}, {6.0, 6.0}, {0.0, 6.0}, {3.0, 0.0});
-  merkulov::Shape * shapes[] = {&rectangle, &square, &quad};
-  const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
-
-  std::cout << std::setprecision(10);
-  merkulov::printShapes(shapes, count);
   merkulov::scaleShapes(shapes, count, pivot, factor);
   merkulov::printShapes(shapes, count);
   return 0;

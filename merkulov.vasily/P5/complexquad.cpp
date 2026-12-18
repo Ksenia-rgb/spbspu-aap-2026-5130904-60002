@@ -15,8 +15,7 @@ namespace merkulov {
     return a.x * b.y - a.y * b.x;
   }
 
-  bool intersect(const point_t & a, const point_t & b, const point_t & c,
-      const point_t & d, point_t & result)
+  bool intersect(const point_t & a, const point_t & b, const point_t & c, const point_t & d, point_t & result)
   {
     const point_t ab = difference(b, a);
     const point_t cd = difference(d, c);
@@ -35,8 +34,7 @@ namespace merkulov {
   }
 }
 
-merkulov::Complexquad::Complexquad(const point_t & a, const point_t & b,
-    const point_t & c, const point_t & d):
+merkulov::Complexquad::Complexquad(const point_t & a, const point_t & b, const point_t & c, const point_t & d):
   vertices_{a, b, c, d},
   center_{}
 {
@@ -47,17 +45,19 @@ merkulov::Complexquad::Complexquad(const point_t & a, const point_t & b,
 
 double merkulov::Complexquad::getArea() const
 {
+  constexpr double half = 0.5;
   double area = 0.0;
   for (std::size_t i = 0; i < 4; ++i) {
     const point_t a = difference(vertices_[i], center_);
     const point_t b = difference(vertices_[(i + 1) % 4], center_);
-    area += std::abs(cross(a, b)) / 2.0;
+    area += std::abs(cross(a, b)) * half;
   }
   return area;
 }
 
 merkulov::rectangle_t merkulov::Complexquad::getFrameRect() const
 {
+  constexpr double half = 0.5;
   double left = vertices_[0].x;
   double right = left;
   double bottom = vertices_[0].y;
@@ -68,7 +68,7 @@ merkulov::rectangle_t merkulov::Complexquad::getFrameRect() const
     bottom = std::min(bottom, vertex.y);
     top = std::max(top, vertex.y);
   }
-  return {right - left, top - bottom, {(left + right) / 2.0, (bottom + top) / 2.0}};
+  return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
 }
 
 void merkulov::Complexquad::move(const point_t & position)

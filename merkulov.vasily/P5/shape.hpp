@@ -4,8 +4,7 @@
 #include "base-types.hpp"
 
 namespace merkulov {
-  class Shape
-  {
+  class Shape {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
