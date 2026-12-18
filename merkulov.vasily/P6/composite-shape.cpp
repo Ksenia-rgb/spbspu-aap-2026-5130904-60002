@@ -69,7 +69,7 @@ namespace merkulov {
     if (index > size_) {
       throw std::out_of_range("Invalid insertion index");
     }
-    Shape **next = new Shape *[size_ + 1];
+    Shape **const next = new Shape *[size_ + 1];
     try {
       next[index] = shape.clone();
     } catch (...) {
