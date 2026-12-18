@@ -1,8 +1,8 @@
-#include "ring.hpp"
+#include <ring.hpp>
 #include <cmath>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "geometry.hpp"
+#include <base-types.hpp>
+#include <geometry.hpp>
 
 bykov::Ring::Ring(point_t center, double inner_radius, double outer_radius):
   center_(center),
@@ -55,4 +55,9 @@ void bykov::Ring::scaleUnsafely(double factor)
   const Ring scaled(center_, inner_radius_ * factor, outer_radius_ * factor);
   inner_radius_ = scaled.inner_radius_;
   outer_radius_ = scaled.outer_radius_;
+}
+
+bykov::Shape* bykov::Ring::clone() const
+{
+  return new Ring(*this);
 }

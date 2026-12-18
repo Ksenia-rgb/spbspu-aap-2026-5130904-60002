@@ -1,8 +1,8 @@
-#include "rectangle.hpp"
+#include <rectangle.hpp>
 #include <cmath>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "geometry.hpp"
+#include <base-types.hpp>
+#include <geometry.hpp>
 
 bykov::Rectangle::Rectangle(point_t center, double width, double height):
   frame_{width, height, center}
@@ -43,4 +43,9 @@ void bykov::Rectangle::scaleUnsafely(double factor)
 {
   const Rectangle scaled(frame_.pos, frame_.width * factor, frame_.height * factor);
   frame_ = scaled.frame_;
+}
+
+bykov::Shape* bykov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }

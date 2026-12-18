@@ -1,11 +1,11 @@
-#include "geometry.hpp"
+#include <geometry.hpp>
 #include <algorithm>
 #include <cmath>
 #include <ostream>
 #include <cstddef>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace bykov
 {
@@ -100,6 +100,10 @@ void bykov::scaleShapes(Shape* const* shapes, std::size_t count, point_t center,
   }
   for (std::size_t i = 0; i < count; ++i)
   {
+    if (std::find(shapes, shapes + i, shapes[i]) != shapes + i)
+    {
+      continue;
+    }
     const point_t position = shapes[i]->getFrameRect().pos;
     shapes[i]->scale(factor);
     shapes[i]->move(scaledPosition(position, center, factor));

@@ -1,14 +1,15 @@
-#ifndef RING_HPP
-#define RING_HPP
-#include "base-types.hpp"
-#include "shape.hpp"
+#ifndef GROUP_HPP
+#define GROUP_HPP
+#include "composite.hpp"
+#include <shape.hpp>
+#include <base-types.hpp>
 
 namespace bykov
 {
-  class Ring: public Shape
+  class Group: public Shape, public Composite
   {
   public:
-    Ring(point_t center, double inner_radius, double outer_radius);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;
@@ -16,11 +17,6 @@ namespace bykov
 
   protected:
     void scaleUnsafely(double factor) override;
-
-  private:
-    point_t center_;
-    double inner_radius_;
-    double outer_radius_;
   };
 }
 
