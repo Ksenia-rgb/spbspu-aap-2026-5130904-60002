@@ -11,4 +11,9 @@ namespace udovichenko
     }
     scaleUnsafely(factor);
   }
+
+  void IShape::doScale(IShape &shape, double factor)
+  {
+    shape.scaleUnsafely(factor);
+  }
 }

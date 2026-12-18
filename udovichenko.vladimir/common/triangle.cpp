@@ -17,7 +17,7 @@ namespace udovichenko
     }
   }
 
-  double Triangle::getArea() const
+  double Triangle::getArea() const noexcept
   {
     return calcArea();
   }

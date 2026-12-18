@@ -1,31 +1,22 @@
 #include "ascii-string.hpp"
 #include <cstring>
 #include <stdexcept>
-#include <limits>
+#include <algorithm>
+#include <utility>
 
 namespace udovichenko
 {
-  ASCIIString::ASCIIString():
-    size_(0),
-    capacity_(0),
-    data_(new char[capacity_ + 1]{})
-  {}
-
-  ASCIIString::ASCIIString(const char *str)
+  ASCIIString::ASCIIString(const ASCIIString &str)
   {
-    if (!str)
+    if (str.size_ == 0)
     {
-      throw std::invalid_argument("Invalid string");
+      return;
     }
-    size_ = std::strlen(str);
-    capacity_ = size_;
+    size_ = str.size_;
+    capacity_ = str.capacity_;
     data_ = new char[capacity_ + 1];
-    std::strcpy(data_, str);
+    std::strcpy(data_, str.data_);
   }
-
-  ASCIIString::ASCIIString(const ASCIIString &str):
-    ASCIIString(str.cStr())
-  {}
 
   ASCIIString &ASCIIString::operator=(const ASCIIString &str)
   {
@@ -33,40 +24,16 @@ namespace udovichenko
     {
       return *this;
     }
-    if (!str.data())
-    {
-      delete[] data_;
-      data_ = nullptr;
-      size_ = 0;
-      capacity_ = 0;
-      return *this;
-    }
 
-    if (!data_ || capacity_ < str.size_)
-    {
-      char *const temp = new char[str.capacity_ + 1];
-      std::memcpy(temp, str.data_, str.size_ + 1);
-      delete[] data_;
-      data_ = temp;
-      capacity_ = str.capacity_;
-    }
-    else
-    {
-      std::memcpy(data_, str.data_, str.size_ + 1);
-    }
+    ASCIIString temp{str};
+    swap(temp);
 
-    size_ = str.size_;
     return *this;
   }
 
-  ASCIIString::ASCIIString(ASCIIString &&str) noexcept:
-    size_(str.size_),
-    capacity_(str.capacity_),
-    data_(str.data_)
+  ASCIIString::ASCIIString(ASCIIString &&str) noexcept
   {
-    str.size_ = 0;
-    str.capacity_ = 0;
-    str.data_ = nullptr;
+    swap(str);
   }
 
   ASCIIString &ASCIIString::operator=(ASCIIString &&str) noexcept
@@ -86,9 +53,31 @@ namespace udovichenko
     return *this;
   }
 
+  ASCIIString::ASCIIString(const char *str)
+  {
+    if (!str)
+    {
+      throw std::invalid_argument("Invalid string");
+    }
+    size_ = std::strlen(str);
+    capacity_ = size_;
+    data_ = new char[capacity_ + 1];
+    std::strcpy(data_, str);
+  }
+
   ASCIIString::~ASCIIString()
   {
     delete[] data_;
+  }
+
+  bool ASCIIString::operator==(const char *str) const
+  {
+    return str != nullptr && std::strcmp(cStr(), str) == 0;
+  }
+
+  bool ASCIIString::operator==(const ASCIIString &str) const
+  {
+    return std::strcmp(cStr(), str.cStr()) == 0;
   }
 
   char &ASCIIString::operator[](std::size_t index)
@@ -148,7 +137,7 @@ namespace udovichenko
   {
     if (!str)
     {
-      return;
+      throw std::invalid_argument("Str is nullptr");
     }
     if (index > size_)
     {
@@ -159,35 +148,16 @@ namespace udovichenko
     {
       return;
     }
-    if (ascii_string.size_ > std::numeric_limits< std::size_t >::max() - size_)
-    {
-      throw std::length_error("Max size exceeded");
-    }
-    const std::size_t new_size = size_ + ascii_string.size_;
-    if (!data_ || new_size > capacity_)
-    {
-      reserve(calculateNewCapacity(new_size));
-    }
-    std::memmove(data_ + index + ascii_string.size_, data_ + index, size_ - index + 1);
-    std::memcpy(data_ + index, ascii_string.data_, ascii_string.size_);
-    size_ = new_size;
-    data_[size_] = '\0';
+    reserve(calculateNewCapacity(size_ + ascii_string.size_));
+    std::move_backward(data_ + index, data_ + size_ + 1, data_ + size_ + ascii_string.size_ + 1);
+    std::copy(ascii_string.data_, ascii_string.data_ + ascii_string.size_, data_ + index);
+    size_ += ascii_string.size_;
   }
 
   void ASCIIString::append(char c)
   {
-    if (size_ == std::numeric_limits< std::size_t >::max())
-    {
-      throw std::length_error("Max string length exceeded");
-    }
-
-    if (!data_ || size_ + 1 > capacity_)
-    {
-      reserve(calculateNewCapacity(size_ + 1));
-    }
-
-    data_[size_] = c;
-    size_++;
+    reserve(calculateNewCapacity(size_ + 1));
+    data_[size_++] = c;
     data_[size_] = '\0';
   }
 
@@ -207,37 +177,30 @@ namespace udovichenko
     {
       throw std::out_of_range("Index out of range");
     }
-    if (count == 0 || index == size_)
+    count = std::min(count, size_ - index);
+    if (count == 0)
     {
       return;
     }
-    if (count > size_ - index)
-    {
-      count = size_ - index;
-    }
-    std::memmove(data_ + index, data_ + index + count, size_ - index - count + 1);
+    std::move(data_ + index + count, data_ + size_ + 1, data_ + index);
     size_ -= count;
   }
 
   std::size_t ASCIIString::calculateNewCapacity(std::size_t required_size) const
   {
-    static constexpr std::size_t SMALL_CAPACITY = 4096;
+    constexpr std::size_t SMALL_CAPACITY = 4096;
     std::size_t new_capacity = capacity_;
     if (capacity_ == 0)
     {
       return required_size;
     }
-    const std::size_t max_size = std::numeric_limits< std::size_t >::max();
+
     while (required_size > new_capacity)
     {
       std::size_t addition_capacity = new_capacity;
       if (new_capacity > SMALL_CAPACITY)
       {
         addition_capacity /= 2;
-      }
-      if (new_capacity > max_size - addition_capacity)
-      {
-        return required_size;
       }
       new_capacity += addition_capacity;
     }
@@ -246,23 +209,25 @@ namespace udovichenko
 
   void ASCIIString::reserve(std::size_t new_capacity)
   {
-    if (new_capacity <= capacity_)
+    if (capacity_ >= new_capacity)
     {
       return;
     }
-    if (new_capacity == std::numeric_limits< std::size_t >::max())
-    {
-      throw std::length_error("Max capacity exceeded");
-    }
-    char *const temp = new char[new_capacity + 1];
+    const auto temp = new char[new_capacity + 1];
     if (data_)
     {
-      std::memcpy(temp, data_, size_);
+      std::copy(data_, data_ + size_ + 1, temp);
     }
-    temp[size_] = '\0';
 
     delete[] data_;
     data_ = temp;
     capacity_ = new_capacity;
+  }
+
+  void ASCIIString::swap(ASCIIString &other) noexcept
+  {
+    std::swap(size_, other.size_);
+    std::swap(capacity_, other.capacity_);
+    std::swap(data_, other.data_);
   }
 }

@@ -1,6 +1,5 @@
 #include "rectangle.hpp"
 #include <stdexcept>
-#include <cmath>
 
 namespace udovichenko
 {
@@ -15,19 +14,19 @@ namespace udovichenko
     }
   }
 
-  Rectangle::Rectangle(const point_t &a, const point_t &b)
+  Rectangle::Rectangle(const point_t &bottom_left, const point_t &top_right)
   {
-    if (a.x == b.x || a.y == b.y)
+    if (bottom_left.x >= top_right.x || bottom_left.y >= top_right.y)
     {
-      throw std::invalid_argument("Can't make rectangle by 2 points on the same line");
+      throw std::invalid_argument("Bottom left point must be strictly below and to the left of top right");
     }
 
-    width_ = std::abs(a.x - b.x);
-    height_ = std::abs(a.y - b.y);
-    center_ = {(a.x + b.x) / 2, (a.y + b.y) / 2};
+    width_ = top_right.x - bottom_left.x;
+    height_ = top_right.y - bottom_left.y;
+    center_ = {(bottom_left.x + top_right.x) / 2, (bottom_left.y + top_right.y) / 2};
   }
 
-  double Rectangle::getArea() const
+  double Rectangle::getArea() const noexcept
   {
     return width_ * height_;
   }
