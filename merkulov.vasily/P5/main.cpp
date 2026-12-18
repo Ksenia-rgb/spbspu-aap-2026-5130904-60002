@@ -10,7 +10,7 @@
 #include "square.hpp"
 
 namespace merkulov {
-  bool readNumber(double & value)
+  bool readNumber(double &value)
   {
     if (!(std::cin >> value) || !std::isfinite(value)) {
       return false;
@@ -18,7 +18,7 @@ namespace merkulov {
     return std::cin.eof() || std::isspace(std::cin.peek());
   }
 
-  bool readScale(point_t & pivot, double & factor)
+  bool readScale(point_t &pivot, double &factor)
   {
     if (!readNumber(pivot.x) || !readNumber(pivot.y) || !readNumber(factor) || (factor <= 0.0)) {
       return false;
@@ -32,7 +32,7 @@ namespace merkulov {
     return !std::cin.bad();
   }
 
-  void printShapes(const Shape * const shapes[], std::size_t count)
+  void printShapes(const Shape *const shapes[], std::size_t count)
   {
     point_t lower = shapes[0]->getFrameRect().pos;
     point_t upper = lower;
@@ -58,10 +58,10 @@ namespace merkulov {
     std::cout << upper.x << ' ' << upper.y << '\n';
   }
 
-  void scaleShapes(Shape * const shapes[], std::size_t count, const point_t & pivot, double factor)
+  void scaleShapes(Shape *const shapes[], std::size_t count, const point_t &pivot, double factor)
   {
     for (std::size_t i = 0; i < count; ++i) {
-      Shape & shape = *shapes[i];
+      Shape &shape = *shapes[i];
       const point_t before = shape.getFrameRect().pos;
       shape.move(pivot);
       const point_t after = shape.getFrameRect().pos;
@@ -84,10 +84,10 @@ int main()
   constexpr merkulov::point_t c{0.0, 6.0};
   constexpr merkulov::point_t d{3.0, 0.0};
   constexpr std::size_t count = 3;
-  merkulov::Shape ** shapes = nullptr;
+  merkulov::Shape **shapes = nullptr;
   int status = 0;
   try {
-    shapes = new merkulov::Shape *[count]{};
+    shapes = new merkulov::Shape *[count]();
     shapes[0] = new merkulov::Rectangle(width, height, {0.0, 0.0});
     shapes[1] = new merkulov::Square(side, center);
     shapes[2] = new merkulov::Complexquad(a, b, c, d);
@@ -104,7 +104,7 @@ int main()
       std::cerr << "Expected two finite coordinates and a positive scale factor\n";
       status = 1;
     }
-  } catch (const std::exception & error) {
+  } catch (const std::exception &error) {
     std::cerr << error.what() << '\n';
     status = 1;
   }
