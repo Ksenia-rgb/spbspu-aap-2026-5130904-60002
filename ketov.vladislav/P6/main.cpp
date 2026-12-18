@@ -4,10 +4,10 @@
 #include <stdexcept>
 #include "../common/base-types.hpp"
 #include "../common/complexquad.hpp"
+#include "../common/composite-shape.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
 #include "../common/triangle.hpp"
-#include "composite-shape.hpp"
 
 namespace
 {
