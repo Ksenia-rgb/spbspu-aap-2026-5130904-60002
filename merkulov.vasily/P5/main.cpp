@@ -64,7 +64,6 @@ namespace merkulov {
       const point_t before = shape.getFrameRect().pos;
       shape.move(pivot);
       const point_t after = shape.getFrameRect().pos;
-      // The frame moves by the same distance as the shape.
       const double dx = before.x - after.x;
       const double dy = before.y - after.y;
       shape.scale(factor);

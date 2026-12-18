@@ -25,7 +25,6 @@ namespace merkulov {
     if (denominator == 0.0) {
       return false;
     }
-    // At the intersection A + t * AB = C + u * CD.
     const double t = cross(ac, cd) / denominator;
     const double u = cross(ac, ab) / denominator;
     if ((t > 0.0) && (t < 1.0) && (u > 0.0) && (u < 1.0)) {
@@ -49,7 +48,6 @@ merkulov::Complexquad::Complexquad(const point_t & a, const point_t & b,
 double merkulov::Complexquad::getArea() const
 {
   double area = 0.0;
-  // The two sides through the center give triangles of zero area.
   for (std::size_t i = 0; i < 4; ++i) {
     const point_t a = difference(vertices_[i], center_);
     const point_t b = difference(vertices_[(i + 1) % 4], center_);
