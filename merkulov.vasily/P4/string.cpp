@@ -6,7 +6,8 @@
 
 char * merkulov::readLine(std::istream & input)
 {
-  std::size_t capacity = 128;
+  constexpr std::size_t initial_capacity = 128;
+  std::size_t capacity = initial_capacity;
   std::size_t length = 0;
   char * line = new char[capacity];
   try {
@@ -20,7 +21,7 @@ char * merkulov::readLine(std::istream & input)
           throw std::length_error("The line is too long");
         }
         capacity *= 2;
-        char * larger = new char[capacity];
+        char * const larger = new char[capacity];
         for (std::size_t i = 0; i < length; ++i) {
           larger[i] = line[i];
         }
