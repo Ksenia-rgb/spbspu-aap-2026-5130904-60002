@@ -17,6 +17,7 @@ namespace ershova
     point_t center_;
     double width_;
     double height_;
+    Shape* clone() const override;
   };
 }
 #endif
