@@ -1,8 +1,8 @@
 #include <iostream>
 #include <stdexcept>
-#include "rectangle.hpp"
-#include "ring.hpp"
-#include "xquare.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/xquare.hpp"
 
 namespace lukonin
 {
